@@ -1,0 +1,19 @@
+{
+  "name": "HalalCrypto Compass",
+  "short_name": "HalalCrypto",
+  "description": "Automated Daily Shariah Crypto Analysis in MYR & USD + Value Investing Academy",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#059669",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

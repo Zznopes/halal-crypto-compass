@@ -1,0 +1,4771 @@
+{
+  "generatedAt": "2026-12-08T13:25:20+08:00",
+  "timezone": "Asia/Kuala_Lumpur",
+  "usdToMyr": 4.159,
+  "dataStatus": "live",
+  "sourceHealth": {
+    "coingeckoStatus": "ok",
+    "coingeckoLatencyMs": 866,
+    "fearGreedStatus": "ok",
+    "fearGreedLatencyMs": 1288
+  },
+  "marketSentiment": {
+    "fearGreedValue": 7,
+    "fearGreedLabel": "Extreme Fear",
+    "sevenDayTrend": [
+      12,
+      13,
+      6,
+      9,
+      8,
+      6,
+      7
+    ],
+    "buffettLens": "Extreme Fear dominates headlines. Warren Buffett reminds us to \"be greedy only when others are fearful\"—historically a strong environment for calm, scheduled DCA into top-tier assets."
+  },
+  "executiveSummary": {
+    "headline": "Bitcoin Consolidates at RM 197,037 ($47,376) Amid Extreme Fear Market Sentiment",
+    "bulletInsights": [
+      "Bitcoin (BTC) trades at RM 197,037 ($47,376), sitting 32.9% below its 200-day moving average ($70,561) with RSI-14 at 25.5 and 30-day support at RM 179,013.",
+      "Market emotion registers 7/100 (Extreme Fear) on the Crypto Fear & Greed Index, with USD/MYR implied at RM 4.1590 per US dollar.",
+      "Strongest DCA Zone Score today: Bitcoin (BTC) at 98/100 — \"Strong Accumulation Zone\" (RSI 25.5, ATH drawdown -62.4%).",
+      "Highest momentum / warmest RSI today: Litecoin (LTC) with RSI-14 at 33.5 (Cooling / Accumulation Friendly) and a DCA Zone Score of 93/100."
+    ]
+  },
+  "reportFilename": "2026-12-08.md",
+  "dailyReportMarkdown": "# HalalCrypto Compass — Daily Shariah Market Brief\n\n- **Generated At:** 2026-12-08T13:25:20+08:00 (`Asia/Kuala_Lumpur`)\n- **Data Feed Status:** `live`\n- **USD / MYR Spot Rate:** `1 USD = RM 4.1590`\n- **Scope:** Strict 7-Coin SC Malaysia SAC Shariah Allowlist (Spot Ownership Only)\n\n---\n\n## 1. Executive Summary\n\n### Bitcoin Consolidates at RM 197,037 ($47,376) Amid Extreme Fear Market Sentiment\n\n- Bitcoin (BTC) trades at RM 197,037 ($47,376), sitting 32.9% below its 200-day moving average ($70,561) with RSI-14 at 25.5 and 30-day support at RM 179,013.\n- Market emotion registers 7/100 (Extreme Fear) on the Crypto Fear & Greed Index, with USD/MYR implied at RM 4.1590 per US dollar.\n- Strongest DCA Zone Score today: Bitcoin (BTC) at 98/100 — \"Strong Accumulation Zone\" (RSI 25.5, ATH drawdown -62.4%).\n- Highest momentum / warmest RSI today: Litecoin (LTC) with RSI-14 at 33.5 (Cooling / Accumulation Friendly) and a DCA Zone Score of 93/100.\n\n---\n\n## 2. Market Sentiment & Contrarian Lens\n\n- **Crypto Fear & Greed Index:** **7 / 100 (Extreme Fear)**\n- **7-Day Trend (Oldest → Today):** 12 → 13 → 6 → 9 → 8 → 6 → 7\n- **Warren Buffett Behavioral Reminder:** Extreme Fear dominates headlines. Warren Buffett reminds us to \"be greedy only when others are fearful\"—historically a strong environment for calm, scheduled DCA into top-tier assets.\n\n---\n\n## 3. Shariah Watchlist Valuation & Technical Snapshot\n\n| Coin | Price (MYR) | Price (USD) | 24h | 7d | RSI-14 | Trend Regime | DCA Score | DCA Zone |\n|---|---:|---:|---:|---:|---:|---|---:|---|\n| **Bitcoin (BTC)** | RM 197,037 | $47,376 | -0.90% | -21.89% | 25.5 | Downtrend (Bearish Structure) | **98/100** | Strong Accumulation Zone |\n| **Ethereum (ETH)** | RM 6,021 | $1,448 | -2.70% | -15.24% | 29.5 | Downtrend (Bearish Structure) | **96/100** | Strong Accumulation Zone |\n| **Solana (SOL)** | RM 248.11 | $59.66 | -3.79% | -19.24% | 29.8 | Downtrend (Bearish Structure) | **95/100** | Strong Accumulation Zone |\n| **XRP (XRP)** | RM 3.29 | $0.7917 | +0.89% | -17.09% | 29.6 | Downtrend (Bearish Structure) | **96/100** | Strong Accumulation Zone |\n| **Cardano (ADA)** | RM 0.5364 | $0.1290 | -1.62% | -14.87% | 31.4 | Downtrend (Bearish Structure) | **95/100** | Strong Accumulation Zone |\n| **Chainlink (LINK)** | RM 30.90 | $7.43 | -3.55% | -20.94% | 28.6 | Downtrend (Bearish Structure) | **96/100** | Strong Accumulation Zone |\n| **Litecoin (LTC)** | RM 148.84 | $35.79 | -0.06% | -18.85% | 33.5 | Downtrend (Bearish Structure) | **93/100** | Strong Accumulation Zone |\n\n---\n\n## 4. Per-Coin Plain-English Notes\n\n### Bitcoin (BTC) — *Tier 1 — Core Store of Value*\n- **Regulatory Reference:** Shariah-Compliant (SC Malaysia SAC, 234th Meeting — 20 Jul 2020)\n- **Analysis:** Bitcoin (BTC) trades at RM 197,037 ($47,376), sitting 32.9% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 25.5 (Oversold — Historically Strong Value Zone), yielding a Shariah DCA Zone Score of 98/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 179,013 ($43,042).\n- **Key Levels:** Support 1: RM 179,013 ($43,042) | Support 2: RM 179,013 ($43,042) | Resistance 1: RM 313,034 ($75,267)\n- **DCA Breakdown:** RSI (29.7/30) + SMA-200 (25/25) + Sentiment (23.3/25) + ATH Drawdown (20/20) = **98/100**\n\n### Ethereum (ETH) — *Tier 1 — Core Smart Contracts*\n- **Regulatory Reference:** Shariah-Compliant (SC Malaysia SAC, 234th Meeting — 20 Jul 2020)\n- **Analysis:** Ethereum (ETH) trades at RM 6,021 ($1,448), sitting 30.2% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 29.5 (Oversold — Historically Strong Value Zone), yielding a Shariah DCA Zone Score of 96/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 5,525 ($1,329).\n- **Key Levels:** Support 1: RM 5,525 ($1,329) | Support 2: RM 5,525 ($1,329) | Resistance 1: RM 8,868 ($2,132)\n- **DCA Breakdown:** RSI (27.3/30) + SMA-200 (25/25) + Sentiment (23.3/25) + ATH Drawdown (20/20) = **96/100**\n\n### Solana (SOL) — *Tier 2 — High-Speed Layer 1*\n- **Regulatory Reference:** Shariah-Compliant (SC Malaysia SAC, 264th Meeting — 12 Jan 2023)\n- **Analysis:** Solana (SOL) trades at RM 248.11 ($59.66), sitting 31.2% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 29.8 (Oversold — Historically Strong Value Zone), yielding a Shariah DCA Zone Score of 95/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 235.27 ($56.57).\n- **Key Levels:** Support 1: RM 235.27 ($56.57) | Support 2: RM 235.27 ($56.57) | Resistance 1: RM 360.17 ($86.60)\n- **DCA Breakdown:** RSI (27.1/30) + SMA-200 (25/25) + Sentiment (23.3/25) + ATH Drawdown (20/20) = **95/100**\n\n### XRP (XRP) — *Tier 2 — Cross-Border Settlement*\n- **Regulatory Reference:** Shariah-Compliant (SC Malaysia SAC, 234th Meeting — 20 Jul 2020)\n- **Analysis:** XRP (XRP) trades at RM 3.29 ($0.7917), sitting 34.0% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 29.6 (Oversold — Historically Strong Value Zone), yielding a Shariah DCA Zone Score of 96/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 3.05 ($0.7344).\n- **Key Levels:** Support 1: RM 3.05 ($0.7344) | Support 2: RM 3.05 ($0.7344) | Resistance 1: RM 4.63 ($1.11)\n- **DCA Breakdown:** RSI (27.2/30) + SMA-200 (25/25) + Sentiment (23.3/25) + ATH Drawdown (20/20) = **96/100**\n\n### Cardano (ADA) — *Tier 2 — Research-Driven L1*\n- **Regulatory Reference:** Shariah-Compliant (SC Malaysia SAC, 264th Meeting — 12 Jan 2023)\n- **Analysis:** Cardano (ADA) trades at RM 0.5364 ($0.1290), sitting 32.5% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 31.4 (Cooling / Accumulation Friendly), yielding a Shariah DCA Zone Score of 95/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 0.5045 ($0.1213).\n- **Key Levels:** Support 1: RM 0.5045 ($0.1213) | Support 2: RM 0.5045 ($0.1213) | Resistance 1: RM 0.7370 ($0.1772)\n- **DCA Breakdown:** RSI (26.2/30) + SMA-200 (25/25) + Sentiment (23.3/25) + ATH Drawdown (20/20) = **95/100**\n\n### Chainlink (LINK) — *Tier 2 — Oracle Infrastructure*\n- **Regulatory Reference:** Shariah-Compliant (SC Malaysia SAC, 265th Meeting — 9 Feb 2023)\n- **Analysis:** Chainlink (LINK) trades at RM 30.90 ($7.43), sitting 25.5% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 28.6 (Oversold — Historically Strong Value Zone), yielding a Shariah DCA Zone Score of 96/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 30.24 ($7.27).\n- **Key Levels:** Support 1: RM 30.24 ($7.27) | Support 2: RM 30.24 ($7.27) | Resistance 1: RM 44.28 ($10.65)\n- **DCA Breakdown:** RSI (27.9/30) + SMA-200 (25/25) + Sentiment (23.3/25) + ATH Drawdown (20/20) = **96/100**\n\n### Litecoin (LTC) — *Tier 2 — Digital Payments*\n- **Regulatory Reference:** Shariah-Compliant (SC Malaysia SAC, 234th Meeting — 20 Jul 2020)\n- **Analysis:** Litecoin (LTC) trades at RM 148.84 ($35.79), sitting 28.6% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 33.5 (Cooling / Accumulation Friendly), yielding a Shariah DCA Zone Score of 93/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 134.09 ($32.24).\n- **Key Levels:** Support 1: RM 134.09 ($32.24) | Support 2: RM 134.09 ($32.24) | Resistance 1: RM 213.61 ($51.36)\n- **DCA Breakdown:** RSI (24.9/30) + SMA-200 (25/25) + Sentiment (23.3/25) + ATH Drawdown (20/20) = **93/100**\n\n---\n\n> **Educational Disclaimer:** All market data, technical indicators, DCA zone scores, and educational modules are for informational and educational purposes only and do not constitute licensed financial advice or a formal religious fatwa. Users must verify ongoing Shariah compliance with official regulatory lists (such as the Securities Commission Malaysia SAC) and consult qualified advisors before investing.\n",
+  "coins": [
+    {
+      "id": "bitcoin",
+      "symbol": "BTC",
+      "name": "Bitcoin",
+      "tier": "Tier 1 — Core Store of Value",
+      "shariahStatus": "Shariah-Compliant (SC Malaysia SAC, 234th Meeting — 20 Jul 2020)",
+      "priceUsd": 47376,
+      "priceMyr": 197037,
+      "change24h": -0.9,
+      "change7d": -21.89,
+      "change30d": -37.68,
+      "change1y": -48.14,
+      "marketCapUsd": 953326786995,
+      "volume24hUsd": 44818509448,
+      "circulatingSupply": 20122569,
+      "maxSupply": 21000000,
+      "athUsd": 126080,
+      "athDrawdownPct": -62.42,
+      "indicators": {
+        "sma20": 56960.68,
+        "sma50": 68461.52,
+        "sma200": 70560.57,
+        "rsi14": 25.52,
+        "rsiLabel": "Oversold — Historically Strong Value Zone",
+        "trendRegime": "Downtrend (Bearish Structure)",
+        "volatility30dPct": 79.87,
+        "volatilityCategory": "Elevated (50%–80%)",
+        "support1Usd": 43042.39,
+        "support2Usd": 43042.39,
+        "resistance1Usd": 75266.77,
+        "resistance2Usd": 86596.74
+      },
+      "dcaScore": {
+        "total": 98,
+        "zone": "Strong Accumulation Zone",
+        "breakdown": {
+          "rsiPts": 29.7,
+          "sma200Pts": 25,
+          "sentimentPts": 23.3,
+          "drawdownPts": 20
+        }
+      },
+      "plainEnglishSummary": "Bitcoin (BTC) trades at RM 197,037 ($47,376), sitting 32.9% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 25.5 (Oversold — Historically Strong Value Zone), yielding a Shariah DCA Zone Score of 98/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 179,013 ($43,042).",
+      "history90d": [
+        {
+          "date": "2026-09-10",
+          "priceUsd": 78283.06,
+          "sma20": 78688.37,
+          "sma50": 70193.67,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-11",
+          "priceUsd": 76554.99,
+          "sma20": 78600.23,
+          "sma50": 70403.23,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-12",
+          "priceUsd": 77203.53,
+          "sma20": 78606.36,
+          "sma50": 70646.25,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-13",
+          "priceUsd": 77261.63,
+          "sma20": 78583.82,
+          "sma50": 70909.63,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-14",
+          "priceUsd": 76819.04,
+          "sma20": 78476.08,
+          "sma50": 71159.65,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-15",
+          "priceUsd": 78173.35,
+          "sma20": 78459.19,
+          "sma50": 71416.24,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-16",
+          "priceUsd": 75590.24,
+          "sma20": 78287.8,
+          "sma50": 71654.02,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-17",
+          "priceUsd": 76146.81,
+          "sma20": 78081.72,
+          "sma50": 71899.31,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-18",
+          "priceUsd": 76371.36,
+          "sma20": 78009.25,
+          "sma50": 72148.41,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-19",
+          "priceUsd": 80873.58,
+          "sma20": 78141.67,
+          "sma50": 72471.01,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-20",
+          "priceUsd": 81236.41,
+          "sma20": 78320.58,
+          "sma50": 72839.34,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-21",
+          "priceUsd": 81169.04,
+          "sma20": 78451.39,
+          "sma50": 73207.27,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-22",
+          "priceUsd": 86596.74,
+          "sma20": 78910.41,
+          "sma50": 73669.12,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-23",
+          "priceUsd": 86183.29,
+          "sma20": 79354.72,
+          "sma50": 74123.48,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-24",
+          "priceUsd": 84382.4,
+          "sma20": 79510.6,
+          "sma50": 74529.88,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-25",
+          "priceUsd": 84377.97,
+          "sma20": 79745.94,
+          "sma50": 74925.27,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-26",
+          "priceUsd": 84075.72,
+          "sma20": 79958.64,
+          "sma50": 75321.53,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-27",
+          "priceUsd": 84416.71,
+          "sma20": 80163.01,
+          "sma50": 75712.27,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-28",
+          "priceUsd": 84448.75,
+          "sma20": 80430.77,
+          "sma50": 76102.9,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-29",
+          "priceUsd": 83479.25,
+          "sma20": 80682.19,
+          "sma50": 76475.36,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-30",
+          "priceUsd": 83640.1,
+          "sma20": 80950.05,
+          "sma50": 76869.85,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-01",
+          "priceUsd": 83576.13,
+          "sma20": 81301.1,
+          "sma50": 77270.62,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-02",
+          "priceUsd": 84841.67,
+          "sma20": 81683.01,
+          "sma50": 77699.28,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-03",
+          "priceUsd": 84506.47,
+          "sma20": 82045.25,
+          "sma50": 78120.82,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-04",
+          "priceUsd": 84742.79,
+          "sma20": 82441.44,
+          "sma50": 78555.99,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-05",
+          "priceUsd": 86489.73,
+          "sma20": 82857.26,
+          "sma50": 79025.17,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-06",
+          "priceUsd": 85770.87,
+          "sma20": 83366.29,
+          "sma50": 79483.71,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-07",
+          "priceUsd": 85540.09,
+          "sma20": 83835.95,
+          "sma50": 79904.69,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-08",
+          "priceUsd": 83282.05,
+          "sma20": 84181.49,
+          "sma50": 80276.6,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-09",
+          "priceUsd": 81685.89,
+          "sma20": 84222.1,
+          "sma50": 80524.5,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-10",
+          "priceUsd": 82564.29,
+          "sma20": 84288.5,
+          "sma50": 80715.37,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-11",
+          "priceUsd": 82917.9,
+          "sma20": 84375.94,
+          "sma50": 80807.37,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-12",
+          "priceUsd": 83690.87,
+          "sma20": 84230.65,
+          "sma50": 80939.57,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-13",
+          "priceUsd": 81794.85,
+          "sma20": 84011.23,
+          "sma50": 81021.22,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-14",
+          "priceUsd": 83115.1,
+          "sma20": 83947.86,
+          "sma50": 81104.04,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-15",
+          "priceUsd": 81603.65,
+          "sma20": 83809.14,
+          "sma50": 81165.89,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-16",
+          "priceUsd": 82155.54,
+          "sma20": 83713.14,
+          "sma50": 81228.64,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-17",
+          "priceUsd": 81523.66,
+          "sma20": 83568.48,
+          "sma50": 81253.75,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-18",
+          "priceUsd": 81408.35,
+          "sma20": 83416.46,
+          "sma50": 81325.5,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-19",
+          "priceUsd": 82019.58,
+          "sma20": 83343.48,
+          "sma50": 81401.39,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-20",
+          "priceUsd": 81875.26,
+          "sma20": 83255.24,
+          "sma50": 81485.73,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-21",
+          "priceUsd": 82943.83,
+          "sma20": 83223.62,
+          "sma50": 81573.55,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-22",
+          "priceUsd": 84082.27,
+          "sma20": 83185.65,
+          "sma50": 81706.86,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-23",
+          "priceUsd": 81328.21,
+          "sma20": 83026.74,
+          "sma50": 81787.49,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-24",
+          "priceUsd": 81102.31,
+          "sma20": 82844.72,
+          "sma50": 81784.24,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-25",
+          "priceUsd": 80810.57,
+          "sma20": 82560.76,
+          "sma50": 81807.02,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-26",
+          "priceUsd": 80048.85,
+          "sma20": 82274.66,
+          "sma50": 81811.57,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-27",
+          "priceUsd": 80029.43,
+          "sma20": 81999.12,
+          "sma50": 81805.57,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-28",
+          "priceUsd": 80800.83,
+          "sma20": 81875.06,
+          "sma50": 81839.72,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-29",
+          "priceUsd": 81274.37,
+          "sma20": 81854.49,
+          "sma50": 81896.19,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-30",
+          "priceUsd": 77838.81,
+          "sma20": 81618.21,
+          "sma50": 81887.3,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-31",
+          "priceUsd": 77275.05,
+          "sma20": 81336.07,
+          "sma50": 81901.7,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-01",
+          "priceUsd": 77520.89,
+          "sma20": 81027.57,
+          "sma50": 81908.05,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-02",
+          "priceUsd": 78293.84,
+          "sma20": 80852.52,
+          "sma50": 81928.7,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-03",
+          "priceUsd": 76709.41,
+          "sma20": 80532.24,
+          "sma50": 81926.5,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-04",
+          "priceUsd": 77384.59,
+          "sma20": 80321.28,
+          "sma50": 81910.73,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-05",
+          "priceUsd": 80442.71,
+          "sma20": 80235.64,
+          "sma50": 82007.78,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-06",
+          "priceUsd": 76005.51,
+          "sma20": 79959.73,
+          "sma50": 82004.95,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-07",
+          "priceUsd": 75775.28,
+          "sma20": 79678.08,
+          "sma50": 81993.03,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-08",
+          "priceUsd": 75776.38,
+          "sma20": 79365.92,
+          "sma50": 81891.09,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-09",
+          "priceUsd": 74740.42,
+          "sma20": 79009.18,
+          "sma50": 81761.17,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-10",
+          "priceUsd": 75266.77,
+          "sma20": 78625.32,
+          "sma50": 81643.12,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-11",
+          "priceUsd": 73721.18,
+          "sma20": 78107.27,
+          "sma50": 81385.61,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-12",
+          "priceUsd": 73974.39,
+          "sma20": 77739.58,
+          "sma50": 81141.43,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-13",
+          "priceUsd": 71371.98,
+          "sma20": 77253.06,
+          "sma50": 80881.22,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-14",
+          "priceUsd": 68313.71,
+          "sma20": 76628.22,
+          "sma50": 80559.94,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-15",
+          "priceUsd": 64120.24,
+          "sma20": 75831.79,
+          "sma50": 80160.83,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-16",
+          "priceUsd": 65305.28,
+          "sma20": 75095.58,
+          "sma50": 79778.6,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-17",
+          "priceUsd": 64840.87,
+          "sma20": 74297.58,
+          "sma50": 79386.44,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-18",
+          "priceUsd": 64889.41,
+          "sma20": 73478.34,
+          "sma50": 79014.64,
+          "sma200": 72805.06
+        },
+        {
+          "date": "2026-11-19",
+          "priceUsd": 62996.68,
+          "sma20": 72736.23,
+          "sma50": 78601.78,
+          "sma200": 72726.66
+        },
+        {
+          "date": "2026-11-20",
+          "priceUsd": 61921.36,
+          "sma20": 71968.54,
+          "sma50": 78168.68,
+          "sma200": 72643.7
+        },
+        {
+          "date": "2026-11-21",
+          "priceUsd": 58817.93,
+          "sma20": 71033.4,
+          "sma50": 77648.21,
+          "sma200": 72538.66
+        },
+        {
+          "date": "2026-11-22",
+          "priceUsd": 60121.3,
+          "sma20": 70124.77,
+          "sma50": 77160.5,
+          "sma200": 72434.7
+        },
+        {
+          "date": "2026-11-23",
+          "priceUsd": 61172.02,
+          "sma20": 69347.9,
+          "sma50": 76689.09,
+          "sma200": 72333.38
+        },
+        {
+          "date": "2026-11-24",
+          "priceUsd": 61227.55,
+          "sma20": 68540.05,
+          "sma50": 76183.84,
+          "sma200": 72239.39
+        },
+        {
+          "date": "2026-11-25",
+          "priceUsd": 59758.92,
+          "sma20": 67505.86,
+          "sma50": 75663.6,
+          "sma200": 72137.2
+        },
+        {
+          "date": "2026-11-26",
+          "priceUsd": 60374.15,
+          "sma20": 66724.29,
+          "sma50": 75160.29,
+          "sma200": 72035.68
+        },
+        {
+          "date": "2026-11-27",
+          "priceUsd": 60510.4,
+          "sma20": 65961.05,
+          "sma50": 74704.85,
+          "sma200": 71928.14
+        },
+        {
+          "date": "2026-11-28",
+          "priceUsd": 59871.67,
+          "sma20": 65165.81,
+          "sma50": 74268.57,
+          "sma200": 71819.36
+        },
+        {
+          "date": "2026-11-29",
+          "priceUsd": 59331.45,
+          "sma20": 64395.36,
+          "sma50": 73803.91,
+          "sma200": 71713.61
+        },
+        {
+          "date": "2026-11-30",
+          "priceUsd": 59962.54,
+          "sma20": 63630.15,
+          "sma50": 73344.8,
+          "sma200": 71616.98
+        },
+        {
+          "date": "2026-12-01",
+          "priceUsd": 59551.73,
+          "sma20": 62921.68,
+          "sma50": 72862.02,
+          "sma200": 71509.44
+        },
+        {
+          "date": "2026-12-02",
+          "priceUsd": 59632.82,
+          "sma20": 62204.6,
+          "sma50": 72418.78,
+          "sma200": 71412.26
+        },
+        {
+          "date": "2026-12-03",
+          "priceUsd": 58890.49,
+          "sma20": 61580.53,
+          "sma50": 71934.29,
+          "sma200": 71316.05
+        },
+        {
+          "date": "2026-12-04",
+          "priceUsd": 52885.58,
+          "sma20": 60809.12,
+          "sma50": 71359.93,
+          "sma200": 71193.33
+        },
+        {
+          "date": "2026-12-05",
+          "priceUsd": 45365.09,
+          "sma20": 59871.36,
+          "sma50": 70624.12,
+          "sma200": 71035.36
+        },
+        {
+          "date": "2026-12-06",
+          "priceUsd": 43042.39,
+          "sma20": 58758.22,
+          "sma50": 69854.49,
+          "sma200": 70866.78
+        },
+        {
+          "date": "2026-12-07",
+          "priceUsd": 46403.46,
+          "sma20": 57836.35,
+          "sma50": 69154.4,
+          "sma200": 70711.45
+        },
+        {
+          "date": "2026-12-08",
+          "priceUsd": 47376,
+          "sma20": 56960.68,
+          "sma50": 68461.52,
+          "sma200": 70560.57
+        }
+      ]
+    },
+    {
+      "id": "ethereum",
+      "symbol": "ETH",
+      "name": "Ethereum",
+      "tier": "Tier 1 — Core Smart Contracts",
+      "shariahStatus": "Shariah-Compliant (SC Malaysia SAC, 234th Meeting — 20 Jul 2020)",
+      "priceUsd": 1447.79,
+      "priceMyr": 6021.36,
+      "change24h": -2.7,
+      "change7d": -15.24,
+      "change30d": -35.39,
+      "change1y": -53.6,
+      "marketCapUsd": 177043347648,
+      "volume24hUsd": 13168849093,
+      "circulatingSupply": 122285142,
+      "maxSupply": null,
+      "athUsd": 4946.05,
+      "athDrawdownPct": -70.73,
+      "indicators": {
+        "sma20": 1624.38,
+        "sma50": 1970.52,
+        "sma200": 2074.75,
+        "rsi14": 29.47,
+        "rsiLabel": "Oversold — Historically Strong Value Zone",
+        "trendRegime": "Downtrend (Bearish Structure)",
+        "volatility30dPct": 77.2,
+        "volatilityCategory": "Elevated (50%–80%)",
+        "support1Usd": 1328.51,
+        "support2Usd": 1328.51,
+        "resistance1Usd": 2132.14,
+        "resistance2Usd": 2775.17
+      },
+      "dcaScore": {
+        "total": 96,
+        "zone": "Strong Accumulation Zone",
+        "breakdown": {
+          "rsiPts": 27.3,
+          "sma200Pts": 25,
+          "sentimentPts": 23.3,
+          "drawdownPts": 20
+        }
+      },
+      "plainEnglishSummary": "Ethereum (ETH) trades at RM 6,021 ($1,448), sitting 30.2% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 29.5 (Oversold — Historically Strong Value Zone), yielding a Shariah DCA Zone Score of 96/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 5,525 ($1,329).",
+      "history90d": [
+        {
+          "date": "2026-09-10",
+          "priceUsd": 2467.53,
+          "sma20": 2466.65,
+          "sma50": 2137.73,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-11",
+          "priceUsd": 2437.51,
+          "sma20": 2462.78,
+          "sma50": 2147.82,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-12",
+          "priceUsd": 2514.85,
+          "sma20": 2467.35,
+          "sma50": 2160.56,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-13",
+          "priceUsd": 2525.27,
+          "sma20": 2470.49,
+          "sma50": 2173.86,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-14",
+          "priceUsd": 2476.68,
+          "sma20": 2470.23,
+          "sma50": 2185.9,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-15",
+          "priceUsd": 2514.76,
+          "sma20": 2473.87,
+          "sma50": 2197.14,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-16",
+          "priceUsd": 2397.5,
+          "sma20": 2468.43,
+          "sma50": 2207.28,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-17",
+          "priceUsd": 2415.96,
+          "sma20": 2463.65,
+          "sma50": 2217.19,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-18",
+          "priceUsd": 2446.14,
+          "sma20": 2463.84,
+          "sma50": 2227.94,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-19",
+          "priceUsd": 2611.56,
+          "sma20": 2471.56,
+          "sma50": 2241.82,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-20",
+          "priceUsd": 2632.01,
+          "sma20": 2482.35,
+          "sma50": 2257.25,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-21",
+          "priceUsd": 2644.73,
+          "sma20": 2491.26,
+          "sma50": 2273.27,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-22",
+          "priceUsd": 2775.17,
+          "sma20": 2509.13,
+          "sma50": 2291.12,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-23",
+          "priceUsd": 2752.63,
+          "sma20": 2527.23,
+          "sma50": 2309,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-24",
+          "priceUsd": 2684.34,
+          "sma20": 2536.06,
+          "sma50": 2325.31,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-25",
+          "priceUsd": 2687.13,
+          "sma20": 2547.61,
+          "sma50": 2340.91,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-26",
+          "priceUsd": 2690.89,
+          "sma20": 2558.16,
+          "sma50": 2356.68,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-27",
+          "priceUsd": 2695.6,
+          "sma20": 2567.24,
+          "sma50": 2372.34,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-28",
+          "priceUsd": 2687.54,
+          "sma20": 2577.14,
+          "sma50": 2387.78,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-29",
+          "priceUsd": 2687.92,
+          "sma20": 2587.29,
+          "sma50": 2403.36,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-30",
+          "priceUsd": 2677.38,
+          "sma20": 2597.78,
+          "sma50": 2419.48,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-01",
+          "priceUsd": 2684.71,
+          "sma20": 2610.14,
+          "sma50": 2435.56,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-02",
+          "priceUsd": 2705.3,
+          "sma20": 2619.66,
+          "sma50": 2452.11,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-03",
+          "priceUsd": 2667.95,
+          "sma20": 2626.79,
+          "sma50": 2467.78,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-04",
+          "priceUsd": 2686.89,
+          "sma20": 2637.31,
+          "sma50": 2483.91,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-05",
+          "priceUsd": 2725.91,
+          "sma20": 2647.86,
+          "sma50": 2500.81,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-06",
+          "priceUsd": 2710.42,
+          "sma20": 2663.51,
+          "sma50": 2517.53,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-07",
+          "priceUsd": 2697.17,
+          "sma20": 2677.57,
+          "sma50": 2533.23,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-08",
+          "priceUsd": 2573.23,
+          "sma20": 2683.92,
+          "sma50": 2546.37,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-09",
+          "priceUsd": 2472.73,
+          "sma20": 2676.98,
+          "sma50": 2550.79,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-10",
+          "priceUsd": 2485.7,
+          "sma20": 2669.67,
+          "sma50": 2553.97,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-11",
+          "priceUsd": 2504.31,
+          "sma20": 2662.65,
+          "sma50": 2553.76,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-12",
+          "priceUsd": 2534.63,
+          "sma20": 2650.62,
+          "sma50": 2555.98,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-13",
+          "priceUsd": 2445.89,
+          "sma20": 2635.28,
+          "sma50": 2555.65,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-14",
+          "priceUsd": 2496.59,
+          "sma20": 2625.89,
+          "sma50": 2555.95,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-15",
+          "priceUsd": 2419.69,
+          "sma20": 2612.52,
+          "sma50": 2555.5,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-16",
+          "priceUsd": 2439.96,
+          "sma20": 2599.98,
+          "sma50": 2554.17,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-17",
+          "priceUsd": 2420.56,
+          "sma20": 2586.22,
+          "sma50": 2552.35,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-18",
+          "priceUsd": 2400.31,
+          "sma20": 2571.86,
+          "sma50": 2551.51,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-19",
+          "priceUsd": 2407.84,
+          "sma20": 2557.86,
+          "sma50": 2550.53,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-20",
+          "priceUsd": 2405.92,
+          "sma20": 2544.29,
+          "sma50": 2550.32,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-21",
+          "priceUsd": 2446.49,
+          "sma20": 2532.37,
+          "sma50": 2549.92,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-22",
+          "priceUsd": 2472.68,
+          "sma20": 2520.74,
+          "sma50": 2551.02,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-23",
+          "priceUsd": 2386.48,
+          "sma20": 2506.67,
+          "sma50": 2550.93,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-24",
+          "priceUsd": 2384.75,
+          "sma20": 2491.56,
+          "sma50": 2548.48,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-25",
+          "priceUsd": 2356.57,
+          "sma20": 2473.1,
+          "sma50": 2546.49,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-26",
+          "priceUsd": 2326.83,
+          "sma20": 2453.92,
+          "sma50": 2543.42,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-27",
+          "priceUsd": 2320.67,
+          "sma20": 2435.09,
+          "sma50": 2539.56,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-28",
+          "priceUsd": 2347.32,
+          "sma20": 2423.8,
+          "sma50": 2536.71,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-29",
+          "priceUsd": 2357.47,
+          "sma20": 2418.03,
+          "sma50": 2534.16,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-30",
+          "priceUsd": 2249.48,
+          "sma20": 2406.22,
+          "sma50": 2529.8,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-31",
+          "priceUsd": 2242.5,
+          "sma20": 2393.13,
+          "sma50": 2525.9,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-01",
+          "priceUsd": 2254.13,
+          "sma20": 2379.11,
+          "sma50": 2520.69,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-02",
+          "priceUsd": 2273.92,
+          "sma20": 2370.51,
+          "sma50": 2515.66,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-03",
+          "priceUsd": 2250.22,
+          "sma20": 2358.19,
+          "sma50": 2511.13,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-04",
+          "priceUsd": 2273.63,
+          "sma20": 2350.89,
+          "sma50": 2506.31,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-05",
+          "priceUsd": 2423.08,
+          "sma20": 2350.04,
+          "sma50": 2506.82,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-06",
+          "priceUsd": 2235.77,
+          "sma20": 2340.8,
+          "sma50": 2503.22,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-07",
+          "priceUsd": 2236.28,
+          "sma20": 2332.6,
+          "sma50": 2499.02,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-08",
+          "priceUsd": 2237.05,
+          "sma20": 2324.06,
+          "sma50": 2491.53,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-09",
+          "priceUsd": 2124.38,
+          "sma20": 2309.99,
+          "sma50": 2481.38,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-10",
+          "priceUsd": 2132.14,
+          "sma20": 2294.27,
+          "sma50": 2471.12,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-11",
+          "priceUsd": 2050.34,
+          "sma20": 2273.15,
+          "sma50": 2456.63,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-12",
+          "priceUsd": 2055.37,
+          "sma20": 2256.6,
+          "sma50": 2442.68,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-13",
+          "priceUsd": 2017.35,
+          "sma20": 2238.23,
+          "sma50": 2429.34,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-14",
+          "priceUsd": 1932.28,
+          "sma20": 2217.01,
+          "sma50": 2414.24,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-15",
+          "priceUsd": 1768.45,
+          "sma20": 2189.09,
+          "sma50": 2395.8,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-16",
+          "priceUsd": 1834.53,
+          "sma20": 2164.79,
+          "sma50": 2378.57,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-17",
+          "priceUsd": 1819.45,
+          "sma20": 2138.39,
+          "sma50": 2361.21,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-18",
+          "priceUsd": 1822.96,
+          "sma20": 2111.67,
+          "sma50": 2343.91,
+          "sma200": 2138.22
+        },
+        {
+          "date": "2026-11-19",
+          "priceUsd": 1775.1,
+          "sma20": 2087.95,
+          "sma50": 2325.87,
+          "sma200": 2135.51
+        },
+        {
+          "date": "2026-11-20",
+          "priceUsd": 1755.59,
+          "sma20": 2063.6,
+          "sma50": 2307.29,
+          "sma200": 2132.68
+        },
+        {
+          "date": "2026-11-21",
+          "priceUsd": 1619.51,
+          "sma20": 2031.87,
+          "sma50": 2285.57,
+          "sma200": 2129.04
+        },
+        {
+          "date": "2026-11-22",
+          "priceUsd": 1682.85,
+          "sma20": 2002.32,
+          "sma50": 2265.87,
+          "sma200": 2125.66
+        },
+        {
+          "date": "2026-11-23",
+          "priceUsd": 1721.62,
+          "sma20": 1975.89,
+          "sma50": 2246.56,
+          "sma200": 2122.51
+        },
+        {
+          "date": "2026-11-24",
+          "priceUsd": 1709.32,
+          "sma20": 1947.67,
+          "sma50": 2226.23,
+          "sma200": 2119.6
+        },
+        {
+          "date": "2026-11-25",
+          "priceUsd": 1677.95,
+          "sma20": 1910.41,
+          "sma50": 2205.58,
+          "sma200": 2116.45
+        },
+        {
+          "date": "2026-11-26",
+          "priceUsd": 1690.52,
+          "sma20": 1883.15,
+          "sma50": 2185.45,
+          "sma200": 2113.27
+        },
+        {
+          "date": "2026-11-27",
+          "priceUsd": 1687.92,
+          "sma20": 1855.73,
+          "sma50": 2167.74,
+          "sma200": 2109.86
+        },
+        {
+          "date": "2026-11-28",
+          "priceUsd": 1661.11,
+          "sma20": 1826.94,
+          "sma50": 2151.51,
+          "sma200": 2106.47
+        },
+        {
+          "date": "2026-11-29",
+          "priceUsd": 1646.13,
+          "sma20": 1803.02,
+          "sma50": 2134.72,
+          "sma200": 2103.32
+        },
+        {
+          "date": "2026-11-30",
+          "priceUsd": 1654.84,
+          "sma20": 1779.16,
+          "sma50": 2117.73,
+          "sma200": 2100.3
+        },
+        {
+          "date": "2026-12-01",
+          "priceUsd": 1663.67,
+          "sma20": 1759.83,
+          "sma50": 2100.31,
+          "sma200": 2097.21
+        },
+        {
+          "date": "2026-12-02",
+          "priceUsd": 1661.87,
+          "sma20": 1740.15,
+          "sma50": 2084.63,
+          "sma200": 2094.4
+        },
+        {
+          "date": "2026-12-03",
+          "priceUsd": 1645.41,
+          "sma20": 1721.55,
+          "sma50": 2067.61,
+          "sma200": 2091.73
+        },
+        {
+          "date": "2026-12-04",
+          "priceUsd": 1614.5,
+          "sma20": 1705.66,
+          "sma50": 2051.5,
+          "sma200": 2089.14
+        },
+        {
+          "date": "2026-12-05",
+          "priceUsd": 1412.19,
+          "sma20": 1687.85,
+          "sma50": 2030.95,
+          "sma200": 2085.56
+        },
+        {
+          "date": "2026-12-06",
+          "priceUsd": 1328.51,
+          "sma20": 1662.55,
+          "sma50": 2009.11,
+          "sma200": 2081.66
+        },
+        {
+          "date": "2026-12-07",
+          "priceUsd": 1431.28,
+          "sma20": 1643.14,
+          "sma50": 1989.72,
+          "sma200": 2078.18
+        },
+        {
+          "date": "2026-12-08",
+          "priceUsd": 1447.79,
+          "sma20": 1624.38,
+          "sma50": 1970.52,
+          "sma200": 2074.75
+        }
+      ]
+    },
+    {
+      "id": "solana",
+      "symbol": "SOL",
+      "name": "Solana",
+      "tier": "Tier 2 — High-Speed Layer 1",
+      "shariahStatus": "Shariah-Compliant (SC Malaysia SAC, 264th Meeting — 12 Jan 2023)",
+      "priceUsd": 59.66,
+      "priceMyr": 248.11,
+      "change24h": -3.79,
+      "change7d": -19.24,
+      "change30d": -33.15,
+      "change1y": -55.59,
+      "marketCapUsd": 35424829747,
+      "volume24hUsd": 3562318416,
+      "circulatingSupply": 593811372,
+      "maxSupply": null,
+      "athUsd": 293.31,
+      "athDrawdownPct": -79.66,
+      "indicators": {
+        "sma20": 68.58,
+        "sma50": 82.47,
+        "sma200": 86.66,
+        "rsi14": 29.76,
+        "rsiLabel": "Oversold — Historically Strong Value Zone",
+        "trendRegime": "Downtrend (Bearish Structure)",
+        "volatility30dPct": 88.61,
+        "volatilityCategory": "High (>80%)",
+        "support1Usd": 56.57,
+        "support2Usd": 56.57,
+        "resistance1Usd": 86.6,
+        "resistance2Usd": 122.08
+      },
+      "dcaScore": {
+        "total": 95,
+        "zone": "Strong Accumulation Zone",
+        "breakdown": {
+          "rsiPts": 27.1,
+          "sma200Pts": 25,
+          "sentimentPts": 23.3,
+          "drawdownPts": 20
+        }
+      },
+      "plainEnglishSummary": "Solana (SOL) trades at RM 248.11 ($59.66), sitting 31.2% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 29.8 (Oversold — Historically Strong Value Zone), yielding a Shariah DCA Zone Score of 95/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 235.27 ($56.57).",
+      "history90d": [
+        {
+          "date": "2026-09-10",
+          "priceUsd": 101.57,
+          "sma20": 101.43,
+          "sma50": 85.93,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-11",
+          "priceUsd": 98.63,
+          "sma20": 101.68,
+          "sma50": 86.34,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-12",
+          "priceUsd": 102.39,
+          "sma20": 102.11,
+          "sma50": 86.87,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-13",
+          "priceUsd": 101.75,
+          "sma20": 102.42,
+          "sma50": 87.43,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-14",
+          "priceUsd": 99.33,
+          "sma20": 102.45,
+          "sma50": 87.93,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-15",
+          "priceUsd": 102.51,
+          "sma20": 102.74,
+          "sma50": 88.44,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-16",
+          "priceUsd": 96.87,
+          "sma20": 102.48,
+          "sma50": 88.9,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-17",
+          "priceUsd": 98.54,
+          "sma20": 101.95,
+          "sma50": 89.39,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-18",
+          "priceUsd": 101.57,
+          "sma20": 101.82,
+          "sma50": 89.95,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-19",
+          "priceUsd": 112.7,
+          "sma20": 102.18,
+          "sma50": 90.72,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-20",
+          "priceUsd": 111.02,
+          "sma20": 102.65,
+          "sma50": 91.48,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-21",
+          "priceUsd": 111.15,
+          "sma20": 103.05,
+          "sma50": 92.27,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-22",
+          "priceUsd": 118.87,
+          "sma20": 104,
+          "sma50": 93.17,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-23",
+          "priceUsd": 118.51,
+          "sma20": 104.91,
+          "sma50": 94.07,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-24",
+          "priceUsd": 114.99,
+          "sma20": 105.46,
+          "sma50": 94.9,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-25",
+          "priceUsd": 117.01,
+          "sma20": 106.21,
+          "sma50": 95.76,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-26",
+          "priceUsd": 122.08,
+          "sma20": 107.16,
+          "sma50": 96.75,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-27",
+          "priceUsd": 121.38,
+          "sma20": 107.9,
+          "sma50": 97.7,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-28",
+          "priceUsd": 121.96,
+          "sma20": 108.81,
+          "sma50": 98.62,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-29",
+          "priceUsd": 118.82,
+          "sma20": 109.58,
+          "sma50": 99.48,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-30",
+          "priceUsd": 119.09,
+          "sma20": 110.46,
+          "sma50": 100.34,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-01",
+          "priceUsd": 118.04,
+          "sma20": 111.43,
+          "sma50": 101.18,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-02",
+          "priceUsd": 118.38,
+          "sma20": 112.23,
+          "sma50": 102.03,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-03",
+          "priceUsd": 118.59,
+          "sma20": 113.07,
+          "sma50": 102.88,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-04",
+          "priceUsd": 119.6,
+          "sma20": 114.08,
+          "sma50": 103.76,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-05",
+          "priceUsd": 121.52,
+          "sma20": 115.03,
+          "sma50": 104.69,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-06",
+          "priceUsd": 120.76,
+          "sma20": 116.23,
+          "sma50": 105.61,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-07",
+          "priceUsd": 120.68,
+          "sma20": 117.34,
+          "sma50": 106.51,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-08",
+          "priceUsd": 116.23,
+          "sma20": 118.07,
+          "sma50": 107.29,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-09",
+          "priceUsd": 109.51,
+          "sma20": 117.91,
+          "sma50": 107.78,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-10",
+          "priceUsd": 109.07,
+          "sma20": 117.81,
+          "sma50": 108.2,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-11",
+          "priceUsd": 110,
+          "sma20": 117.75,
+          "sma50": 108.53,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-12",
+          "priceUsd": 111.25,
+          "sma20": 117.37,
+          "sma50": 108.88,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-13",
+          "priceUsd": 105.64,
+          "sma20": 116.73,
+          "sma50": 109.08,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-14",
+          "priceUsd": 106.75,
+          "sma20": 116.32,
+          "sma50": 109.24,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-15",
+          "priceUsd": 104.19,
+          "sma20": 115.68,
+          "sma50": 109.39,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-16",
+          "priceUsd": 105.34,
+          "sma20": 114.84,
+          "sma50": 109.46,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-17",
+          "priceUsd": 104.32,
+          "sma20": 113.99,
+          "sma50": 109.36,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-18",
+          "priceUsd": 103.36,
+          "sma20": 113.06,
+          "sma50": 109.35,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-19",
+          "priceUsd": 104,
+          "sma20": 112.32,
+          "sma50": 109.31,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-20",
+          "priceUsd": 104.98,
+          "sma20": 111.61,
+          "sma50": 109.38,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-21",
+          "priceUsd": 106.39,
+          "sma20": 111.03,
+          "sma50": 109.45,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-22",
+          "priceUsd": 106.94,
+          "sma20": 110.46,
+          "sma50": 109.59,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-23",
+          "priceUsd": 103.54,
+          "sma20": 109.7,
+          "sma50": 109.65,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-24",
+          "priceUsd": 102.74,
+          "sma20": 108.86,
+          "sma50": 109.63,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-25",
+          "priceUsd": 102.27,
+          "sma20": 107.9,
+          "sma50": 109.63,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-26",
+          "priceUsd": 101.24,
+          "sma20": 106.92,
+          "sma50": 109.59,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-27",
+          "priceUsd": 100.75,
+          "sma20": 105.93,
+          "sma50": 109.48,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-28",
+          "priceUsd": 101.2,
+          "sma20": 105.17,
+          "sma50": 109.43,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-29",
+          "priceUsd": 102.32,
+          "sma20": 104.81,
+          "sma50": 109.41,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-30",
+          "priceUsd": 95.47,
+          "sma20": 104.13,
+          "sma50": 109.28,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-31",
+          "priceUsd": 96.25,
+          "sma20": 103.45,
+          "sma50": 109.24,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-01",
+          "priceUsd": 95.42,
+          "sma20": 102.66,
+          "sma50": 109.1,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-02",
+          "priceUsd": 94.48,
+          "sma20": 102.1,
+          "sma50": 108.95,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-03",
+          "priceUsd": 91.84,
+          "sma20": 101.35,
+          "sma50": 108.8,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-04",
+          "priceUsd": 92.78,
+          "sma20": 100.78,
+          "sma50": 108.61,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-05",
+          "priceUsd": 95.51,
+          "sma20": 100.29,
+          "sma50": 108.58,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-06",
+          "priceUsd": 89.23,
+          "sma20": 99.54,
+          "sma50": 108.39,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-07",
+          "priceUsd": 90.06,
+          "sma20": 98.87,
+          "sma50": 108.16,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-08",
+          "priceUsd": 89.7,
+          "sma20": 98.16,
+          "sma50": 107.7,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-09",
+          "priceUsd": 86.41,
+          "sma20": 97.23,
+          "sma50": 107.21,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-10",
+          "priceUsd": 86.6,
+          "sma20": 96.24,
+          "sma50": 106.72,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-11",
+          "priceUsd": 83.27,
+          "sma20": 95.05,
+          "sma50": 106.01,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-12",
+          "priceUsd": 83.24,
+          "sma20": 94.04,
+          "sma50": 105.3,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-13",
+          "priceUsd": 81.64,
+          "sma20": 92.99,
+          "sma50": 104.64,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-14",
+          "priceUsd": 78.26,
+          "sma20": 91.78,
+          "sma50": 103.86,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-15",
+          "priceUsd": 70.24,
+          "sma20": 90.23,
+          "sma50": 102.83,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-16",
+          "priceUsd": 72.71,
+          "sma20": 88.83,
+          "sma50": 101.85,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-17",
+          "priceUsd": 71.52,
+          "sma20": 87.35,
+          "sma50": 100.84,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-18",
+          "priceUsd": 75.12,
+          "sma20": 85.99,
+          "sma50": 99.97,
+          "sma200": 88.69
+        },
+        {
+          "date": "2026-11-19",
+          "priceUsd": 73.56,
+          "sma20": 84.89,
+          "sma50": 99.06,
+          "sma200": 88.63
+        },
+        {
+          "date": "2026-11-20",
+          "priceUsd": 73.07,
+          "sma20": 83.73,
+          "sma50": 98.16,
+          "sma200": 88.58
+        },
+        {
+          "date": "2026-11-21",
+          "priceUsd": 68.76,
+          "sma20": 82.4,
+          "sma50": 97.17,
+          "sma200": 88.5
+        },
+        {
+          "date": "2026-11-22",
+          "priceUsd": 70.2,
+          "sma20": 81.19,
+          "sma50": 96.2,
+          "sma200": 88.42
+        },
+        {
+          "date": "2026-11-23",
+          "priceUsd": 70.61,
+          "sma20": 80.13,
+          "sma50": 95.22,
+          "sma200": 88.33
+        },
+        {
+          "date": "2026-11-24",
+          "priceUsd": 71.99,
+          "sma20": 79.09,
+          "sma50": 94.23,
+          "sma200": 88.25
+        },
+        {
+          "date": "2026-11-25",
+          "priceUsd": 69.62,
+          "sma20": 77.79,
+          "sma50": 93.21,
+          "sma200": 88.14
+        },
+        {
+          "date": "2026-11-26",
+          "priceUsd": 70.38,
+          "sma20": 76.85,
+          "sma50": 92.2,
+          "sma200": 88.02
+        },
+        {
+          "date": "2026-11-27",
+          "priceUsd": 70.97,
+          "sma20": 75.89,
+          "sma50": 91.29,
+          "sma200": 87.89
+        },
+        {
+          "date": "2026-11-28",
+          "priceUsd": 71.59,
+          "sma20": 74.99,
+          "sma50": 90.54,
+          "sma200": 87.77
+        },
+        {
+          "date": "2026-11-29",
+          "priceUsd": 70.46,
+          "sma20": 74.19,
+          "sma50": 89.76,
+          "sma200": 87.65
+        },
+        {
+          "date": "2026-11-30",
+          "priceUsd": 71.32,
+          "sma20": 73.43,
+          "sma50": 88.99,
+          "sma200": 87.55
+        },
+        {
+          "date": "2026-12-01",
+          "priceUsd": 72.48,
+          "sma20": 72.89,
+          "sma50": 88.21,
+          "sma200": 87.45
+        },
+        {
+          "date": "2026-12-02",
+          "priceUsd": 72.41,
+          "sma20": 72.35,
+          "sma50": 87.55,
+          "sma200": 87.37
+        },
+        {
+          "date": "2026-12-03",
+          "priceUsd": 70.46,
+          "sma20": 71.79,
+          "sma50": 86.82,
+          "sma200": 87.29
+        },
+        {
+          "date": "2026-12-04",
+          "priceUsd": 68.79,
+          "sma20": 71.31,
+          "sma50": 86.12,
+          "sma200": 87.2
+        },
+        {
+          "date": "2026-12-05",
+          "priceUsd": 57.54,
+          "sma20": 70.68,
+          "sma50": 85.16,
+          "sma200": 87.07
+        },
+        {
+          "date": "2026-12-06",
+          "priceUsd": 56.57,
+          "sma20": 69.87,
+          "sma50": 84.21,
+          "sma200": 86.93
+        },
+        {
+          "date": "2026-12-07",
+          "priceUsd": 61.15,
+          "sma20": 69.35,
+          "sma50": 83.36,
+          "sma200": 86.8
+        },
+        {
+          "date": "2026-12-08",
+          "priceUsd": 59.66,
+          "sma20": 68.58,
+          "sma50": 82.47,
+          "sma200": 86.66
+        }
+      ]
+    },
+    {
+      "id": "ripple",
+      "symbol": "XRP",
+      "name": "XRP",
+      "tier": "Tier 2 — Cross-Border Settlement",
+      "shariahStatus": "Shariah-Compliant (SC Malaysia SAC, 234th Meeting — 20 Jul 2020)",
+      "priceUsd": 0.7917,
+      "priceMyr": 3.29,
+      "change24h": 0.89,
+      "change7d": -17.09,
+      "change30d": -31.71,
+      "change1y": -61.74,
+      "marketCapUsd": 50288302141,
+      "volume24hUsd": 2111117799,
+      "circulatingSupply": 63516606953,
+      "maxSupply": 100000000000,
+      "athUsd": 3.65,
+      "athDrawdownPct": -78.31,
+      "indicators": {
+        "sma20": 0.8981,
+        "sma50": 1.0736,
+        "sma200": 1.1989,
+        "rsi14": 29.63,
+        "rsiLabel": "Oversold — Historically Strong Value Zone",
+        "trendRegime": "Downtrend (Bearish Structure)",
+        "volatility30dPct": 80.77,
+        "volatilityCategory": "High (>80%)",
+        "support1Usd": 0.7344,
+        "support2Usd": 0.7344,
+        "resistance1Usd": 1.1125,
+        "resistance2Usd": 1.5713
+      },
+      "dcaScore": {
+        "total": 96,
+        "zone": "Strong Accumulation Zone",
+        "breakdown": {
+          "rsiPts": 27.2,
+          "sma200Pts": 25,
+          "sentimentPts": 23.3,
+          "drawdownPts": 20
+        }
+      },
+      "plainEnglishSummary": "XRP (XRP) trades at RM 3.29 ($0.7917), sitting 34.0% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 29.6 (Oversold — Historically Strong Value Zone), yielding a Shariah DCA Zone Score of 96/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 3.05 ($0.7344).",
+      "history90d": [
+        {
+          "date": "2026-09-10",
+          "priceUsd": 1.3947,
+          "sma20": 1.417,
+          "sma50": 1.2026,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-11",
+          "priceUsd": 1.334,
+          "sma20": 1.411,
+          "sma50": 1.2065,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-12",
+          "priceUsd": 1.3558,
+          "sma20": 1.4056,
+          "sma50": 1.2115,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-13",
+          "priceUsd": 1.3662,
+          "sma20": 1.3979,
+          "sma50": 1.217,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-14",
+          "priceUsd": 1.3416,
+          "sma20": 1.391,
+          "sma50": 1.2218,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-15",
+          "priceUsd": 1.4232,
+          "sma20": 1.3904,
+          "sma50": 1.2281,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-16",
+          "priceUsd": 1.2833,
+          "sma20": 1.3835,
+          "sma50": 1.2324,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-17",
+          "priceUsd": 1.2983,
+          "sma20": 1.3757,
+          "sma50": 1.237,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-18",
+          "priceUsd": 1.2954,
+          "sma20": 1.3713,
+          "sma50": 1.2415,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-19",
+          "priceUsd": 1.396,
+          "sma20": 1.3713,
+          "sma50": 1.2478,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-20",
+          "priceUsd": 1.41,
+          "sma20": 1.3739,
+          "sma50": 1.2548,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-21",
+          "priceUsd": 1.4102,
+          "sma20": 1.3754,
+          "sma50": 1.2618,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-22",
+          "priceUsd": 1.535,
+          "sma20": 1.3846,
+          "sma50": 1.2707,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-23",
+          "priceUsd": 1.5713,
+          "sma20": 1.3957,
+          "sma50": 1.2807,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-24",
+          "priceUsd": 1.5011,
+          "sma20": 1.3982,
+          "sma50": 1.2892,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-25",
+          "priceUsd": 1.534,
+          "sma20": 1.4049,
+          "sma50": 1.2987,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-26",
+          "priceUsd": 1.5681,
+          "sma20": 1.4127,
+          "sma50": 1.3094,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-27",
+          "priceUsd": 1.5273,
+          "sma20": 1.4179,
+          "sma50": 1.3195,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-28",
+          "priceUsd": 1.5165,
+          "sma20": 1.424,
+          "sma50": 1.3291,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-29",
+          "priceUsd": 1.4959,
+          "sma20": 1.4279,
+          "sma50": 1.3384,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-30",
+          "priceUsd": 1.4901,
+          "sma20": 1.4327,
+          "sma50": 1.348,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-01",
+          "priceUsd": 1.4896,
+          "sma20": 1.4404,
+          "sma50": 1.3573,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-02",
+          "priceUsd": 1.4941,
+          "sma20": 1.4474,
+          "sma50": 1.3671,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-03",
+          "priceUsd": 1.4846,
+          "sma20": 1.4533,
+          "sma50": 1.3766,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-04",
+          "priceUsd": 1.4862,
+          "sma20": 1.4605,
+          "sma50": 1.3864,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-05",
+          "priceUsd": 1.5197,
+          "sma20": 1.4653,
+          "sma50": 1.3968,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-06",
+          "priceUsd": 1.5077,
+          "sma20": 1.4765,
+          "sma50": 1.4071,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-07",
+          "priceUsd": 1.4968,
+          "sma20": 1.4865,
+          "sma50": 1.4169,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-08",
+          "priceUsd": 1.4208,
+          "sma20": 1.4927,
+          "sma50": 1.4253,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-09",
+          "priceUsd": 1.3793,
+          "sma20": 1.4919,
+          "sma50": 1.4308,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-10",
+          "priceUsd": 1.3947,
+          "sma20": 1.4911,
+          "sma50": 1.4333,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-11",
+          "priceUsd": 1.4012,
+          "sma20": 1.4907,
+          "sma50": 1.4323,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-12",
+          "priceUsd": 1.409,
+          "sma20": 1.4844,
+          "sma50": 1.4312,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-13",
+          "priceUsd": 1.341,
+          "sma20": 1.4729,
+          "sma50": 1.4276,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-14",
+          "priceUsd": 1.3651,
+          "sma20": 1.4661,
+          "sma50": 1.4253,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-15",
+          "priceUsd": 1.3306,
+          "sma20": 1.4559,
+          "sma50": 1.4232,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-16",
+          "priceUsd": 1.3335,
+          "sma20": 1.4442,
+          "sma50": 1.4214,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-17",
+          "priceUsd": 1.31,
+          "sma20": 1.4333,
+          "sma50": 1.4186,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-18",
+          "priceUsd": 1.2927,
+          "sma20": 1.4221,
+          "sma50": 1.4168,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-19",
+          "priceUsd": 1.3057,
+          "sma20": 1.4126,
+          "sma50": 1.4149,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-20",
+          "priceUsd": 1.3031,
+          "sma20": 1.4033,
+          "sma50": 1.4139,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-21",
+          "priceUsd": 1.3343,
+          "sma20": 1.3955,
+          "sma50": 1.4129,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-22",
+          "priceUsd": 1.3651,
+          "sma20": 1.389,
+          "sma50": 1.4132,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-23",
+          "priceUsd": 1.308,
+          "sma20": 1.3802,
+          "sma50": 1.4124,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-24",
+          "priceUsd": 1.2938,
+          "sma20": 1.3706,
+          "sma50": 1.4092,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-25",
+          "priceUsd": 1.2983,
+          "sma20": 1.3595,
+          "sma50": 1.4072,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-26",
+          "priceUsd": 1.2944,
+          "sma20": 1.3489,
+          "sma50": 1.4049,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-27",
+          "priceUsd": 1.3068,
+          "sma20": 1.3394,
+          "sma50": 1.4025,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-28",
+          "priceUsd": 1.3294,
+          "sma20": 1.3348,
+          "sma50": 1.4012,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-29",
+          "priceUsd": 1.3246,
+          "sma20": 1.3321,
+          "sma50": 1.3994,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-30",
+          "priceUsd": 1.2357,
+          "sma20": 1.3241,
+          "sma50": 1.3962,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-31",
+          "priceUsd": 1.2548,
+          "sma20": 1.3168,
+          "sma50": 1.3946,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-01",
+          "priceUsd": 1.2505,
+          "sma20": 1.3089,
+          "sma50": 1.3925,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-02",
+          "priceUsd": 1.2496,
+          "sma20": 1.3043,
+          "sma50": 1.3902,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-03",
+          "priceUsd": 1.2488,
+          "sma20": 1.2985,
+          "sma50": 1.3883,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-04",
+          "priceUsd": 1.2761,
+          "sma20": 1.2958,
+          "sma50": 1.3854,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-05",
+          "priceUsd": 1.3043,
+          "sma20": 1.2943,
+          "sma50": 1.3858,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-06",
+          "priceUsd": 1.2065,
+          "sma20": 1.2891,
+          "sma50": 1.3839,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-07",
+          "priceUsd": 1.1785,
+          "sma20": 1.2834,
+          "sma50": 1.3816,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-08",
+          "priceUsd": 1.1629,
+          "sma20": 1.2763,
+          "sma50": 1.3769,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-09",
+          "priceUsd": 1.1125,
+          "sma20": 1.2667,
+          "sma50": 1.371,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-10",
+          "priceUsd": 1.0973,
+          "sma20": 1.2549,
+          "sma50": 1.3647,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-11",
+          "priceUsd": 1.0554,
+          "sma20": 1.2394,
+          "sma50": 1.3551,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-12",
+          "priceUsd": 1.0518,
+          "sma20": 1.2266,
+          "sma50": 1.3447,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-13",
+          "priceUsd": 1.0402,
+          "sma20": 1.2139,
+          "sma50": 1.3355,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-14",
+          "priceUsd": 1.0111,
+          "sma20": 1.1996,
+          "sma50": 1.3251,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-15",
+          "priceUsd": 0.9137,
+          "sma20": 1.1805,
+          "sma50": 1.312,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-16",
+          "priceUsd": 0.9741,
+          "sma20": 1.1639,
+          "sma50": 1.3009,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-17",
+          "priceUsd": 0.9546,
+          "sma20": 1.1452,
+          "sma50": 1.2897,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-18",
+          "priceUsd": 0.9829,
+          "sma20": 1.1281,
+          "sma50": 1.2794,
+          "sma200": 1.2505
+        },
+        {
+          "date": "2026-11-19",
+          "priceUsd": 0.9668,
+          "sma20": 1.1146,
+          "sma50": 1.269,
+          "sma200": 1.2484
+        },
+        {
+          "date": "2026-11-20",
+          "priceUsd": 0.9595,
+          "sma20": 1.0999,
+          "sma50": 1.2584,
+          "sma200": 1.2462
+        },
+        {
+          "date": "2026-11-21",
+          "priceUsd": 0.9093,
+          "sma20": 1.0828,
+          "sma50": 1.2467,
+          "sma200": 1.2438
+        },
+        {
+          "date": "2026-11-22",
+          "priceUsd": 0.9309,
+          "sma20": 1.0669,
+          "sma50": 1.2356,
+          "sma200": 1.2414
+        },
+        {
+          "date": "2026-11-23",
+          "priceUsd": 0.9277,
+          "sma20": 1.0508,
+          "sma50": 1.2244,
+          "sma200": 1.2389
+        },
+        {
+          "date": "2026-11-24",
+          "priceUsd": 0.9398,
+          "sma20": 1.034,
+          "sma50": 1.2128,
+          "sma200": 1.2366
+        },
+        {
+          "date": "2026-11-25",
+          "priceUsd": 0.9241,
+          "sma20": 1.015,
+          "sma50": 1.2011,
+          "sma200": 1.2341
+        },
+        {
+          "date": "2026-11-26",
+          "priceUsd": 0.9364,
+          "sma20": 1.0015,
+          "sma50": 1.1899,
+          "sma200": 1.2317
+        },
+        {
+          "date": "2026-11-27",
+          "priceUsd": 0.9428,
+          "sma20": 0.9897,
+          "sma50": 1.1804,
+          "sma200": 1.2291
+        },
+        {
+          "date": "2026-11-28",
+          "priceUsd": 0.9479,
+          "sma20": 0.9789,
+          "sma50": 1.1718,
+          "sma200": 1.2264
+        },
+        {
+          "date": "2026-11-29",
+          "priceUsd": 0.9391,
+          "sma20": 0.9703,
+          "sma50": 1.1626,
+          "sma200": 1.2239
+        },
+        {
+          "date": "2026-11-30",
+          "priceUsd": 0.9387,
+          "sma20": 0.9623,
+          "sma50": 1.1534,
+          "sma200": 1.2215
+        },
+        {
+          "date": "2026-12-01",
+          "priceUsd": 0.9422,
+          "sma20": 0.9567,
+          "sma50": 1.1441,
+          "sma200": 1.2188
+        },
+        {
+          "date": "2026-12-02",
+          "priceUsd": 0.9465,
+          "sma20": 0.9514,
+          "sma50": 1.1362,
+          "sma200": 1.2164
+        },
+        {
+          "date": "2026-12-03",
+          "priceUsd": 0.9261,
+          "sma20": 0.9457,
+          "sma50": 1.1274,
+          "sma200": 1.2139
+        },
+        {
+          "date": "2026-12-04",
+          "priceUsd": 0.8506,
+          "sma20": 0.9377,
+          "sma50": 1.1178,
+          "sma200": 1.2112
+        },
+        {
+          "date": "2026-12-05",
+          "priceUsd": 0.7344,
+          "sma20": 0.9287,
+          "sma50": 1.1058,
+          "sma200": 1.2079
+        },
+        {
+          "date": "2026-12-06",
+          "priceUsd": 0.7372,
+          "sma20": 0.9169,
+          "sma50": 1.0943,
+          "sma200": 1.2048
+        },
+        {
+          "date": "2026-12-07",
+          "priceUsd": 0.7695,
+          "sma20": 0.9076,
+          "sma50": 1.0839,
+          "sma200": 1.2018
+        },
+        {
+          "date": "2026-12-08",
+          "priceUsd": 0.7917,
+          "sma20": 0.8981,
+          "sma50": 1.0736,
+          "sma200": 1.1989
+        }
+      ]
+    },
+    {
+      "id": "cardano",
+      "symbol": "ADA",
+      "name": "Cardano",
+      "tier": "Tier 2 — Research-Driven L1",
+      "shariahStatus": "Shariah-Compliant (SC Malaysia SAC, 264th Meeting — 12 Jan 2023)",
+      "priceUsd": 0.129,
+      "priceMyr": 0.5364,
+      "change24h": -1.62,
+      "change7d": -14.87,
+      "change30d": -28.5,
+      "change1y": -69.49,
+      "marketCapUsd": 4849014113,
+      "volume24hUsd": 229319116,
+      "circulatingSupply": 37597273409,
+      "maxSupply": 45000000000,
+      "athUsd": 3.09,
+      "athDrawdownPct": -95.83,
+      "indicators": {
+        "sma20": 0.1421,
+        "sma50": 0.1702,
+        "sma200": 0.1912,
+        "rsi14": 31.36,
+        "rsiLabel": "Cooling / Accumulation Friendly",
+        "trendRegime": "Downtrend (Bearish Structure)",
+        "volatility30dPct": 82.03,
+        "volatilityCategory": "High (>80%)",
+        "support1Usd": 0.1213,
+        "support2Usd": 0.1213,
+        "resistance1Usd": 0.1772,
+        "resistance2Usd": 0.2704
+      },
+      "dcaScore": {
+        "total": 95,
+        "zone": "Strong Accumulation Zone",
+        "breakdown": {
+          "rsiPts": 26.2,
+          "sma200Pts": 25,
+          "sentimentPts": 23.3,
+          "drawdownPts": 20
+        }
+      },
+      "plainEnglishSummary": "Cardano (ADA) trades at RM 0.5364 ($0.1290), sitting 32.5% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 31.4 (Cooling / Accumulation Friendly), yielding a Shariah DCA Zone Score of 95/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 0.5045 ($0.1213).",
+      "history90d": [
+        {
+          "date": "2026-09-10",
+          "priceUsd": 0.2119,
+          "sma20": 0.2129,
+          "sma50": 0.1931,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-11",
+          "priceUsd": 0.2046,
+          "sma20": 0.2116,
+          "sma50": 0.1937,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-12",
+          "priceUsd": 0.2062,
+          "sma20": 0.2107,
+          "sma50": 0.1945,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-13",
+          "priceUsd": 0.2073,
+          "sma20": 0.2097,
+          "sma50": 0.1954,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-14",
+          "priceUsd": 0.2036,
+          "sma20": 0.2088,
+          "sma50": 0.1961,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-15",
+          "priceUsd": 0.2085,
+          "sma20": 0.2088,
+          "sma50": 0.197,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-16",
+          "priceUsd": 0.1954,
+          "sma20": 0.2079,
+          "sma50": 0.1978,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-17",
+          "priceUsd": 0.1962,
+          "sma20": 0.207,
+          "sma50": 0.1985,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-18",
+          "priceUsd": 0.2025,
+          "sma20": 0.207,
+          "sma50": 0.1993,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-19",
+          "priceUsd": 0.2245,
+          "sma20": 0.2081,
+          "sma50": 0.2004,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-20",
+          "priceUsd": 0.2278,
+          "sma20": 0.2099,
+          "sma50": 0.2016,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-21",
+          "priceUsd": 0.2279,
+          "sma20": 0.2114,
+          "sma50": 0.2026,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-22",
+          "priceUsd": 0.245,
+          "sma20": 0.2138,
+          "sma50": 0.2038,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-23",
+          "priceUsd": 0.254,
+          "sma20": 0.2165,
+          "sma50": 0.205,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-24",
+          "priceUsd": 0.2385,
+          "sma20": 0.2173,
+          "sma50": 0.2059,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-25",
+          "priceUsd": 0.2476,
+          "sma20": 0.2191,
+          "sma50": 0.207,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-26",
+          "priceUsd": 0.2586,
+          "sma20": 0.2212,
+          "sma50": 0.2082,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-27",
+          "priceUsd": 0.254,
+          "sma20": 0.2227,
+          "sma50": 0.2092,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-28",
+          "priceUsd": 0.255,
+          "sma20": 0.2244,
+          "sma50": 0.2103,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-29",
+          "priceUsd": 0.2472,
+          "sma20": 0.2258,
+          "sma50": 0.2114,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-30",
+          "priceUsd": 0.2444,
+          "sma20": 0.2274,
+          "sma50": 0.2125,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-01",
+          "priceUsd": 0.2465,
+          "sma20": 0.2295,
+          "sma50": 0.2137,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-02",
+          "priceUsd": 0.2463,
+          "sma20": 0.2315,
+          "sma50": 0.2149,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-03",
+          "priceUsd": 0.2443,
+          "sma20": 0.2334,
+          "sma50": 0.2162,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-04",
+          "priceUsd": 0.2439,
+          "sma20": 0.2354,
+          "sma50": 0.2175,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-05",
+          "priceUsd": 0.2597,
+          "sma20": 0.238,
+          "sma50": 0.2191,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-06",
+          "priceUsd": 0.2704,
+          "sma20": 0.2417,
+          "sma50": 0.221,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-07",
+          "priceUsd": 0.2675,
+          "sma20": 0.2453,
+          "sma50": 0.2229,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-08",
+          "priceUsd": 0.2554,
+          "sma20": 0.2479,
+          "sma50": 0.2245,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-09",
+          "priceUsd": 0.232,
+          "sma20": 0.2483,
+          "sma50": 0.2254,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-10",
+          "priceUsd": 0.243,
+          "sma20": 0.2491,
+          "sma50": 0.2263,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-11",
+          "priceUsd": 0.249,
+          "sma20": 0.2501,
+          "sma50": 0.2267,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-12",
+          "priceUsd": 0.252,
+          "sma20": 0.2505,
+          "sma50": 0.2272,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-13",
+          "priceUsd": 0.2329,
+          "sma20": 0.2494,
+          "sma50": 0.2273,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-14",
+          "priceUsd": 0.2358,
+          "sma20": 0.2493,
+          "sma50": 0.2276,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-15",
+          "priceUsd": 0.23,
+          "sma20": 0.2484,
+          "sma50": 0.228,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-16",
+          "priceUsd": 0.2298,
+          "sma20": 0.2469,
+          "sma50": 0.2284,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-17",
+          "priceUsd": 0.2255,
+          "sma20": 0.2455,
+          "sma50": 0.2286,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-18",
+          "priceUsd": 0.2193,
+          "sma20": 0.2437,
+          "sma50": 0.229,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-19",
+          "priceUsd": 0.221,
+          "sma20": 0.2424,
+          "sma50": 0.2293,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-20",
+          "priceUsd": 0.218,
+          "sma20": 0.2411,
+          "sma50": 0.2298,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-21",
+          "priceUsd": 0.2238,
+          "sma20": 0.24,
+          "sma50": 0.2304,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-22",
+          "priceUsd": 0.2251,
+          "sma20": 0.2389,
+          "sma50": 0.2309,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-23",
+          "priceUsd": 0.212,
+          "sma20": 0.2373,
+          "sma50": 0.2312,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-24",
+          "priceUsd": 0.2107,
+          "sma20": 0.2356,
+          "sma50": 0.2309,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-25",
+          "priceUsd": 0.208,
+          "sma20": 0.2331,
+          "sma50": 0.2309,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-26",
+          "priceUsd": 0.2039,
+          "sma20": 0.2297,
+          "sma50": 0.2306,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-27",
+          "priceUsd": 0.2064,
+          "sma20": 0.2267,
+          "sma50": 0.2303,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-28",
+          "priceUsd": 0.2057,
+          "sma20": 0.2242,
+          "sma50": 0.23,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-29",
+          "priceUsd": 0.2059,
+          "sma20": 0.2229,
+          "sma50": 0.2297,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-30",
+          "priceUsd": 0.1902,
+          "sma20": 0.2202,
+          "sma50": 0.2293,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-31",
+          "priceUsd": 0.1951,
+          "sma20": 0.2176,
+          "sma50": 0.2291,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-01",
+          "priceUsd": 0.1928,
+          "sma20": 0.2146,
+          "sma50": 0.2288,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-02",
+          "priceUsd": 0.1929,
+          "sma20": 0.2126,
+          "sma50": 0.2285,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-03",
+          "priceUsd": 0.1885,
+          "sma20": 0.2102,
+          "sma50": 0.2282,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-04",
+          "priceUsd": 0.19,
+          "sma20": 0.2082,
+          "sma50": 0.2278,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-05",
+          "priceUsd": 0.1973,
+          "sma20": 0.2066,
+          "sma50": 0.2279,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-06",
+          "priceUsd": 0.1807,
+          "sma20": 0.2044,
+          "sma50": 0.2276,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-07",
+          "priceUsd": 0.1839,
+          "sma20": 0.2026,
+          "sma50": 0.2272,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-08",
+          "priceUsd": 0.1816,
+          "sma20": 0.2006,
+          "sma50": 0.2263,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-09",
+          "priceUsd": 0.175,
+          "sma20": 0.1985,
+          "sma50": 0.2253,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-10",
+          "priceUsd": 0.1772,
+          "sma20": 0.1961,
+          "sma50": 0.2243,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-11",
+          "priceUsd": 0.1738,
+          "sma20": 0.1936,
+          "sma50": 0.2228,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-12",
+          "priceUsd": 0.1743,
+          "sma20": 0.1917,
+          "sma50": 0.2212,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-13",
+          "priceUsd": 0.1742,
+          "sma20": 0.1899,
+          "sma50": 0.22,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-14",
+          "priceUsd": 0.1685,
+          "sma20": 0.1879,
+          "sma50": 0.2184,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-15",
+          "priceUsd": 0.1477,
+          "sma20": 0.1851,
+          "sma50": 0.2162,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-16",
+          "priceUsd": 0.1553,
+          "sma20": 0.1825,
+          "sma50": 0.2142,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-17",
+          "priceUsd": 0.153,
+          "sma20": 0.1799,
+          "sma50": 0.2121,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-18",
+          "priceUsd": 0.1553,
+          "sma20": 0.1774,
+          "sma50": 0.2103,
+          "sma200": 0.2031
+        },
+        {
+          "date": "2026-11-19",
+          "priceUsd": 0.1513,
+          "sma20": 0.1754,
+          "sma50": 0.2084,
+          "sma200": 0.2026
+        },
+        {
+          "date": "2026-11-20",
+          "priceUsd": 0.1517,
+          "sma20": 0.1733,
+          "sma50": 0.2066,
+          "sma200": 0.2021
+        },
+        {
+          "date": "2026-11-21",
+          "priceUsd": 0.1429,
+          "sma20": 0.1708,
+          "sma50": 0.2045,
+          "sma200": 0.2016
+        },
+        {
+          "date": "2026-11-22",
+          "priceUsd": 0.1443,
+          "sma20": 0.1683,
+          "sma50": 0.2025,
+          "sma200": 0.201
+        },
+        {
+          "date": "2026-11-23",
+          "priceUsd": 0.1447,
+          "sma20": 0.1661,
+          "sma50": 0.2005,
+          "sma200": 0.2004
+        },
+        {
+          "date": "2026-11-24",
+          "priceUsd": 0.1485,
+          "sma20": 0.1641,
+          "sma50": 0.1983,
+          "sma200": 0.1998
+        },
+        {
+          "date": "2026-11-25",
+          "priceUsd": 0.1444,
+          "sma20": 0.1614,
+          "sma50": 0.1958,
+          "sma200": 0.1992
+        },
+        {
+          "date": "2026-11-26",
+          "priceUsd": 0.1458,
+          "sma20": 0.1597,
+          "sma50": 0.1933,
+          "sma200": 0.1986
+        },
+        {
+          "date": "2026-11-27",
+          "priceUsd": 0.1485,
+          "sma20": 0.1579,
+          "sma50": 0.1912,
+          "sma200": 0.1979
+        },
+        {
+          "date": "2026-11-28",
+          "priceUsd": 0.1483,
+          "sma20": 0.1562,
+          "sma50": 0.1895,
+          "sma200": 0.1972
+        },
+        {
+          "date": "2026-11-29",
+          "priceUsd": 0.1456,
+          "sma20": 0.1548,
+          "sma50": 0.1876,
+          "sma200": 0.1966
+        },
+        {
+          "date": "2026-11-30",
+          "priceUsd": 0.1443,
+          "sma20": 0.1531,
+          "sma50": 0.1855,
+          "sma200": 0.196
+        },
+        {
+          "date": "2026-12-01",
+          "priceUsd": 0.1472,
+          "sma20": 0.1518,
+          "sma50": 0.1834,
+          "sma200": 0.1954
+        },
+        {
+          "date": "2026-12-02",
+          "priceUsd": 0.1483,
+          "sma20": 0.1505,
+          "sma50": 0.1817,
+          "sma200": 0.1948
+        },
+        {
+          "date": "2026-12-03",
+          "priceUsd": 0.1436,
+          "sma20": 0.149,
+          "sma50": 0.1798,
+          "sma200": 0.1943
+        },
+        {
+          "date": "2026-12-04",
+          "priceUsd": 0.1409,
+          "sma20": 0.1476,
+          "sma50": 0.1781,
+          "sma200": 0.1937
+        },
+        {
+          "date": "2026-12-05",
+          "priceUsd": 0.1213,
+          "sma20": 0.1463,
+          "sma50": 0.1759,
+          "sma200": 0.1931
+        },
+        {
+          "date": "2026-12-06",
+          "priceUsd": 0.1221,
+          "sma20": 0.1446,
+          "sma50": 0.1738,
+          "sma200": 0.1924
+        },
+        {
+          "date": "2026-12-07",
+          "priceUsd": 0.1289,
+          "sma20": 0.1434,
+          "sma50": 0.172,
+          "sma200": 0.1918
+        },
+        {
+          "date": "2026-12-08",
+          "priceUsd": 0.129,
+          "sma20": 0.1421,
+          "sma50": 0.1702,
+          "sma200": 0.1912
+        }
+      ]
+    },
+    {
+      "id": "chainlink",
+      "symbol": "LINK",
+      "name": "Chainlink",
+      "tier": "Tier 2 — Oracle Infrastructure",
+      "shariahStatus": "Shariah-Compliant (SC Malaysia SAC, 265th Meeting — 9 Feb 2023)",
+      "priceUsd": 7.43,
+      "priceMyr": 30.9,
+      "change24h": -3.55,
+      "change7d": -20.94,
+      "change30d": -30.98,
+      "change1y": -46.52,
+      "marketCapUsd": 5697688015,
+      "volume24hUsd": 210257102,
+      "circulatingSupply": 766849970,
+      "maxSupply": 1000000000,
+      "athUsd": 52.7,
+      "athDrawdownPct": -85.9,
+      "indicators": {
+        "sma20": 8.6544,
+        "sma50": 10.0132,
+        "sma200": 9.9783,
+        "rsi14": 28.57,
+        "rsiLabel": "Oversold — Historically Strong Value Zone",
+        "trendRegime": "Downtrend (Bearish Structure)",
+        "volatility30dPct": 73.4,
+        "volatilityCategory": "Elevated (50%–80%)",
+        "support1Usd": 7.2709,
+        "support2Usd": 7.2709,
+        "resistance1Usd": 10.6475,
+        "resistance2Usd": 15.44
+      },
+      "dcaScore": {
+        "total": 96,
+        "zone": "Strong Accumulation Zone",
+        "breakdown": {
+          "rsiPts": 27.9,
+          "sma200Pts": 25,
+          "sentimentPts": 23.3,
+          "drawdownPts": 20
+        }
+      },
+      "plainEnglishSummary": "Chainlink (LINK) trades at RM 30.90 ($7.43), sitting 25.5% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 28.6 (Oversold — Historically Strong Value Zone), yielding a Shariah DCA Zone Score of 96/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 30.24 ($7.27).",
+      "history90d": [
+        {
+          "date": "2026-09-10",
+          "priceUsd": 11.8038,
+          "sma20": 11.7568,
+          "sma50": 9.9196,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-11",
+          "priceUsd": 11.4503,
+          "sma20": 11.7297,
+          "sma50": 9.9761,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-12",
+          "priceUsd": 11.5464,
+          "sma20": 11.7246,
+          "sma50": 10.0377,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-13",
+          "priceUsd": 11.502,
+          "sma20": 11.7227,
+          "sma50": 10.1011,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-14",
+          "priceUsd": 11.2087,
+          "sma20": 11.702,
+          "sma50": 10.1577,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-15",
+          "priceUsd": 11.5146,
+          "sma20": 11.7133,
+          "sma50": 10.2116,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-16",
+          "priceUsd": 10.8818,
+          "sma20": 11.6764,
+          "sma50": 10.2618,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-17",
+          "priceUsd": 11.0481,
+          "sma20": 11.6326,
+          "sma50": 10.314,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-18",
+          "priceUsd": 11.3799,
+          "sma20": 11.63,
+          "sma50": 10.3751,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-19",
+          "priceUsd": 12.224,
+          "sma20": 11.6684,
+          "sma50": 10.4506,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-20",
+          "priceUsd": 12.4166,
+          "sma20": 11.7322,
+          "sma50": 10.5356,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-21",
+          "priceUsd": 12.5156,
+          "sma20": 11.792,
+          "sma50": 10.6247,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-22",
+          "priceUsd": 13.175,
+          "sma20": 11.8892,
+          "sma50": 10.7208,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-23",
+          "priceUsd": 13.0348,
+          "sma20": 11.9855,
+          "sma50": 10.8179,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-24",
+          "priceUsd": 12.3514,
+          "sma20": 12.0114,
+          "sma50": 10.902,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-25",
+          "priceUsd": 13.2136,
+          "sma20": 12.0905,
+          "sma50": 11.0032,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-26",
+          "priceUsd": 13.9255,
+          "sma20": 12.1844,
+          "sma50": 11.118,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-27",
+          "priceUsd": 14.1441,
+          "sma20": 12.2298,
+          "sma50": 11.2373,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-28",
+          "priceUsd": 14.0174,
+          "sma20": 12.2935,
+          "sma50": 11.3516,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-29",
+          "priceUsd": 15.44,
+          "sma20": 12.4397,
+          "sma50": 11.4968,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-30",
+          "priceUsd": 14.6043,
+          "sma20": 12.5797,
+          "sma50": 11.6231,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-01",
+          "priceUsd": 14.3629,
+          "sma20": 12.7253,
+          "sma50": 11.7349,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-02",
+          "priceUsd": 14.3804,
+          "sma20": 12.867,
+          "sma50": 11.8493,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-03",
+          "priceUsd": 13.7928,
+          "sma20": 12.9816,
+          "sma50": 11.9475,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-04",
+          "priceUsd": 14.1131,
+          "sma20": 13.1268,
+          "sma50": 12.0505,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-05",
+          "priceUsd": 14.2655,
+          "sma20": 13.2643,
+          "sma50": 12.1466,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-06",
+          "priceUsd": 13.8544,
+          "sma20": 13.413,
+          "sma50": 12.236,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-07",
+          "priceUsd": 13.9593,
+          "sma20": 13.5585,
+          "sma50": 12.3245,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-08",
+          "priceUsd": 13.3211,
+          "sma20": 13.6556,
+          "sma50": 12.4003,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-09",
+          "priceUsd": 12.6979,
+          "sma20": 13.6793,
+          "sma50": 12.4433,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-10",
+          "priceUsd": 12.8017,
+          "sma20": 13.6985,
+          "sma50": 12.4856,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-11",
+          "priceUsd": 13.0016,
+          "sma20": 13.7228,
+          "sma50": 12.5058,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-12",
+          "priceUsd": 13.3357,
+          "sma20": 13.7309,
+          "sma50": 12.5395,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-13",
+          "priceUsd": 12.6123,
+          "sma20": 13.7097,
+          "sma50": 12.561,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-14",
+          "priceUsd": 12.8761,
+          "sma20": 13.736,
+          "sma50": 12.586,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-15",
+          "priceUsd": 12.4256,
+          "sma20": 13.6966,
+          "sma50": 12.6088,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-16",
+          "priceUsd": 12.4482,
+          "sma20": 13.6227,
+          "sma50": 12.6253,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-17",
+          "priceUsd": 12.3344,
+          "sma20": 13.5322,
+          "sma50": 12.6335,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-18",
+          "priceUsd": 11.9773,
+          "sma20": 13.4302,
+          "sma50": 12.6445,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-19",
+          "priceUsd": 12.0256,
+          "sma20": 13.2595,
+          "sma50": 12.6558,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-20",
+          "priceUsd": 12.0498,
+          "sma20": 13.1318,
+          "sma50": 12.674,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-21",
+          "priceUsd": 12.3157,
+          "sma20": 13.0294,
+          "sma50": 12.6939,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-22",
+          "priceUsd": 12.4969,
+          "sma20": 12.9352,
+          "sma50": 12.7193,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-23",
+          "priceUsd": 11.9475,
+          "sma20": 12.843,
+          "sma50": 12.736,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-24",
+          "priceUsd": 11.8174,
+          "sma20": 12.7282,
+          "sma50": 12.7357,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-25",
+          "priceUsd": 11.6129,
+          "sma20": 12.5956,
+          "sma50": 12.7354,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-26",
+          "priceUsd": 11.4414,
+          "sma20": 12.4749,
+          "sma50": 12.7232,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-27",
+          "priceUsd": 11.3864,
+          "sma20": 12.3463,
+          "sma50": 12.6862,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-28",
+          "priceUsd": 11.5661,
+          "sma20": 12.2585,
+          "sma50": 12.6627,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-29",
+          "priceUsd": 11.808,
+          "sma20": 12.214,
+          "sma50": 12.6485,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-30",
+          "priceUsd": 10.6003,
+          "sma20": 12.104,
+          "sma50": 12.6244,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-31",
+          "priceUsd": 11.4462,
+          "sma20": 12.0262,
+          "sma50": 12.6244,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-01",
+          "priceUsd": 11.6506,
+          "sma20": 11.9419,
+          "sma50": 12.6264,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-02",
+          "priceUsd": 11.3835,
+          "sma20": 11.8805,
+          "sma50": 12.6241,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-03",
+          "priceUsd": 11.1098,
+          "sma20": 11.7922,
+          "sma50": 12.6221,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-04",
+          "priceUsd": 11.0206,
+          "sma20": 11.7219,
+          "sma50": 12.6122,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-05",
+          "priceUsd": 11.4405,
+          "sma20": 11.6716,
+          "sma50": 12.6234,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-06",
+          "priceUsd": 10.6671,
+          "sma20": 11.5882,
+          "sma50": 12.6158,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-07",
+          "priceUsd": 10.849,
+          "sma20": 11.5318,
+          "sma50": 12.6052,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-08",
+          "priceUsd": 10.822,
+          "sma20": 11.4716,
+          "sma50": 12.5771,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-09",
+          "priceUsd": 10.3999,
+          "sma20": 11.3891,
+          "sma50": 12.5368,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-10",
+          "priceUsd": 10.6475,
+          "sma20": 11.3057,
+          "sma50": 12.4994,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-11",
+          "priceUsd": 10.2834,
+          "sma20": 11.195,
+          "sma50": 12.4416,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-12",
+          "priceUsd": 10.1841,
+          "sma20": 11.1068,
+          "sma50": 12.3846,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-13",
+          "priceUsd": 10.1385,
+          "sma20": 11.0229,
+          "sma50": 12.3403,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-14",
+          "priceUsd": 9.8603,
+          "sma20": 10.9353,
+          "sma50": 12.2733,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-15",
+          "priceUsd": 8.8789,
+          "sma20": 10.8071,
+          "sma50": 12.1723,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-16",
+          "priceUsd": 9.2911,
+          "sma20": 10.7024,
+          "sma50": 12.0753,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-17",
+          "priceUsd": 9.1348,
+          "sma20": 10.5808,
+          "sma50": 11.9776,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-18",
+          "priceUsd": 9.3183,
+          "sma20": 10.4563,
+          "sma50": 11.8552,
+          "sma200": 10.1028
+        },
+        {
+          "date": "2026-11-19",
+          "priceUsd": 9.0752,
+          "sma20": 10.3801,
+          "sma50": 11.7446,
+          "sma200": 10.1023
+        },
+        {
+          "date": "2026-11-20",
+          "priceUsd": 8.9945,
+          "sma20": 10.2575,
+          "sma50": 11.6372,
+          "sma200": 10.1017
+        },
+        {
+          "date": "2026-11-21",
+          "priceUsd": 8.5307,
+          "sma20": 10.1015,
+          "sma50": 11.5202,
+          "sma200": 10.0976
+        },
+        {
+          "date": "2026-11-22",
+          "priceUsd": 8.5993,
+          "sma20": 9.9623,
+          "sma50": 11.4164,
+          "sma200": 10.0918
+        },
+        {
+          "date": "2026-11-23",
+          "priceUsd": 8.8114,
+          "sma20": 9.8474,
+          "sma50": 11.3103,
+          "sma200": 10.0858
+        },
+        {
+          "date": "2026-11-24",
+          "priceUsd": 9.0083,
+          "sma20": 9.7467,
+          "sma50": 11.2052,
+          "sma200": 10.0816
+        },
+        {
+          "date": "2026-11-25",
+          "priceUsd": 8.8418,
+          "sma20": 9.6168,
+          "sma50": 11.1049,
+          "sma200": 10.0741
+        },
+        {
+          "date": "2026-11-26",
+          "priceUsd": 9.0451,
+          "sma20": 9.5357,
+          "sma50": 11.0066,
+          "sma200": 10.0674
+        },
+        {
+          "date": "2026-11-27",
+          "priceUsd": 9.2699,
+          "sma20": 9.4568,
+          "sma50": 10.9256,
+          "sma200": 10.0602
+        },
+        {
+          "date": "2026-11-28",
+          "priceUsd": 9.367,
+          "sma20": 9.384,
+          "sma50": 10.859,
+          "sma200": 10.0542
+        },
+        {
+          "date": "2026-11-29",
+          "priceUsd": 9.0404,
+          "sma20": 9.316,
+          "sma50": 10.7838,
+          "sma200": 10.048
+        },
+        {
+          "date": "2026-11-30",
+          "priceUsd": 9.1477,
+          "sma20": 9.241,
+          "sma50": 10.7067,
+          "sma200": 10.0426
+        },
+        {
+          "date": "2026-12-01",
+          "priceUsd": 9.2062,
+          "sma20": 9.1872,
+          "sma50": 10.6241,
+          "sma200": 10.0363
+        },
+        {
+          "date": "2026-12-02",
+          "priceUsd": 8.9059,
+          "sma20": 9.1233,
+          "sma50": 10.55,
+          "sma200": 10.0305
+        },
+        {
+          "date": "2026-12-03",
+          "priceUsd": 8.8438,
+          "sma20": 9.0585,
+          "sma50": 10.4693,
+          "sma200": 10.0261
+        },
+        {
+          "date": "2026-12-04",
+          "priceUsd": 8.6005,
+          "sma20": 8.9955,
+          "sma50": 10.3928,
+          "sma200": 10.0213
+        },
+        {
+          "date": "2026-12-05",
+          "priceUsd": 7.5549,
+          "sma20": 8.9293,
+          "sma50": 10.295,
+          "sma200": 10.0111
+        },
+        {
+          "date": "2026-12-06",
+          "priceUsd": 7.2709,
+          "sma20": 8.8283,
+          "sma50": 10.1937,
+          "sma200": 10.0002
+        },
+        {
+          "date": "2026-12-07",
+          "priceUsd": 7.5454,
+          "sma20": 8.7489,
+          "sma50": 10.1051,
+          "sma200": 9.9899
+        },
+        {
+          "date": "2026-12-08",
+          "priceUsd": 7.43,
+          "sma20": 8.6544,
+          "sma50": 10.0132,
+          "sma200": 9.9783
+        }
+      ]
+    },
+    {
+      "id": "litecoin",
+      "symbol": "LTC",
+      "name": "Litecoin",
+      "tier": "Tier 2 — Digital Payments",
+      "shariahStatus": "Shariah-Compliant (SC Malaysia SAC, 234th Meeting — 20 Jul 2020)",
+      "priceUsd": 35.79,
+      "priceMyr": 148.84,
+      "change24h": -0.06,
+      "change7d": -18.85,
+      "change30d": -31.1,
+      "change1y": -56.47,
+      "marketCapUsd": 2788260601,
+      "volume24hUsd": 265014444,
+      "circulatingSupply": 77909081,
+      "maxSupply": 84000000,
+      "athUsd": 410.26,
+      "athDrawdownPct": -91.28,
+      "indicators": {
+        "sma20": 40.64,
+        "sma50": 48.44,
+        "sma200": 50.14,
+        "rsi14": 33.52,
+        "rsiLabel": "Cooling / Accumulation Friendly",
+        "trendRegime": "Downtrend (Bearish Structure)",
+        "volatility30dPct": 89.24,
+        "volatilityCategory": "High (>80%)",
+        "support1Usd": 32.24,
+        "support2Usd": 32.24,
+        "resistance1Usd": 51.36,
+        "resistance2Usd": 72.55
+      },
+      "dcaScore": {
+        "total": 93,
+        "zone": "Strong Accumulation Zone",
+        "breakdown": {
+          "rsiPts": 24.9,
+          "sma200Pts": 25,
+          "sentimentPts": 23.3,
+          "drawdownPts": 20
+        }
+      },
+      "plainEnglishSummary": "Litecoin (LTC) trades at RM 148.84 ($35.79), sitting 28.6% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 33.5 (Cooling / Accumulation Friendly), yielding a Shariah DCA Zone Score of 93/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 134.09 ($32.24).",
+      "history90d": [
+        {
+          "date": "2026-09-10",
+          "priceUsd": 53.19,
+          "sma20": 51.42,
+          "sma50": 47.83,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-11",
+          "priceUsd": 52.11,
+          "sma20": 51.37,
+          "sma50": 47.93,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-12",
+          "priceUsd": 53.28,
+          "sma20": 51.41,
+          "sma50": 48.06,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-13",
+          "priceUsd": 53.66,
+          "sma20": 51.48,
+          "sma50": 48.2,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-14",
+          "priceUsd": 53.76,
+          "sma20": 51.58,
+          "sma50": 48.35,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-15",
+          "priceUsd": 53.13,
+          "sma20": 51.74,
+          "sma50": 48.46,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-16",
+          "priceUsd": 51.23,
+          "sma20": 51.78,
+          "sma50": 48.56,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-17",
+          "priceUsd": 51.66,
+          "sma20": 51.87,
+          "sma50": 48.67,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-18",
+          "priceUsd": 53.91,
+          "sma20": 52.1,
+          "sma50": 48.84,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-19",
+          "priceUsd": 58.14,
+          "sma20": 52.55,
+          "sma50": 49.09,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-20",
+          "priceUsd": 58.26,
+          "sma20": 53.07,
+          "sma50": 49.37,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-21",
+          "priceUsd": 58.72,
+          "sma20": 53.58,
+          "sma50": 49.66,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-22",
+          "priceUsd": 61.99,
+          "sma20": 54.2,
+          "sma50": 50.01,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-23",
+          "priceUsd": 62.94,
+          "sma20": 54.87,
+          "sma50": 50.38,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-24",
+          "priceUsd": 61.88,
+          "sma20": 55.39,
+          "sma50": 50.73,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-25",
+          "priceUsd": 71.93,
+          "sma20": 56.45,
+          "sma50": 51.26,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-26",
+          "priceUsd": 72.53,
+          "sma20": 57.34,
+          "sma50": 51.8,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-27",
+          "priceUsd": 72.55,
+          "sma20": 58.22,
+          "sma50": 52.34,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-28",
+          "priceUsd": 71.27,
+          "sma20": 59.02,
+          "sma50": 52.85,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-29",
+          "priceUsd": 69.21,
+          "sma20": 59.77,
+          "sma50": 53.32,
+          "sma200": null
+        },
+        {
+          "date": "2026-09-30",
+          "priceUsd": 66.81,
+          "sma20": 60.45,
+          "sma50": 53.76,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-01",
+          "priceUsd": 67.19,
+          "sma20": 61.2,
+          "sma50": 54.19,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-02",
+          "priceUsd": 68.09,
+          "sma20": 61.94,
+          "sma50": 54.66,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-03",
+          "priceUsd": 69.86,
+          "sma20": 62.75,
+          "sma50": 55.16,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-04",
+          "priceUsd": 70.26,
+          "sma20": 63.58,
+          "sma50": 55.69,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-05",
+          "priceUsd": 70.66,
+          "sma20": 64.45,
+          "sma50": 56.22,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-06",
+          "priceUsd": 70.09,
+          "sma20": 65.4,
+          "sma50": 56.74,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-07",
+          "priceUsd": 68.97,
+          "sma20": 66.26,
+          "sma50": 57.23,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-08",
+          "priceUsd": 66.06,
+          "sma20": 66.87,
+          "sma50": 57.66,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-09",
+          "priceUsd": 63.11,
+          "sma20": 67.12,
+          "sma50": 57.99,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-10",
+          "priceUsd": 63.44,
+          "sma20": 67.38,
+          "sma50": 58.3,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-11",
+          "priceUsd": 63.97,
+          "sma20": 67.64,
+          "sma50": 58.52,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-12",
+          "priceUsd": 64.6,
+          "sma20": 67.77,
+          "sma50": 58.76,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-13",
+          "priceUsd": 60.98,
+          "sma20": 67.67,
+          "sma50": 58.93,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-14",
+          "priceUsd": 61.15,
+          "sma20": 67.64,
+          "sma50": 59.12,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-15",
+          "priceUsd": 59.22,
+          "sma20": 67,
+          "sma50": 59.31,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-16",
+          "priceUsd": 60.98,
+          "sma20": 66.42,
+          "sma50": 59.52,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-17",
+          "priceUsd": 59.67,
+          "sma20": 65.78,
+          "sma50": 59.72,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-18",
+          "priceUsd": 58.78,
+          "sma20": 65.16,
+          "sma50": 59.9,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-19",
+          "priceUsd": 59.05,
+          "sma20": 64.65,
+          "sma50": 60.11,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-20",
+          "priceUsd": 59.68,
+          "sma20": 64.29,
+          "sma50": 60.34,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-21",
+          "priceUsd": 61.52,
+          "sma20": 64.01,
+          "sma50": 60.6,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-22",
+          "priceUsd": 61.54,
+          "sma20": 63.68,
+          "sma50": 60.84,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-23",
+          "priceUsd": 58.79,
+          "sma20": 63.13,
+          "sma50": 61.02,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-24",
+          "priceUsd": 57.2,
+          "sma20": 62.47,
+          "sma50": 61.14,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-25",
+          "priceUsd": 56.99,
+          "sma20": 61.79,
+          "sma50": 61.26,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-26",
+          "priceUsd": 56.66,
+          "sma20": 61.12,
+          "sma50": 61.3,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-27",
+          "priceUsd": 56.69,
+          "sma20": 60.5,
+          "sma50": 61.34,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-28",
+          "priceUsd": 57.12,
+          "sma20": 60.06,
+          "sma50": 61.37,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-29",
+          "priceUsd": 59.18,
+          "sma20": 59.86,
+          "sma50": 61.47,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-30",
+          "priceUsd": 54.9,
+          "sma20": 59.43,
+          "sma50": 61.51,
+          "sma200": null
+        },
+        {
+          "date": "2026-10-31",
+          "priceUsd": 55.93,
+          "sma20": 59.03,
+          "sma50": 61.58,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-01",
+          "priceUsd": 55.72,
+          "sma20": 58.59,
+          "sma50": 61.63,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-02",
+          "priceUsd": 55.57,
+          "sma20": 58.32,
+          "sma50": 61.67,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-03",
+          "priceUsd": 53.65,
+          "sma20": 57.94,
+          "sma50": 61.67,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-04",
+          "priceUsd": 54.28,
+          "sma20": 57.69,
+          "sma50": 61.69,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-05",
+          "priceUsd": 56.23,
+          "sma20": 57.46,
+          "sma50": 61.79,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-06",
+          "priceUsd": 51.59,
+          "sma20": 57.05,
+          "sma50": 61.79,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-07",
+          "priceUsd": 52.56,
+          "sma20": 56.74,
+          "sma50": 61.76,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-08",
+          "priceUsd": 52.13,
+          "sma20": 56.4,
+          "sma50": 61.64,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-09",
+          "priceUsd": 50.05,
+          "sma20": 55.91,
+          "sma50": 61.48,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-10",
+          "priceUsd": 51.36,
+          "sma20": 55.41,
+          "sma50": 61.33,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-11",
+          "priceUsd": 50.7,
+          "sma20": 54.86,
+          "sma50": 61.11,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-12",
+          "priceUsd": 50.21,
+          "sma20": 54.44,
+          "sma50": 60.85,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-13",
+          "priceUsd": 49.99,
+          "sma20": 54.07,
+          "sma50": 60.61,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-14",
+          "priceUsd": 49.4,
+          "sma20": 53.7,
+          "sma50": 60.16,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-15",
+          "priceUsd": 44.46,
+          "sma20": 53.09,
+          "sma50": 59.6,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-16",
+          "priceUsd": 45.54,
+          "sma20": 52.53,
+          "sma50": 59.06,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-17",
+          "priceUsd": 44.47,
+          "sma20": 51.9,
+          "sma50": 58.52,
+          "sma200": null
+        },
+        {
+          "date": "2026-11-18",
+          "priceUsd": 45.33,
+          "sma20": 51.2,
+          "sma50": 58.05,
+          "sma200": 51.72
+        },
+        {
+          "date": "2026-11-19",
+          "priceUsd": 44.02,
+          "sma20": 50.66,
+          "sma50": 57.59,
+          "sma200": 51.67
+        },
+        {
+          "date": "2026-11-20",
+          "priceUsd": 42.28,
+          "sma20": 49.98,
+          "sma50": 57.09,
+          "sma200": 51.6
+        },
+        {
+          "date": "2026-11-21",
+          "priceUsd": 40.58,
+          "sma20": 49.22,
+          "sma50": 56.54,
+          "sma200": 51.53
+        },
+        {
+          "date": "2026-11-22",
+          "priceUsd": 39.74,
+          "sma20": 48.43,
+          "sma50": 55.94,
+          "sma200": 51.45
+        },
+        {
+          "date": "2026-11-23",
+          "priceUsd": 40.15,
+          "sma20": 47.75,
+          "sma50": 55.34,
+          "sma200": 51.36
+        },
+        {
+          "date": "2026-11-24",
+          "priceUsd": 41.43,
+          "sma20": 47.11,
+          "sma50": 54.75,
+          "sma200": 51.29
+        },
+        {
+          "date": "2026-11-25",
+          "priceUsd": 40.83,
+          "sma20": 46.34,
+          "sma50": 54.17,
+          "sma200": 51.2
+        },
+        {
+          "date": "2026-11-26",
+          "priceUsd": 42.73,
+          "sma20": 45.9,
+          "sma50": 53.64,
+          "sma200": 51.12
+        },
+        {
+          "date": "2026-11-27",
+          "priceUsd": 43.76,
+          "sma20": 45.46,
+          "sma50": 53.2,
+          "sma200": 51.04
+        },
+        {
+          "date": "2026-11-28",
+          "priceUsd": 45.12,
+          "sma20": 45.11,
+          "sma50": 52.84,
+          "sma200": 50.97
+        },
+        {
+          "date": "2026-11-29",
+          "priceUsd": 43.77,
+          "sma20": 44.79,
+          "sma50": 52.44,
+          "sma200": 50.9
+        },
+        {
+          "date": "2026-11-30",
+          "priceUsd": 43.63,
+          "sma20": 44.41,
+          "sma50": 52.04,
+          "sma200": 50.84
+        },
+        {
+          "date": "2026-12-01",
+          "priceUsd": 43.85,
+          "sma20": 44.06,
+          "sma50": 51.62,
+          "sma200": 50.76
+        },
+        {
+          "date": "2026-12-02",
+          "priceUsd": 42.82,
+          "sma20": 43.69,
+          "sma50": 51.26,
+          "sma200": 50.69
+        },
+        {
+          "date": "2026-12-03",
+          "priceUsd": 41.62,
+          "sma20": 43.28,
+          "sma50": 50.87,
+          "sma200": 50.62
+        },
+        {
+          "date": "2026-12-04",
+          "priceUsd": 40.13,
+          "sma20": 42.81,
+          "sma50": 50.49,
+          "sma200": 50.55
+        },
+        {
+          "date": "2026-12-05",
+          "priceUsd": 33.61,
+          "sma20": 42.27,
+          "sma50": 49.94,
+          "sma200": 50.44
+        },
+        {
+          "date": "2026-12-06",
+          "priceUsd": 32.24,
+          "sma20": 41.61,
+          "sma50": 49.39,
+          "sma200": 50.33
+        },
+        {
+          "date": "2026-12-07",
+          "priceUsd": 34.7,
+          "sma20": 41.12,
+          "sma50": 48.91,
+          "sma200": 50.24
+        },
+        {
+          "date": "2026-12-08",
+          "priceUsd": 35.79,
+          "sma20": 40.64,
+          "sma50": 48.44,
+          "sma200": 50.14
+        }
+      ]
+    }
+  ]
+}
