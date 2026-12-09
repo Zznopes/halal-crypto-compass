@@ -1,17 +1,17 @@
 [
   {
     "date": "2026-12-09",
-    "generatedAt": "2026-12-09T16:33:25+08:00",
+    "generatedAt": "2026-12-09T22:42:08+08:00",
     "dataStatus": "live",
-    "usdToMyr": 4.1505,
+    "usdToMyr": 4.133,
     "fearGreedValue": 5,
     "fearGreedLabel": "Extreme Fear",
-    "btcPriceUsd": 48220,
-    "btcPriceMyr": 200137,
-    "ethPriceUsd": 1439.07,
-    "ethPriceMyr": 5972.87,
+    "btcPriceUsd": 50037,
+    "btcPriceMyr": 206801,
+    "ethPriceUsd": 1495.16,
+    "ethPriceMyr": 6179.48,
     "topDcaCoinSymbol": "LINK",
-    "topDcaScore": 98,
+    "topDcaScore": 96,
     "reportFilename": "2026-12-09.md"
   },
   {

@@ -12,7 +12,66 @@ export type AllowedSymbol = 'BTC' | 'ETH' | 'SOL' | 'XRP' | 'ADA' | 'LINK' | 'LT
 export type CurrencyCode = 'MYR' | 'USD';
 export type ThemeMode = 'light' | 'dark';
 
-export type TabId = 'overview' | 'deep-dive' | 'shariah' | 'academy' | 'automation';
+export type TabId =
+  | 'overview'
+  | 'deep-dive'
+  | 'buy-calculator'
+  | 'shariah'
+  | 'academy'
+  | 'automation';
+
+export type PriceDirection = 'up' | 'down' | 'flat';
+
+export type LivePriceSource = 'coingecko' | 'binance' | 'snapshot';
+
+export interface PurchaseEntry {
+  id: string;
+  coinId: AllowedCoinId;
+  currency: CurrencyCode;
+  amount: number;
+  unitRate: number;
+  totalSpent: number;
+  buyFeePct: number;
+  note?: string;
+  createdAt: string;
+}
+
+export interface NormalizedPurchaseEntry extends PurchaseEntry {
+  convertedUnitRate: number;
+  convertedTotalSpent: number;
+  convertedBuyFeeAmount: number;
+  convertedTotalCost: number;
+  currentLotValue: number;
+  lotPnl: number;
+  lotPnlPct: number;
+}
+
+export interface PurchasePortfolioSummary {
+  purchaseCount: number;
+  totalCoins: number;
+  totalSpentWithoutFees: number;
+  totalBuyFees: number;
+  totalCost: number;
+  averageBuyPrice: number;
+  breakEvenPrice: number;
+  currentValueGross: number;
+  currentValueNet: number;
+  unrealizedPnl: number;
+  unrealizedPnlPct: number;
+  priceDeltaToBreakEven: number;
+  pctGainNeededToBreakEven: number;
+  isInProfit: boolean;
+  entries: NormalizedPurchaseEntry[];
+}
+
+export interface ProfitTargetProjection {
+  targetProfitPct: number;
+  requiredPrice: number;
+  pctMoveFromCurrent: number | null;
+  projectedGrossValue: number;
+  projectedNetValue: number;
+  projectedNetProfit: number;
+}
 
 export type DataStatus = 'live' | 'cached_fallback';
 

@@ -1,10 +1,12 @@
 import React from 'react';
 import { AppProvider, useAppContext } from './context/AppContext';
 import { Navbar } from './components/Layout/Navbar';
+import { LivePriceTicker } from './components/Layout/LivePriceTicker';
 import { Footer } from './components/Layout/Footer';
 import { AboutModal } from './components/Layout/AboutModal';
 import { OverviewTab } from './components/OverviewTab/OverviewTab';
 import { DeepDiveTab } from './components/DeepDiveTab/DeepDiveTab';
+import { BuyCalculatorTab } from './components/BuyCalculatorTab/BuyCalculatorTab';
 import { ShariahTab } from './components/ShariahTab/ShariahTab';
 import { AcademyLayout } from './components/AcademyTab/AcademyLayout';
 import { AutomationTab } from './components/AutomationTab/AutomationTab';
@@ -15,6 +17,7 @@ const MainShell: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] dark:bg-[#0B1120] text-slate-900 dark:text-slate-100 transition-colors">
       <Navbar />
+      <LivePriceTicker />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6">
         {isLoadingInitial ? (
@@ -28,6 +31,7 @@ const MainShell: React.FC = () => {
           <>
             {activeTab === 'overview' && <OverviewTab />}
             {activeTab === 'deep-dive' && <DeepDiveTab />}
+            {activeTab === 'buy-calculator' && <BuyCalculatorTab />}
             {activeTab === 'shariah' && <ShariahTab />}
             {activeTab === 'academy' && <AcademyLayout />}
             {activeTab === 'automation' && <AutomationTab />}

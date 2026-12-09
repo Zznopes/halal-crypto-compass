@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   BookOpen,
+  Calculator,
   Compass,
   Info,
   LineChart,
@@ -25,6 +26,12 @@ const NAV_TABS: { id: TabId; label: string; shortLabel: string; icon: React.Reac
     label: 'Coin Deep-Dive',
     shortLabel: 'Deep-Dive',
     icon: <LineChart className="w-4 h-4" />,
+  },
+  {
+    id: 'buy-calculator',
+    label: 'Buy Calculator',
+    shortLabel: 'Buy Calc',
+    icon: <Calculator className="w-4 h-4" />,
   },
   {
     id: 'shariah',

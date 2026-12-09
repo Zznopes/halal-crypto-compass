@@ -4,6 +4,7 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 import type {
@@ -12,6 +13,8 @@ import type {
   CurrencyCode,
   DailyAnalysisSnapshot,
   HistoryLogEntry,
+  LivePriceSource,
+  PriceDirection,
   TabId,
   ThemeMode,
 } from '../types/market';
@@ -41,6 +44,11 @@ interface AppContextValue {
   isRefreshingLive: boolean;
   lastLiveSpotRefresh: string | null;
   liveRefreshError: string | null;
+  livePriceSource: LivePriceSource;
+  autoRefreshEnabled: boolean;
+  toggleAutoRefresh: () => void;
+  secondsUntilNextRefresh: number;
+  priceDirections: Partial<Record<AllowedCoinId, PriceDirection>>;
   refreshLiveSpotPrices: () => Promise<void>;
   isAboutOpen: boolean;
   setIsAboutOpen: (open: boolean) => void;
@@ -50,6 +58,19 @@ const AppContext = createContext<AppContextValue | undefined>(undefined);
 
 const LS_CURRENCY_KEY = 'hcc_currency';
 const LS_THEME_KEY = 'hcc_theme';
+const LS_AUTO_REFRESH_KEY = 'hcc_auto_refresh';
+const AUTO_REFRESH_INTERVAL_SECONDS = 60;
+
+// Strictly allowlisted 7 SAC-verified coins mapped to Binance spot USDT pairs (fallback only)
+const BINANCE_SYMBOL_TO_COIN_ID: Record<string, AllowedCoinId> = {
+  BTCUSDT: 'bitcoin',
+  ETHUSDT: 'ethereum',
+  SOLUSDT: 'solana',
+  XRPUSDT: 'ripple',
+  ADAUSDT: 'cardano',
+  LINKUSDT: 'chainlink',
+  LTCUSDT: 'litecoin',
+};
 
 function buildEmergencyFallbackSnapshot(): DailyAnalysisSnapshot {
   const nowIso = new Date().toISOString();
@@ -151,7 +172,25 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [isRefreshingLive, setIsRefreshingLive] = useState<boolean>(false);
   const [lastLiveSpotRefresh, setLastLiveSpotRefresh] = useState<string | null>(null);
   const [liveRefreshError, setLiveRefreshError] = useState<string | null>(null);
+  const [livePriceSource, setLivePriceSource] = useState<LivePriceSource>('snapshot');
+  const [autoRefreshEnabled, setAutoRefreshEnabled] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem(LS_AUTO_REFRESH_KEY);
+      return saved === null ? true : saved === 'true';
+    } catch {
+      return true;
+    }
+  });
+  const [secondsUntilNextRefresh, setSecondsUntilNextRefresh] = useState<number>(
+    AUTO_REFRESH_INTERVAL_SECONDS
+  );
+  const [priceDirections, setPriceDirections] = useState<
+    Partial<Record<AllowedCoinId, PriceDirection>>
+  >({});
   const [isAboutOpen, setIsAboutOpen] = useState<boolean>(false);
+
+  const isRefreshingRef = useRef<boolean>(false);
+  const hasTriggeredInitialLiveRef = useRef<boolean>(false);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -178,6 +217,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const toggleTheme = useCallback(() => {
     setThemeState((prev) => (prev === 'light' ? 'dark' : 'light'));
+  }, []);
+
+  const toggleAutoRefresh = useCallback(() => {
+    setAutoRefreshEnabled((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(LS_AUTO_REFRESH_KEY, String(next));
+      } catch {
+        // ignore
+      }
+      if (next) {
+        setSecondsUntilNextRefresh(AUTO_REFRESH_INTERVAL_SECONDS);
+      }
+      return next;
+    });
   }, []);
 
   const selectCoinForDeepDive = useCallback((coinId: AllowedCoinId) => {
@@ -233,37 +287,102 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   const refreshLiveSpotPrices = useCallback(async () => {
+    if (isRefreshingRef.current) return;
+    isRefreshingRef.current = true;
     setIsRefreshingLive(true);
     setLiveRefreshError(null);
+
     try {
-      const idsParam = ALLOWED_COIN_IDS.join(',');
-      const url = `https://api.coingecko.com/api/v3/simple/price?ids=${idsParam}&vs_currencies=myr,usd&include_24hr_change=true`;
-      const res = await fetch(url, { headers: { Accept: 'application/json' } });
-      if (!res.ok) {
-        throw new Error(`CoinGecko returned HTTP ${res.status}`);
+      type SpotEntry = { usd: number; myr?: number; change24h?: number };
+      let spotMap: Partial<Record<AllowedCoinId, SpotEntry>> = {};
+      let resolvedSource: LivePriceSource = 'coingecko';
+
+      // Primary: CoinGecko (returns both MYR and USD directly)
+      try {
+        const idsParam = ALLOWED_COIN_IDS.join(',');
+        const url = `https://api.coingecko.com/api/v3/simple/price?ids=${idsParam}&vs_currencies=myr,usd&include_24hr_change=true`;
+        const res = await fetch(url, { headers: { Accept: 'application/json' } });
+        if (!res.ok) {
+          throw new Error(`CoinGecko returned HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        for (const id of ALLOWED_COIN_IDS) {
+          const item = data?.[id];
+          if (item && typeof item.usd === 'number' && item.usd > 0) {
+            spotMap[id] = {
+              usd: item.usd,
+              myr: typeof item.myr === 'number' && item.myr > 0 ? item.myr : undefined,
+              change24h:
+                typeof item.usd_24h_change === 'number'
+                  ? Number(item.usd_24h_change.toFixed(2))
+                  : undefined,
+            };
+          }
+        }
+      } catch (cgErr) {
+        // Fallback: Binance public 24hr spot ticker for the 7 allowlisted pairs
+        const symbolsParam = encodeURIComponent(
+          JSON.stringify(Object.keys(BINANCE_SYMBOL_TO_COIN_ID))
+        );
+        const binanceUrl = `https://api.binance.com/api/v3/ticker/24hr?symbols=${symbolsParam}`;
+        const bRes = await fetch(binanceUrl, { headers: { Accept: 'application/json' } });
+        if (!bRes.ok) {
+          throw cgErr instanceof Error
+            ? cgErr
+            : new Error(`Live spot APIs unavailable (HTTP ${bRes.status})`);
+        }
+        const bData = (await bRes.json()) as Array<{
+          symbol?: string;
+          lastPrice?: string;
+          priceChangePercent?: string;
+        }>;
+        resolvedSource = 'binance';
+        for (const row of bData) {
+          const coinId = row.symbol ? BINANCE_SYMBOL_TO_COIN_ID[row.symbol] : undefined;
+          const usd = Number(row.lastPrice);
+          const pct = Number(row.priceChangePercent);
+          if (coinId && Number.isFinite(usd) && usd > 0) {
+            spotMap[coinId] = {
+              usd,
+              change24h: Number.isFinite(pct) ? Number(pct.toFixed(2)) : undefined,
+            };
+          }
+        }
       }
-      const data = await res.json();
+
+      if (Object.keys(spotMap).length === 0) {
+        throw new Error('No live prices returned from spot feed.');
+      }
+
+      const nextDirections: Partial<Record<AllowedCoinId, PriceDirection>> = {};
 
       setSnapshot((prev) => {
         if (!prev) return prev;
         let nextUsdToMyr = prev.usdToMyr;
-        if (data?.bitcoin?.myr > 0 && data?.bitcoin?.usd > 0) {
-          nextUsdToMyr = Number((data.bitcoin.myr / data.bitcoin.usd).toFixed(4));
+        const btcSpot = spotMap.bitcoin;
+        if (btcSpot && btcSpot.myr && btcSpot.myr > 0 && btcSpot.usd > 0) {
+          nextUsdToMyr = Number((btcSpot.myr / btcSpot.usd).toFixed(4));
         }
 
         const updatedCoins = prev.coins
           .filter((c) => isAllowedCoinId(c.id))
           .map((coin) => {
-            const spot = data?.[coin.id];
+            const spot = spotMap[coin.id];
             if (!spot || typeof spot.usd !== 'number') return coin;
 
             const nextUsd = spot.usd;
             const nextMyr =
               typeof spot.myr === 'number' ? spot.myr : nextUsd * nextUsdToMyr;
             const next24h =
-              typeof spot.usd_24h_change === 'number'
-                ? Number(spot.usd_24h_change.toFixed(2))
-                : coin.change24h;
+              typeof spot.change24h === 'number' ? spot.change24h : coin.change24h;
+
+            if (nextUsd > coin.priceUsd + 1e-8) {
+              nextDirections[coin.id] = 'up';
+            } else if (nextUsd < coin.priceUsd - 1e-8) {
+              nextDirections[coin.id] = 'down';
+            } else {
+              nextDirections[coin.id] = 'flat';
+            }
 
             const nextAthUsd = Math.max(coin.athUsd, nextUsd);
             const nextAthDrawdown = calculateAthDrawdown(nextUsd, nextAthUsd);
@@ -302,6 +421,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         };
       });
 
+      setPriceDirections(nextDirections);
+      setLivePriceSource(resolvedSource);
       setLastLiveSpotRefresh(new Date().toISOString());
     } catch (err) {
       const msg =
@@ -310,9 +431,39 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           : 'Live spot price refresh rate-limited; displaying daily cached snapshot.';
       setLiveRefreshError(msg);
     } finally {
+      isRefreshingRef.current = false;
       setIsRefreshingLive(false);
+      setSecondsUntilNextRefresh(AUTO_REFRESH_INTERVAL_SECONDS);
     }
   }, []);
+
+  // Trigger an initial live spot fetch once the static snapshot finishes loading
+  useEffect(() => {
+    if (!isLoadingInitial && snapshot && !hasTriggeredInitialLiveRef.current) {
+      hasTriggeredInitialLiveRef.current = true;
+      void refreshLiveSpotPrices();
+    }
+  }, [isLoadingInitial, snapshot, refreshLiveSpotPrices]);
+
+  // 60-second automatic live price refresh loop (pauses cleanly when tab is hidden)
+  useEffect(() => {
+    if (!autoRefreshEnabled || isLoadingInitial) return;
+
+    const timer = window.setInterval(() => {
+      if (document.hidden) return;
+      setSecondsUntilNextRefresh((prev) => {
+        if (prev <= 1) {
+          void refreshLiveSpotPrices();
+          return AUTO_REFRESH_INTERVAL_SECONDS;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => {
+      window.clearInterval(timer);
+    };
+  }, [autoRefreshEnabled, isLoadingInitial, refreshLiveSpotPrices]);
 
   const value = useMemo<AppContextValue>(
     () => ({
@@ -330,6 +481,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       isRefreshingLive,
       lastLiveSpotRefresh,
       liveRefreshError,
+      livePriceSource,
+      autoRefreshEnabled,
+      toggleAutoRefresh,
+      secondsUntilNextRefresh,
+      priceDirections,
       refreshLiveSpotPrices,
       isAboutOpen,
       setIsAboutOpen,
@@ -348,6 +504,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       isRefreshingLive,
       lastLiveSpotRefresh,
       liveRefreshError,
+      livePriceSource,
+      autoRefreshEnabled,
+      toggleAutoRefresh,
+      secondsUntilNextRefresh,
+      priceDirections,
       refreshLiveSpotPrices,
       isAboutOpen,
     ]

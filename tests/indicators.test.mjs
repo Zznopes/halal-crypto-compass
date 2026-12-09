@@ -25,6 +25,13 @@ import {
   classifyDcaZone,
 } from '../src/utils/indicatorsCore.mjs';
 
+import {
+  resolvePurchaseTriplet,
+  convertCurrencyAmount,
+  calculatePurchaseSummary,
+  calculateTargetProfitRate,
+} from '../src/utils/purchaseCalcCore.mjs';
+
 test('Shariah Allowlist strictly permits ONLY the 7 SAC-verified coins', () => {
   assert.equal(SHARIAH_ALLOWLIST.length, 7);
   assert.deepEqual(ALLOWED_COIN_IDS, [
@@ -272,4 +279,70 @@ test('Investment Academy curriculum has all 6 complete modules and zero placehol
   }
   assert.equal(/coming soon/i.test(academySrc), false);
   assert.equal(/add more details here/i.test(academySrc), false);
+});
+
+test('Purchase Calculator resolves any 2-of-3 fields accurately', () => {
+  // User example: 0.001 BTC bought for 250 MYR => rate 250,000 MYR/BTC
+  const r1 = resolvePurchaseTriplet({ amount: 0.001, totalSpent: 250, solveFor: 'unitRate' });
+  assert.equal(r1.unitRate, 250000);
+
+  const r2 = resolvePurchaseTriplet({ totalSpent: 250, unitRate: 250000, solveFor: 'amount' });
+  assert.equal(r2.amount, 0.001);
+
+  const r3 = resolvePurchaseTriplet({ amount: 0.002, unitRate: 300000, solveFor: 'totalSpent' });
+  assert.equal(r3.totalSpent, 600);
+});
+
+test('Purchase Calculator aggregates multi-lot MYR/USD buys, break-even price, fees, and profit targets', () => {
+  // Lot 1: 0.001 BTC for 250 MYR (@ 250,000 MYR/BTC)
+  // Lot 2: 0.002 BTC for 600 MYR (@ 300,000 MYR/BTC)
+  // Combined: 0.003 BTC, 850 MYR total => break-even = 283,333.3333... MYR/BTC
+  const summary = calculatePurchaseSummary({
+    purchases: [
+      { id: '1', coinId: 'bitcoin', currency: 'MYR', amount: 0.001, unitRate: 250000, totalSpent: 250, buyFeePct: 0 },
+      { id: '2', coinId: 'bitcoin', currency: 'MYR', amount: 0.002, unitRate: 300000, totalSpent: 600, buyFeePct: 0 },
+    ],
+    currentPriceInCurrency: 270000,
+    targetCurrency: 'MYR',
+    usdToMyr: 4.35,
+    sellFeePct: 0,
+  });
+
+  assert.equal(summary.purchaseCount, 2);
+  assert.ok(Math.abs(summary.totalCoins - 0.003) < 1e-12);
+  assert.equal(summary.totalCost, 850);
+  assert.ok(Math.abs(summary.breakEvenPrice - 850 / 0.003) < 1e-6);
+  assert.equal(summary.isInProfit, false);
+  assert.ok(summary.priceDeltaToBreakEven > 0);
+
+  // Mixed MYR + USD conversion check (1 USD = 4.0 MYR)
+  const mixed = calculatePurchaseSummary({
+    purchases: [
+      { id: 'a', coinId: 'bitcoin', currency: 'MYR', amount: 0.001, unitRate: 200000, totalSpent: 200, buyFeePct: 0 },
+      { id: 'b', coinId: 'bitcoin', currency: 'USD', amount: 0.001, unitRate: 75000, totalSpent: 75, buyFeePct: 0 },
+    ],
+    currentPriceInCurrency: 300000,
+    targetCurrency: 'MYR',
+    usdToMyr: 4.0,
+    sellFeePct: 0,
+  });
+  // 200 MYR + (75 * 4 = 300 MYR) = 500 MYR for 0.002 BTC => 250,000 MYR/BTC
+  assert.equal(mixed.totalCost, 500);
+  assert.equal(mixed.breakEvenPrice, 250000);
+  assert.equal(mixed.isInProfit, true);
+  assert.equal(mixed.unrealizedPnl, 100);
+  assert.equal(convertCurrencyAmount(100, 'USD', 'MYR', 4.0), 400);
+  assert.equal(convertCurrencyAmount(400, 'MYR', 'USD', 4.0), 100);
+
+  // Target profit projection with 1% sell fee
+  const target10 = calculateTargetProfitRate({
+    totalCost: 1000,
+    totalCoins: 0.01,
+    currentPriceInCurrency: 100000,
+    targetProfitPct: 10,
+    sellFeePct: 1,
+  });
+  // Net value needed = 1100; gross value needed = 1100 / 0.99; price = gross / 0.01
+  assert.ok(Math.abs(target10.projectedNetProfit - 100) < 1e-6);
+  assert.ok(Math.abs(target10.requiredPrice - 1100 / 0.99 / 0.01) < 1e-6);
 });
