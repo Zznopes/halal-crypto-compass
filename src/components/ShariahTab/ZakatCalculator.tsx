@@ -8,7 +8,12 @@ const NISAB_GOLD_GRAMS = 85;
 const ZAKAT_RATE = 0.025; // 2.5%
 
 export const ZakatCalculator: React.FC = () => {
-  const { currency, snapshot } = useAppContext();
+  const {
+    currency,
+    snapshot,
+    zakatSyncedHoldingsMyr,
+    clearZakatSync,
+  } = useAppContext();
   const usdToMyr = snapshot?.usdToMyr ?? 4.35;
 
   // Store base gold price in MYR/gram so switching MYR <-> USD stays consistent
@@ -21,9 +26,14 @@ export const ZakatCalculator: React.FC = () => {
     }
   });
 
-  const [holdingsInput, setHoldingsInput] = useState<string>(
-    currency === 'MYR' ? '40000' : '10000'
-  );
+  const [holdingsInput, setHoldingsInput] = useState<string>(() => {
+    if (zakatSyncedHoldingsMyr !== null) {
+      return currency === 'MYR'
+        ? zakatSyncedHoldingsMyr.toFixed(2)
+        : (zakatSyncedHoldingsMyr / usdToMyr).toFixed(2);
+    }
+    return currency === 'MYR' ? '40000' : '10000';
+  });
   const [goldInput, setGoldInput] = useState<string>(() =>
     currency === 'MYR'
       ? String(goldPriceMyrPerGram)
@@ -34,12 +44,18 @@ export const ZakatCalculator: React.FC = () => {
   useEffect(() => {
     if (currency === 'MYR') {
       setGoldInput(String(Math.round(goldPriceMyrPerGram * 100) / 100));
-      setHoldingsInput('40000');
+      setHoldingsInput(
+        zakatSyncedHoldingsMyr !== null ? zakatSyncedHoldingsMyr.toFixed(2) : '40000'
+      );
     } else {
       setGoldInput((goldPriceMyrPerGram / usdToMyr).toFixed(2));
-      setHoldingsInput('10000');
+      setHoldingsInput(
+        zakatSyncedHoldingsMyr !== null
+          ? (zakatSyncedHoldingsMyr / usdToMyr).toFixed(2)
+          : '10000'
+      );
     }
-  }, [currency, usdToMyr]);
+  }, [currency, usdToMyr, zakatSyncedHoldingsMyr]);
 
   const handleGoldChange = (val: string) => {
     setGoldInput(val);
@@ -63,14 +79,30 @@ export const ZakatCalculator: React.FC = () => {
   const estimatedZakat = isZakatDue ? holdings * ZAKAT_RATE : 0;
 
   return (
-    <div className="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+    <div
+      id="zakat-calculator-section"
+      className="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5 scroll-mt-24"
+    >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Calculator className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
             <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
               Interactive Educational Crypto Zakat Estimator (2.5%)
             </h2>
+            {zakatSyncedHoldingsMyr !== null && (
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                Synced from Buy Calculator Portfolio
+                <button
+                  type="button"
+                  onClick={clearZakatSync}
+                  className="ml-1 underline hover:text-emerald-950 dark:hover:text-white"
+                >
+                  Clear
+                </button>
+              </span>
+            )}
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             Estimates Zakat obligation based on the 85g Gold <em>Nisab</em> standard and 1

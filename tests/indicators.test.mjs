@@ -30,6 +30,8 @@ import {
   convertCurrencyAmount,
   calculatePurchaseSummary,
   calculateTargetProfitRate,
+  calculateUnifiedPortfolioSummary,
+  simulateNextBuy,
 } from '../src/utils/purchaseCalcCore.mjs';
 
 test('Shariah Allowlist strictly permits ONLY the 7 SAC-verified coins', () => {
@@ -345,4 +347,67 @@ test('Purchase Calculator aggregates multi-lot MYR/USD buys, break-even price, f
   // Net value needed = 1100; gross value needed = 1100 / 0.99; price = gross / 0.01
   assert.ok(Math.abs(target10.projectedNetProfit - 100) < 1e-6);
   assert.ok(Math.abs(target10.requiredPrice - 1100 / 0.99 / 0.01) < 1e-6);
+});
+
+test('Unified 7-Coin Portfolio Summary aggregates multi-coin holdings, weights, and MYR Zakat value', () => {
+  const mockCoins = [
+    { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin', priceMyr: 200000, priceUsd: 50000 },
+    { id: 'ethereum', symbol: 'ETH', name: 'Ethereum', priceMyr: 10000, priceUsd: 2500 },
+    { id: 'solana', symbol: 'SOL', name: 'Solana', priceMyr: 500, priceUsd: 125 },
+  ];
+  const purchasesByCoin = {
+    bitcoin: [
+      { id: 'b1', coinId: 'bitcoin', currency: 'MYR', amount: 0.01, unitRate: 180000, totalSpent: 1800, buyFeePct: 0 },
+    ],
+    ethereum: [
+      { id: 'e1', coinId: 'ethereum', currency: 'USD', amount: 0.2, unitRate: 2000, totalSpent: 400, buyFeePct: 0 },
+    ],
+    solana: [],
+  };
+
+  // At 1 USD = 4.0 MYR:
+  // BTC: live = 0.01 * 200,000 = 2,000 MYR, cost = 1,800 MYR (+200 MYR)
+  // ETH: live = 0.2 * 10,000 = 2,000 MYR, cost = 400 * 4 = 1,600 MYR (+400 MYR)
+  // Combined: live = 4,000 MYR, cost = 3,400 MYR, P&L = +600 MYR, weights = 50% / 50%
+  const portfolio = calculateUnifiedPortfolioSummary({
+    purchasesByCoin,
+    coins: mockCoins,
+    targetCurrency: 'MYR',
+    usdToMyr: 4.0,
+    sellFeePct: 0,
+  });
+
+  assert.equal(portfolio.activeCoinCount, 2);
+  assert.equal(portfolio.totalPurchases, 2);
+  assert.equal(portfolio.totalCost, 3400);
+  assert.equal(portfolio.totalLiveValue, 4000);
+  assert.equal(portfolio.totalLiveValueMyr, 4000);
+  assert.equal(portfolio.totalUnrealizedPnl, 600);
+  assert.ok(Math.abs(portfolio.breakdown[0].allocationPct - 50) < 1e-6);
+  assert.ok(Math.abs(portfolio.breakdown[1].allocationPct - 50) < 1e-6);
+});
+
+test('What-If Next Buy Simulator calculates average-down break-even improvement accurately', () => {
+  const existing = [
+    { id: '1', coinId: 'bitcoin', currency: 'MYR', amount: 0.001, unitRate: 300000, totalSpent: 300, buyFeePct: 0 },
+  ];
+
+  // Buying RM 300 more at RM 200,000/BTC adds 0.0015 BTC -> 0.0025 BTC total for RM 600 => break-even RM 240,000
+  const sim = simulateNextBuy({
+    purchases: existing,
+    currentPriceInCurrency: 200000,
+    targetCurrency: 'MYR',
+    usdToMyr: 4.35,
+    sellFeePct: 0,
+    nextSpend: 300,
+    nextBuyPrice: 200000,
+  });
+
+  assert.ok(Math.abs(sim.addedCoins - 0.0015) < 1e-12);
+  assert.equal(sim.oldBreakEvenPrice, 300000);
+  assert.equal(sim.newBreakEvenPrice, 240000);
+  assert.equal(sim.breakEvenDelta, -60000);
+  assert.ok(Math.abs(sim.breakEvenDeltaPct - -20) < 1e-6);
+  assert.equal(sim.improvesBreakEven, true);
+  assert.equal(sim.newTotalCost, 600);
 });

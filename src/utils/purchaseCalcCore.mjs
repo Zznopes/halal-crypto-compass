@@ -237,3 +237,182 @@ export function calculateTargetProfitRate({
     projectedNetProfit,
   };
 }
+
+/**
+ * Aggregates recorded spot purchases across all 7 Shariah-allowlisted coins
+ * into a unified portfolio summary with per-coin allocation weights and a
+ * base MYR live value for 1-click Zakat Calculator handoff.
+ */
+export function calculateUnifiedPortfolioSummary({
+  purchasesByCoin = {},
+  coins = [],
+  targetCurrency = 'MYR',
+  usdToMyr = 4.35,
+  sellFeePct = 0,
+}) {
+  const rawRows = [];
+  let totalPurchases = 0;
+  let totalCost = 0;
+  let totalLiveValue = 0;
+
+  for (const coin of coins) {
+    if (!coin || !coin.id) continue;
+    const coinPurchases = Array.isArray(purchasesByCoin[coin.id])
+      ? purchasesByCoin[coin.id]
+      : [];
+    if (coinPurchases.length === 0) continue;
+
+    const currentPrice =
+      targetCurrency === 'MYR'
+        ? toSafeNonNegative(coin.priceMyr)
+        : toSafeNonNegative(coin.priceUsd);
+
+    const summary = calculatePurchaseSummary({
+      purchases: coinPurchases,
+      currentPriceInCurrency: currentPrice,
+      targetCurrency,
+      usdToMyr,
+      sellFeePct,
+    });
+
+    if (summary.totalCoins <= 0) continue;
+
+    totalPurchases += summary.purchaseCount;
+    totalCost += summary.totalCost;
+    totalLiveValue += summary.currentValueNet;
+
+    rawRows.push({
+      coinId: coin.id,
+      symbol: coin.symbol,
+      name: coin.name,
+      purchaseCount: summary.purchaseCount,
+      totalCoins: summary.totalCoins,
+      totalCost: summary.totalCost,
+      breakEvenPrice: summary.breakEvenPrice,
+      currentPrice,
+      currentValueNet: summary.currentValueNet,
+      unrealizedPnl: summary.unrealizedPnl,
+      unrealizedPnlPct: summary.unrealizedPnlPct,
+      allocationPct: 0,
+    });
+  }
+
+  const breakdown = rawRows
+    .map((row) => ({
+      ...row,
+      allocationPct:
+        totalLiveValue > 0 ? (row.currentValueNet / totalLiveValue) * 100 : 0,
+    }))
+    .sort((a, b) => b.currentValueNet - a.currentValueNet);
+
+  const totalUnrealizedPnl = totalLiveValue - totalCost;
+  const totalUnrealizedPnlPct =
+    totalCost > 0 ? (totalUnrealizedPnl / totalCost) * 100 : 0;
+  const totalLiveValueMyr = convertCurrencyAmount(
+    totalLiveValue,
+    targetCurrency,
+    'MYR',
+    usdToMyr
+  );
+
+  return {
+    activeCoinCount: breakdown.length,
+    totalPurchases,
+    totalCost,
+    totalLiveValue,
+    totalLiveValueMyr,
+    totalUnrealizedPnl,
+    totalUnrealizedPnlPct,
+    breakdown,
+  };
+}
+
+/**
+ * Simulates a hypothetical next spot purchase ("What-If Average-Down")
+ * without mutating the user's saved purchase list.
+ */
+export function simulateNextBuy({
+  purchases = [],
+  currentPriceInCurrency = 0,
+  targetCurrency = 'MYR',
+  usdToMyr = 4.35,
+  sellFeePct = 0,
+  nextSpend = 0,
+  nextBuyPrice = 0,
+  nextBuyFeePct = 0,
+}) {
+  const before = calculatePurchaseSummary({
+    purchases,
+    currentPriceInCurrency,
+    targetCurrency,
+    usdToMyr,
+    sellFeePct,
+  });
+
+  const spend = toSafePositive(nextSpend);
+  const price = toSafePositive(nextBuyPrice);
+  const feePct = toSafeNonNegative(nextBuyFeePct);
+
+  if (spend <= 0 || price <= 0) {
+    return {
+      addedCoins: 0,
+      nextSpend: spend,
+      nextBuyPrice: price,
+      oldBreakEvenPrice: before.breakEvenPrice,
+      newBreakEvenPrice: before.breakEvenPrice,
+      breakEvenDelta: 0,
+      breakEvenDeltaPct: 0,
+      oldTotalCoins: before.totalCoins,
+      newTotalCoins: before.totalCoins,
+      oldTotalCost: before.totalCost,
+      newTotalCost: before.totalCost,
+      newPctGainNeededToBreakEven: before.pctGainNeededToBreakEven,
+      improvesBreakEven: false,
+    };
+  }
+
+  const addedCoins = spend / price;
+  const virtualPurchase = {
+    id: '__what_if_preview__',
+    coinId: purchases[0]?.coinId ?? 'bitcoin',
+    currency: targetCurrency,
+    amount: addedCoins,
+    unitRate: price,
+    totalSpent: spend,
+    buyFeePct: feePct,
+  };
+
+  const after = calculatePurchaseSummary({
+    purchases: [...purchases, virtualPurchase],
+    currentPriceInCurrency,
+    targetCurrency,
+    usdToMyr,
+    sellFeePct,
+  });
+
+  const breakEvenDelta =
+    before.breakEvenPrice > 0
+      ? after.breakEvenPrice - before.breakEvenPrice
+      : 0;
+  const breakEvenDeltaPct =
+    before.breakEvenPrice > 0
+      ? (breakEvenDelta / before.breakEvenPrice) * 100
+      : 0;
+
+  return {
+    addedCoins,
+    nextSpend: spend,
+    nextBuyPrice: price,
+    oldBreakEvenPrice: before.breakEvenPrice,
+    newBreakEvenPrice: after.breakEvenPrice,
+    breakEvenDelta,
+    breakEvenDeltaPct,
+    oldTotalCoins: before.totalCoins,
+    newTotalCoins: after.totalCoins,
+    oldTotalCost: before.totalCost,
+    newTotalCost: after.totalCost,
+    newPctGainNeededToBreakEven: after.pctGainNeededToBreakEven,
+    improvesBreakEven:
+      before.breakEvenPrice > 0 && after.breakEvenPrice < before.breakEvenPrice,
+  };
+}

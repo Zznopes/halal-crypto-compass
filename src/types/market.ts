@@ -73,6 +73,48 @@ export interface ProfitTargetProjection {
   projectedNetProfit: number;
 }
 
+export interface PortfolioCoinBreakdown {
+  coinId: AllowedCoinId;
+  symbol: AllowedSymbol;
+  name: string;
+  purchaseCount: number;
+  totalCoins: number;
+  totalCost: number;
+  breakEvenPrice: number;
+  currentPrice: number;
+  currentValueNet: number;
+  unrealizedPnl: number;
+  unrealizedPnlPct: number;
+  allocationPct: number;
+}
+
+export interface UnifiedPortfolioSummary {
+  activeCoinCount: number;
+  totalPurchases: number;
+  totalCost: number;
+  totalLiveValue: number;
+  totalLiveValueMyr: number;
+  totalUnrealizedPnl: number;
+  totalUnrealizedPnlPct: number;
+  breakdown: PortfolioCoinBreakdown[];
+}
+
+export interface NextBuySimulationResult {
+  addedCoins: number;
+  nextSpend: number;
+  nextBuyPrice: number;
+  oldBreakEvenPrice: number;
+  newBreakEvenPrice: number;
+  breakEvenDelta: number;
+  breakEvenDeltaPct: number;
+  oldTotalCoins: number;
+  newTotalCoins: number;
+  oldTotalCost: number;
+  newTotalCost: number;
+  newPctGainNeededToBreakEven: number;
+  improvesBreakEven: boolean;
+}
+
 export type DataStatus = 'live' | 'cached_fallback';
 
 export type TrendRegime =

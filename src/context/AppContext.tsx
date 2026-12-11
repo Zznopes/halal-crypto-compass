@@ -50,6 +50,9 @@ interface AppContextValue {
   secondsUntilNextRefresh: number;
   priceDirections: Partial<Record<AllowedCoinId, PriceDirection>>;
   refreshLiveSpotPrices: () => Promise<void>;
+  zakatSyncedHoldingsMyr: number | null;
+  sendPortfolioValueToZakat: (valueMyr: number) => void;
+  clearZakatSync: () => void;
   isAboutOpen: boolean;
   setIsAboutOpen: (open: boolean) => void;
 }
@@ -187,6 +190,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [priceDirections, setPriceDirections] = useState<
     Partial<Record<AllowedCoinId, PriceDirection>>
   >({});
+  const [zakatSyncedHoldingsMyr, setZakatSyncedHoldingsMyr] = useState<number | null>(null);
   const [isAboutOpen, setIsAboutOpen] = useState<boolean>(false);
 
   const isRefreshingRef = useRef<boolean>(false);
@@ -239,6 +243,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setSelectedCoinId(coinId);
     setActiveTab('deep-dive');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const sendPortfolioValueToZakat = useCallback((valueMyr: number) => {
+    if (!Number.isFinite(valueMyr) || valueMyr < 0) return;
+    setZakatSyncedHoldingsMyr(Number(valueMyr.toFixed(2)));
+    setActiveTab('shariah');
+    window.setTimeout(() => {
+      const el = document.getElementById('zakat-calculator-section');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 80);
+  }, []);
+
+  const clearZakatSync = useCallback(() => {
+    setZakatSyncedHoldingsMyr(null);
   }, []);
 
   useEffect(() => {
@@ -487,6 +507,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       secondsUntilNextRefresh,
       priceDirections,
       refreshLiveSpotPrices,
+      zakatSyncedHoldingsMyr,
+      sendPortfolioValueToZakat,
+      clearZakatSync,
       isAboutOpen,
       setIsAboutOpen,
     }),
@@ -510,6 +533,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       secondsUntilNextRefresh,
       priceDirections,
       refreshLiveSpotPrices,
+      zakatSyncedHoldingsMyr,
+      sendPortfolioValueToZakat,
+      clearZakatSync,
       isAboutOpen,
     ]
   );
