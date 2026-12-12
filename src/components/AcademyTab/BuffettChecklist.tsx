@@ -35,15 +35,15 @@ export const BuffettChecklist: React.FC = () => {
 
   let badgeLabel = '0–6: Pause & Review';
   let badgeClass =
-    'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800';
+    'bg-rose-500/15 text-rose-700 border-rose-500/40 dark:text-[#FF6B6B]';
   if (completedCount === 10) {
     badgeLabel = '10/10: Disciplined Investor Ready';
     badgeClass =
-      'bg-emerald-600 text-white border-emerald-600 shadow-sm';
+      'bg-[#76B900] text-[#0B0B0B] border-[#76B900]';
   } else if (completedCount >= 7) {
     badgeLabel = `${completedCount}/10: Almost Ready`;
     badgeClass =
-      'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800';
+      'bg-amber-500/15 text-amber-700 border-amber-500/40 dark:text-amber-300';
   } else {
     badgeLabel = `${completedCount}/10: Pause & Review`;
   }
@@ -57,28 +57,28 @@ export const BuffettChecklist: React.FC = () => {
   };
 
   return (
-    <div className="rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+    <div className="nv-recessed p-5 sm:p-6 space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1">
+          <div className="inline-flex items-center gap-1.5 nv-kicker mb-1">
             <CheckSquare className="w-4 h-4" />
             Interactive Tool 3 • 10-Point Pre-Buy Buffett & Shariah Checklist
           </div>
-          <h4 className="text-base font-bold text-slate-900 dark:text-white">
+          <h4 className="text-base font-bold text-slate-900 dark:text-[#F2F2F2]">
             Complete Every Gate Before Placing Any Spot Order
           </h4>
         </div>
 
         <div className="flex items-center gap-2">
           <span
-            className={`px-3 py-1 rounded-full text-xs font-bold border tabular-nums ${badgeClass}`}
+            className={`px-3 py-1 rounded-sm text-xs font-mono font-bold border tabular-nums ${badgeClass}`}
           >
             {badgeLabel}
           </span>
           <button
             type="button"
             onClick={resetAll}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-colors"
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs nv-btn-secondary"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Reset Checklist
@@ -87,11 +87,11 @@ export const BuffettChecklist: React.FC = () => {
       </div>
 
       {/* Progress Bar */}
-      <div className="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+      <div className="w-full h-2 bg-slate-200 dark:bg-[#141414] overflow-hidden">
         <div
-          className={`h-full transition-all rounded-full ${
+          className={`h-full transition-all ${
             completedCount === 10
-              ? 'bg-emerald-600'
+              ? 'bg-[#76B900]'
               : completedCount >= 7
               ? 'bg-amber-500'
               : 'bg-rose-500'
@@ -107,23 +107,23 @@ export const BuffettChecklist: React.FC = () => {
           return (
             <label
               key={idx}
-              className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${
+              className={`flex items-start gap-3 p-3 rounded-sm border cursor-pointer transition-colors ${
                 isChecked
-                  ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800'
-                  : 'bg-white dark:bg-[#111827] border-slate-200 dark:border-slate-800 hover:border-emerald-300'
+                  ? 'bg-[#76B900]/10 border-[#76B900]/50'
+                  : 'nv-panel hover:border-[#76B900]/60'
               }`}
             >
               <input
                 type="checkbox"
                 checked={isChecked}
                 onChange={() => toggleIndex(idx)}
-                className="mt-0.5 w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 shrink-0"
+                className="mt-0.5 w-4 h-4 rounded-sm border-slate-300 dark:border-[#444444] accent-[#76B900] shrink-0"
               />
               <span
                 className={`text-xs sm:text-sm leading-relaxed ${
                   isChecked
-                    ? 'text-slate-900 dark:text-white font-medium'
-                    : 'text-slate-700 dark:text-slate-300'
+                    ? 'text-slate-900 dark:text-[#F2F2F2] font-medium'
+                    : 'text-slate-700 dark:text-[#C5C5C5]'
                 }`}
               >
                 {itemText}
@@ -134,7 +134,7 @@ export const BuffettChecklist: React.FC = () => {
       </div>
 
       {completedCount === 10 && (
-        <div className="rounded-xl bg-emerald-600 text-white p-3.5 flex items-center gap-2.5 text-xs font-semibold">
+        <div className="rounded-sm bg-[#76B900] text-[#0B0B0B] p-3.5 flex items-center gap-2.5 text-xs font-bold">
           <ShieldCheck className="w-5 h-5 shrink-0" />
           <span>
             10/10 Verified! You are acting as a calm, Shariah-compliant value investor—not

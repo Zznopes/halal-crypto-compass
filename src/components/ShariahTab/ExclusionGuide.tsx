@@ -5,7 +5,7 @@ import { EXPLICITLY_BLOCKED_EXAMPLES } from '../../config/shariahAllowlist';
 export const ExclusionGuide: React.FC = () => {
   const pillars = [
     {
-      icon: <Percent className="w-5 h-5 text-rose-600 dark:text-rose-400" />,
+      icon: <Percent className="w-5 h-5 text-rose-600 dark:text-[#FF5555]" />,
       title: '1. Riba (Interest, Usury & Lending Yields)',
       arabic: 'الربا',
       description:
@@ -25,7 +25,7 @@ export const ExclusionGuide: React.FC = () => {
       )}).`,
     },
     {
-      icon: <Dice5 className="w-5 h-5 text-rose-600 dark:text-rose-400" />,
+      icon: <Dice5 className="w-5 h-5 text-rose-600 dark:text-[#FF5555]" />,
       title: '3. Maysir (Gambling & Zero-Utility Meme Hype)',
       arabic: 'الميسر',
       description:
@@ -35,7 +35,7 @@ export const ExclusionGuide: React.FC = () => {
       )}, pump-and-dump presales, casino tokens.`,
     },
     {
-      icon: <Ban className="w-5 h-5 text-slate-700 dark:text-slate-300" />,
+      icon: <Ban className="w-5 h-5 text-slate-700 dark:text-[#C5C5C5]" />,
       title: '4. Prohibited Core Industries',
       arabic: 'المحرمات',
       description:
@@ -46,12 +46,12 @@ export const ExclusionGuide: React.FC = () => {
   ];
 
   return (
-    <div className="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+    <div className="nv-panel p-5 sm:p-6 space-y-4">
       <div>
-        <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+        <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-[#F2F2F2]">
           What We Block & Why — Shariah Exclusion Framework
         </h2>
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-xs text-slate-500 dark:text-[#8E8E8E]">
           Understanding the 4 Islamic finance guardrails that protect investors from both
           spiritual compromise and financial ruin
         </p>
@@ -59,25 +59,22 @@ export const ExclusionGuide: React.FC = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {pillars.map((p) => (
-          <div
-            key={p.title}
-            className="rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-4 space-y-2"
-          >
+          <div key={p.title} className="nv-recessed p-4 space-y-2">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 {p.icon}
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-[#F2F2F2]">
                   {p.title}
                 </h3>
               </div>
-              <span className="text-sm font-bold text-emerald-700 dark:text-emerald-400">
+              <span className="text-sm font-bold text-[#4D7C0F] dark:text-[#76B900]">
                 {p.arabic}
               </span>
             </div>
-            <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="text-xs leading-relaxed text-slate-600 dark:text-[#C5C5C5]">
               {p.description}
             </p>
-            <div className="pt-2 border-t border-slate-200/70 dark:border-slate-800 text-[11px] font-medium text-rose-700 dark:text-rose-300">
+            <div className="pt-2 border-t border-slate-200 dark:border-[#2E2E2E] text-[11px] font-medium text-rose-700 dark:text-[#FF7B7B]">
               {p.blockedExamples}
             </div>
           </div>

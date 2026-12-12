@@ -6,12 +6,12 @@ export const Footer: React.FC = () => {
   const { setIsAboutOpen } = useAppContext();
 
   return (
-    <footer className="mt-12 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-4">
-        <div className="flex items-start gap-3 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-4">
-          <ShieldAlert className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-          <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-            <strong className="text-slate-800 dark:text-slate-100">
+    <footer className="mt-8 border-t border-slate-300 dark:border-[#2A2A2A] bg-white dark:bg-[#141414]">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 space-y-3">
+        <div className="flex items-start gap-3 nv-recessed p-3.5 border-l-[3px] border-l-[#76B900]">
+          <ShieldAlert className="w-4 h-4 text-[#4D7C0F] dark:text-[#76B900] shrink-0 mt-0.5" />
+          <p className="text-xs leading-relaxed text-slate-600 dark:text-[#B5B5B5]">
+            <strong className="text-slate-900 dark:text-[#F2F2F2]">
               Educational Disclaimer:
             </strong>{' '}
             All market data, technical indicators, DCA zone scores, and educational
@@ -23,15 +23,15 @@ export const Footer: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-          <p>
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-[#8A8A8A]">
+          <p className="font-mono text-[11px]">
             HalalCrypto Compass • Strict 7-Coin Shariah Allowlist • Spot Ownership Only
             (Zero Leverage / Zero Riba)
           </p>
           <button
             type="button"
             onClick={() => setIsAboutOpen(true)}
-            className="font-medium text-emerald-700 dark:text-emerald-400 hover:underline"
+            className="font-semibold text-[#4D7C0F] dark:text-[#76B900] hover:underline"
           >
             About & Methodology
           </button>

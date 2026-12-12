@@ -57,8 +57,8 @@ export const PriceChart: React.FC<PriceChartProps> = ({ coin }) => {
   const r1 = convertUsdToCurrency(coin.indicators.resistance1Usd, currency, usdToMyr);
   const r2 = convertUsdToCurrency(coin.indicators.resistance2Usd, currency, usdToMyr);
 
-  const gridColor = theme === 'dark' ? '#1f2937' : '#e2e8f0';
-  const axisColor = theme === 'dark' ? '#94a3b8' : '#64748b';
+  const gridColor = theme === 'dark' ? '#2C2C2C' : '#e2e8f0';
+  const axisColor = theme === 'dark' ? '#8A8A8A' : '#64748b';
 
   const toggles = [
     {
@@ -83,7 +83,7 @@ export const PriceChart: React.FC<PriceChartProps> = ({ coin }) => {
       label: 'Support Lines',
       active: showSupport,
       onClick: () => setShowSupport((v) => !v),
-      dotColor: 'bg-emerald-500',
+      dotColor: 'bg-[#76B900]',
     },
     {
       label: 'Resistance Lines',
@@ -94,16 +94,16 @@ export const PriceChart: React.FC<PriceChartProps> = ({ coin }) => {
   ];
 
   return (
-    <div className="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+    <div className="nv-panel p-5 sm:p-6">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
         <div>
           <div className="flex items-center gap-1">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+            <h2 className="text-base font-bold text-slate-900 dark:text-[#F2F2F2]">
               90-Day Price & Institutional Trend Chart ({currency})
             </h2>
             <ExplainTooltip termKey="sma200" />
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-slate-500 dark:text-[#8E8E8E]">
             Toggle moving averages and support/resistance floors to inspect long-term structure
           </p>
         </div>
@@ -116,10 +116,10 @@ export const PriceChart: React.FC<PriceChartProps> = ({ coin }) => {
               type="button"
               onClick={t.onClick}
               aria-pressed={t.active}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-xs font-semibold border transition-colors ${
                 t.active
-                  ? 'bg-slate-900 text-white border-slate-900 dark:bg-slate-100 dark:text-slate-900 dark:border-slate-100'
-                  : 'bg-slate-50 text-slate-600 border-slate-200 dark:bg-slate-800/60 dark:text-slate-400 dark:border-slate-700'
+                  ? 'border-[#76B900] bg-[#76B900]/15 text-[#4D7C0F] dark:text-[#8CE000]'
+                  : 'bg-slate-50 text-slate-600 border-slate-200 dark:bg-[#181818] dark:text-[#8E8E8E] dark:border-[#333333] hover:border-[#76B900]/60'
               }`}
             >
               <span className={`w-2 h-2 rounded-full ${t.dotColor}`} />
@@ -130,7 +130,7 @@ export const PriceChart: React.FC<PriceChartProps> = ({ coin }) => {
       </div>
 
       {chartData.length === 0 ? (
-        <div className="h-72 flex items-center justify-center text-sm text-slate-500">
+        <div className="h-72 flex items-center justify-center text-sm text-slate-500 dark:text-[#8E8E8E]">
           Historical chart data unavailable for {coin.name}. Run daily update to populate.
         </div>
       ) : (
@@ -142,8 +142,8 @@ export const PriceChart: React.FC<PriceChartProps> = ({ coin }) => {
             >
               <defs>
                 <linearGradient id="priceFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#059669" stopOpacity={0.22} />
-                  <stop offset="95%" stopColor="#059669" stopOpacity={0.0} />
+                  <stop offset="5%" stopColor="#76B900" stopOpacity={0.28} />
+                  <stop offset="95%" stopColor="#76B900" stopOpacity={0.0} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
@@ -171,9 +171,10 @@ export const PriceChart: React.FC<PriceChartProps> = ({ coin }) => {
                   payload?.[0]?.payload?.fullDate || label
                 }
                 contentStyle={{
-                  backgroundColor: theme === 'dark' ? '#0f172a' : '#ffffff',
-                  borderColor: theme === 'dark' ? '#334155' : '#cbd5e1',
-                  borderRadius: '12px',
+                  backgroundColor: theme === 'dark' ? '#141414' : '#ffffff',
+                  borderColor: theme === 'dark' ? '#3C3C3C' : '#cbd5e1',
+                  color: theme === 'dark' ? '#F2F2F2' : '#0f172a',
+                  borderRadius: '4px',
                   fontSize: '12px',
                 }}
               />
@@ -182,7 +183,7 @@ export const PriceChart: React.FC<PriceChartProps> = ({ coin }) => {
                 type="monotone"
                 dataKey="price"
                 name={`${coin.symbol} Price`}
-                stroke="#059669"
+                stroke="#76B900"
                 strokeWidth={2.5}
                 fill="url(#priceFill)"
               />
@@ -225,23 +226,23 @@ export const PriceChart: React.FC<PriceChartProps> = ({ coin }) => {
                 <>
                   <ReferenceLine
                     y={s1}
-                    stroke="#10b981"
+                    stroke="#8CE000"
                     strokeDasharray="4 4"
                     label={{
                       value: 'S1 (30d)',
                       position: 'insideBottomLeft',
-                      fill: '#10b981',
+                      fill: '#76B900',
                       fontSize: 10,
                     }}
                   />
                   <ReferenceLine
                     y={s2}
-                    stroke="#059669"
+                    stroke="#76B900"
                     strokeDasharray="2 4"
                     label={{
                       value: 'S2 (90d)',
                       position: 'insideBottomLeft',
-                      fill: '#059669',
+                      fill: '#76B900',
                       fontSize: 10,
                     }}
                   />

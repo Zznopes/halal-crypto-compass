@@ -15,31 +15,35 @@ const MainShell: React.FC = () => {
   const { activeTab, isLoadingInitial } = useAppContext();
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] dark:bg-[#0B1120] text-slate-900 dark:text-slate-100 transition-colors">
+    <div className="min-h-screen flex flex-col lg:flex-row bg-[#F3F4F6] dark:bg-[#1A1A1A] text-slate-900 dark:text-[#F2F2F2] transition-colors">
       <Navbar />
-      <LivePriceTicker />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6">
-        {isLoadingInitial ? (
-          <div className="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-12 text-center space-y-2">
-            <div className="inline-block w-7 h-7 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin" />
-            <p className="text-sm font-medium text-slate-600 dark:text-slate-300">
-              Loading Shariah-verified market snapshot...
-            </p>
-          </div>
-        ) : (
-          <>
-            {activeTab === 'overview' && <OverviewTab />}
-            {activeTab === 'deep-dive' && <DeepDiveTab />}
-            {activeTab === 'buy-calculator' && <BuyCalculatorTab />}
-            {activeTab === 'shariah' && <ShariahTab />}
-            {activeTab === 'academy' && <AcademyLayout />}
-            {activeTab === 'automation' && <AutomationTab />}
-          </>
-        )}
-      </main>
+      <div className="flex-1 min-w-0 flex flex-col pb-16 lg:pb-0">
+        <LivePriceTicker />
 
-      <Footer />
+        <main className="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-5">
+          {isLoadingInitial ? (
+            <div className="nv-panel p-12 text-center space-y-2.5">
+              <div className="inline-block w-7 h-7 border-2 border-[#76B900] border-t-transparent rounded-full animate-spin" />
+              <p className="text-sm font-medium text-slate-600 dark:text-[#B5B5B5]">
+                Loading Shariah-verified market snapshot...
+              </p>
+            </div>
+          ) : (
+            <>
+              {activeTab === 'overview' && <OverviewTab />}
+              {activeTab === 'deep-dive' && <DeepDiveTab />}
+              {activeTab === 'buy-calculator' && <BuyCalculatorTab />}
+              {activeTab === 'shariah' && <ShariahTab />}
+              {activeTab === 'academy' && <AcademyLayout />}
+              {activeTab === 'automation' && <AutomationTab />}
+            </>
+          )}
+        </main>
+
+        <Footer />
+      </div>
+
       <AboutModal />
     </div>
   );

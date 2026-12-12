@@ -14,7 +14,33 @@
   }
 }
 
-/* Custom calm scrollbar */
+@layer components {
+  .nv-panel {
+    @apply rounded bg-white dark:bg-[#242424] border border-slate-300/90 dark:border-[#333333];
+  }
+
+  .nv-recessed {
+    @apply rounded-sm bg-slate-100 dark:bg-[#181818] border border-slate-200 dark:border-[#2C2C2C];
+  }
+
+  .nv-btn-primary {
+    @apply rounded-sm bg-[#76B900] hover:bg-[#86D100] active:bg-[#659E00] text-[#0B0B0B] font-bold transition-colors disabled:opacity-50;
+  }
+
+  .nv-btn-secondary {
+    @apply rounded-sm bg-slate-100 hover:bg-slate-200 dark:bg-[#2E2E2E] dark:hover:bg-[#383838] text-slate-800 dark:text-[#E5E5E5] border border-slate-300 dark:border-[#404040] font-semibold transition-colors disabled:opacity-50;
+  }
+
+  .nv-input {
+    @apply rounded-sm bg-slate-50 dark:bg-[#161616] border border-slate-300 dark:border-[#383838] text-slate-900 dark:text-[#F2F2F2] focus:outline-none focus:border-[#76B900] dark:focus:border-[#76B900] focus:ring-1 focus:ring-[#76B900];
+  }
+
+  .nv-kicker {
+    @apply text-[11px] font-bold uppercase tracking-[0.08em] text-[#4D7C0F] dark:text-[#76B900];
+  }
+}
+
+/* Custom NVIDIA precision scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -25,10 +51,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.3);
-  border-radius: 9999px;
+  background: #3a3a3a;
+  border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.5);
+  background: #76b900;
 }

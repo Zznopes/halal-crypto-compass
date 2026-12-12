@@ -20,7 +20,7 @@ interface UnifiedPortfolioPanelProps {
 }
 
 const COIN_COLORS: Record<AllowedCoinId, string> = {
-  bitcoin: '#10B981', // emerald-500
+  bitcoin: '#76B900', // NVIDIA Green
   ethereum: '#6366F1', // indigo-500
   solana: '#14B8A6', // teal-500
   ripple: '#0EA5E9', // sky-500
@@ -33,7 +33,7 @@ export const UnifiedPortfolioPanel: React.FC<UnifiedPortfolioPanelProps> = ({
   portfolio,
   onSelectCoin,
 }) => {
-  const { currency, snapshot, sendPortfolioValueToZakat } = useAppContext();
+  const { currency, snapshot, theme, sendPortfolioValueToZakat } = useAppContext();
   const usdToMyr = snapshot?.usdToMyr ?? 4.35;
   const secondaryCurrency: CurrencyCode = currency === 'MYR' ? 'USD' : 'MYR';
 
@@ -52,14 +52,14 @@ export const UnifiedPortfolioPanel: React.FC<UnifiedPortfolioPanelProps> = ({
 
   if (portfolio.activeCoinCount === 0) {
     return (
-      <div className="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-8 text-center space-y-3 shadow-sm">
-        <div className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
+      <div className="nv-panel p-8 text-center space-y-3">
+        <div className="w-12 h-12 rounded-sm bg-[#76B900]/15 border border-[#76B900]/40 text-[#4D7C0F] dark:text-[#76B900] flex items-center justify-center mx-auto">
           <PieChartIcon className="w-6 h-6" />
         </div>
-        <h2 className="text-base font-bold text-slate-900 dark:text-white">
+        <h2 className="text-base font-bold text-slate-900 dark:text-[#F2F2F2]">
           No Spot Holdings Logged Yet
         </h2>
-        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+        <p className="text-xs sm:text-sm text-slate-500 dark:text-[#8E8E8E] max-w-md mx-auto">
           Switch to <strong>Coin Calculator</strong> and log your spot purchases across any
           of the 7 SAC-verified coins. Your combined portfolio value, allocation chart, and
           1-click Zakat Estimator sync will appear here automatically.
@@ -67,7 +67,7 @@ export const UnifiedPortfolioPanel: React.FC<UnifiedPortfolioPanelProps> = ({
         <button
           type="button"
           onClick={() => onSelectCoin('bitcoin')}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-colors"
+          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs nv-btn-primary"
         >
           Log Your First BTC Purchase
           <ArrowRight className="w-3.5 h-3.5" />
@@ -81,78 +81,80 @@ export const UnifiedPortfolioPanel: React.FC<UnifiedPortfolioPanelProps> = ({
     fullName: row.name,
     value: Number(row.currentValueNet.toFixed(2)),
     allocationPct: row.allocationPct,
-    color: COIN_COLORS[row.coinId] ?? '#10B981',
+    color: COIN_COLORS[row.coinId] ?? '#76B900',
   }));
 
   return (
     <div className="space-y-6">
       {/* Top 4 Combined KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70 p-4 shadow-sm">
-          <div className="flex items-center justify-between text-xs text-emerald-800 dark:text-emerald-300 mb-1">
+        <div className="rounded bg-[#76B900]/10 border border-[#76B900]/60 p-4">
+          <div className="flex items-center justify-between text-xs text-[#4D7C0F] dark:text-[#8CE000] mb-1">
             <span className="font-bold">Combined Live Value</span>
-            <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            <Sparkles className="w-4 h-4 text-[#4D7C0F] dark:text-[#76B900]" />
           </div>
-          <div className="text-xl font-extrabold text-emerald-700 dark:text-emerald-300 tabular-nums">
+          <div className="text-xl font-extrabold font-mono text-[#3F6212] dark:text-[#8CE000] tabular-nums">
             {formatDirectCurrency(portfolio.totalLiveValue, currency)}
           </div>
-          <div className="text-xs text-emerald-800/80 dark:text-emerald-300/80 mt-1 tabular-nums">
+          <div className="text-xs font-mono text-slate-700 dark:text-[#C5C5C5] mt-1 tabular-nums">
             ≈ {formatDirectCurrency(totalLiveSecondary, secondaryCurrency)}
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
-          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1">
+        <div className="nv-panel p-4">
+          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-[#9A9A9A] mb-1">
             <span className="font-semibold">Total Capital Invested</span>
-            <span className="text-[11px] font-bold text-slate-400">{currency}</span>
+            <span className="text-[11px] font-mono font-bold text-slate-400 dark:text-[#7A7A7A]">
+              {currency}
+            </span>
           </div>
-          <div className="text-xl font-extrabold text-slate-900 dark:text-white tabular-nums">
+          <div className="text-xl font-extrabold font-mono text-slate-900 dark:text-[#F2F2F2] tabular-nums">
             {formatDirectCurrency(portfolio.totalCost, currency)}
           </div>
-          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
+          <div className="text-xs font-mono text-slate-500 dark:text-[#8E8E8E] mt-1 tabular-nums">
             ≈ {formatDirectCurrency(totalCostSecondary, secondaryCurrency)}
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
-          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1">
+        <div className="nv-panel p-4">
+          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-[#9A9A9A] mb-1">
             <span className="font-semibold">Total Unrealized P&L</span>
             {portfolio.totalUnrealizedPnl >= 0 ? (
-              <TrendingUp className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <TrendingUp className="w-4 h-4 text-[#4D7C0F] dark:text-[#76B900]" />
             ) : (
-              <TrendingDown className="w-4 h-4 text-rose-600 dark:text-rose-400" />
+              <TrendingDown className="w-4 h-4 text-rose-600 dark:text-[#FF5555]" />
             )}
           </div>
           <div
-            className={`text-xl font-extrabold tabular-nums ${
+            className={`text-xl font-extrabold font-mono tabular-nums ${
               portfolio.totalUnrealizedPnl >= 0
-                ? 'text-emerald-600 dark:text-emerald-400'
-                : 'text-rose-600 dark:text-rose-400'
+                ? 'text-[#4D7C0F] dark:text-[#8CE000]'
+                : 'text-rose-600 dark:text-[#FF5555]'
             }`}
           >
             {portfolio.totalUnrealizedPnl >= 0 ? '+' : ''}
             {formatDirectCurrency(portfolio.totalUnrealizedPnl, currency)}
           </div>
           <div
-            className={`text-xs font-bold mt-1 tabular-nums ${
+            className={`text-xs font-mono font-bold mt-1 tabular-nums ${
               portfolio.totalUnrealizedPnl >= 0
-                ? 'text-emerald-600 dark:text-emerald-400'
-                : 'text-rose-600 dark:text-rose-400'
+                ? 'text-[#4D7C0F] dark:text-[#8CE000]'
+                : 'text-rose-600 dark:text-[#FF5555]'
             }`}
           >
             {formatSignedPct(portfolio.totalUnrealizedPnlPct, 2)} overall return
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
-          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1">
+        <div className="nv-panel p-4">
+          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-[#9A9A9A] mb-1">
             <span className="font-semibold">SAC Coins Held</span>
-            <Coins className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            <Coins className="w-4 h-4 text-[#4D7C0F] dark:text-[#76B900]" />
           </div>
-          <div className="text-xl font-extrabold text-slate-900 dark:text-white tabular-nums">
+          <div className="text-xl font-extrabold font-mono text-slate-900 dark:text-[#F2F2F2] tabular-nums">
             {portfolio.activeCoinCount} / 7 Coins
           </div>
-          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
+          <div className="text-xs text-slate-500 dark:text-[#8E8E8E] mt-1 tabular-nums">
             {portfolio.totalPurchases} total spot{' '}
             {portfolio.totalPurchases === 1 ? 'purchase' : 'purchases'}
           </div>
@@ -160,24 +162,26 @@ export const UnifiedPortfolioPanel: React.FC<UnifiedPortfolioPanelProps> = ({
       </div>
 
       {/* 1-Click Zakat Sync Banner */}
-      <div className="rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 dark:from-emerald-900/90 dark:to-teal-900/90 text-white p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div className="nv-panel border-l-[3px] border-l-[#76B900] dark:bg-gradient-to-r dark:from-[#76B900]/[0.08] dark:to-[#242424] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-start gap-3">
-          <ShieldCheck className="w-6 h-6 shrink-0 mt-0.5 text-emerald-100" />
+          <ShieldCheck className="w-6 h-6 shrink-0 mt-0.5 text-[#4D7C0F] dark:text-[#76B900]" />
           <div>
-            <h3 className="text-sm sm:text-base font-bold">
+            <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-[#F2F2F2]">
               Check Zakat Obligation on Your Live Spot Portfolio
             </h3>
-            <p className="text-xs text-emerald-50/90 mt-0.5 tabular-nums">
+            <p className="text-xs text-slate-600 dark:text-[#C5C5C5] mt-0.5 tabular-nums">
               Send your combined live value (
-              <strong>{formatDirectCurrency(portfolio.totalLiveValue, currency)}</strong>)
-              directly into the Shariah Hub 2.5% Zakat Estimator in one click.
+              <strong className="font-mono text-slate-900 dark:text-[#F2F2F2]">
+                {formatDirectCurrency(portfolio.totalLiveValue, currency)}
+              </strong>
+              ) directly into the Shariah Hub 2.5% Zakat Estimator in one click.
             </p>
           </div>
         </div>
         <button
           type="button"
           onClick={() => sendPortfolioValueToZakat(portfolio.totalLiveValueMyr)}
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-emerald-700 hover:bg-emerald-50 shadow-sm transition-colors shrink-0"
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs sm:text-sm shrink-0 nv-btn-primary"
         >
           Send to Zakat Calculator
           <ArrowRight className="w-4 h-4" />
@@ -187,12 +191,12 @@ export const UnifiedPortfolioPanel: React.FC<UnifiedPortfolioPanelProps> = ({
       {/* Allocation Donut Chart + Per-Coin Breakdown Table */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Donut Chart */}
-        <div className="lg:col-span-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+        <div className="lg:col-span-5 nv-panel p-5 space-y-4">
           <div>
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">
+            <h3 className="text-base font-bold text-slate-900 dark:text-[#F2F2F2]">
               Portfolio Allocation (Live Value)
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-slate-500 dark:text-[#8E8E8E]">
               Weight of each Shariah-verified coin in your spot holdings
             </p>
           </div>
@@ -217,8 +221,10 @@ export const UnifiedPortfolioPanel: React.FC<UnifiedPortfolioPanelProps> = ({
                 <Tooltip
                   formatter={(value: number) => formatDirectCurrency(value, currency)}
                   contentStyle={{
-                    borderRadius: '12px',
-                    border: '1px solid #cbd5e1',
+                    backgroundColor: theme === 'dark' ? '#141414' : '#ffffff',
+                    borderColor: theme === 'dark' ? '#3C3C3C' : '#cbd5e1',
+                    color: theme === 'dark' ? '#F2F2F2' : '#0f172a',
+                    borderRadius: '4px',
                     fontSize: '12px',
                   }}
                 />
@@ -226,22 +232,22 @@ export const UnifiedPortfolioPanel: React.FC<UnifiedPortfolioPanelProps> = ({
             </ResponsiveContainer>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 text-xs tabular-nums">
+          <div className="grid grid-cols-2 gap-2 text-xs font-mono tabular-nums">
             {chartData.map((item) => (
               <div
                 key={item.name}
-                className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800"
+                className="flex items-center justify-between gap-2 px-2.5 py-1.5 nv-recessed"
               >
                 <div className="flex items-center gap-1.5 min-w-0">
                   <span
-                    className="w-2.5 h-2.5 rounded-full shrink-0"
+                    className="w-2.5 h-2.5 rounded-sm shrink-0"
                     style={{ backgroundColor: item.color }}
                   />
-                  <span className="font-bold text-slate-800 dark:text-slate-200 truncate">
+                  <span className="font-bold text-slate-800 dark:text-[#F2F2F2] truncate">
                     {item.name}
                   </span>
                 </div>
-                <span className="font-semibold text-slate-600 dark:text-slate-300">
+                <span className="font-semibold text-slate-600 dark:text-[#C5C5C5]">
                   {item.allocationPct.toFixed(1)}%
                 </span>
               </div>
@@ -250,12 +256,12 @@ export const UnifiedPortfolioPanel: React.FC<UnifiedPortfolioPanelProps> = ({
         </div>
 
         {/* Per-Coin Breakdown Table */}
-        <div className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+        <div className="lg:col-span-7 nv-panel p-5 space-y-4">
           <div>
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">
+            <h3 className="text-base font-bold text-slate-900 dark:text-[#F2F2F2]">
               Holdings Breakdown by Coin
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-slate-500 dark:text-[#8E8E8E]">
               Click any coin to manage purchases or simulate an average-down buy
             </p>
           </div>
@@ -263,7 +269,7 @@ export const UnifiedPortfolioPanel: React.FC<UnifiedPortfolioPanelProps> = ({
           <div className="overflow-x-auto -mx-2 px-2">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                <tr className="border-b border-slate-200 dark:border-[#333333] text-slate-500 dark:text-[#9A9A9A]">
                   <th className="py-2 pr-3 font-semibold">Coin</th>
                   <th className="py-2 px-2.5 font-semibold">Holdings</th>
                   <th className="py-2 px-2.5 font-semibold">Break-Even</th>
@@ -272,7 +278,7 @@ export const UnifiedPortfolioPanel: React.FC<UnifiedPortfolioPanelProps> = ({
                   <th className="py-2 pl-2.5 font-semibold text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80 tabular-nums">
+              <tbody className="divide-y divide-slate-200 dark:divide-[#2E2E2E] font-mono tabular-nums">
                 {portfolio.breakdown.map((row) => {
                   const decimals = row.currentPrice >= 500 ? 6 : 4;
                   return (
@@ -280,34 +286,34 @@ export const UnifiedPortfolioPanel: React.FC<UnifiedPortfolioPanelProps> = ({
                       <td className="py-3 pr-3 whitespace-nowrap">
                         <div className="flex items-center gap-2">
                           <span
-                            className="w-2.5 h-2.5 rounded-full shrink-0"
-                            style={{ backgroundColor: COIN_COLORS[row.coinId] ?? '#10B981' }}
+                            className="w-2.5 h-2.5 rounded-sm shrink-0"
+                            style={{ backgroundColor: COIN_COLORS[row.coinId] ?? '#76B900' }}
                           />
                           <div>
-                            <div className="font-bold text-slate-900 dark:text-white">
+                            <div className="font-bold text-slate-900 dark:text-[#F2F2F2]">
                               {row.symbol}
                             </div>
-                            <div className="text-[10px] text-slate-400">
+                            <div className="text-[10px] text-slate-400 dark:text-[#8A8A8A]">
                               {row.allocationPct.toFixed(1)}% weight
                             </div>
                           </div>
                         </div>
                       </td>
-                      <td className="py-3 px-2.5 font-semibold text-slate-800 dark:text-slate-200 whitespace-nowrap">
+                      <td className="py-3 px-2.5 font-semibold text-slate-800 dark:text-[#E5E5E5] whitespace-nowrap">
                         {row.totalCoins.toFixed(decimals)} {row.symbol}
                       </td>
-                      <td className="py-3 px-2.5 text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                      <td className="py-3 px-2.5 text-slate-700 dark:text-[#C5C5C5] whitespace-nowrap">
                         {formatDirectCurrency(row.breakEvenPrice, currency)}
                       </td>
-                      <td className="py-3 px-2.5 font-bold text-slate-900 dark:text-white whitespace-nowrap">
+                      <td className="py-3 px-2.5 font-bold text-slate-900 dark:text-[#F2F2F2] whitespace-nowrap">
                         {formatDirectCurrency(row.currentValueNet, currency)}
                       </td>
                       <td className="py-3 px-2.5 whitespace-nowrap">
                         <span
                           className={`font-bold ${
                             row.unrealizedPnl >= 0
-                              ? 'text-emerald-600 dark:text-emerald-400'
-                              : 'text-rose-600 dark:text-rose-400'
+                              ? 'text-[#4D7C0F] dark:text-[#8CE000]'
+                              : 'text-rose-600 dark:text-[#FF5555]'
                           }`}
                         >
                           {row.unrealizedPnl >= 0 ? '+' : ''}
@@ -315,11 +321,11 @@ export const UnifiedPortfolioPanel: React.FC<UnifiedPortfolioPanelProps> = ({
                           {formatSignedPct(row.unrealizedPnlPct, 1)})
                         </span>
                       </td>
-                      <td className="py-3 pl-2.5 text-right whitespace-nowrap">
+                      <td className="py-3 pl-2.5 text-right whitespace-nowrap font-sans">
                         <button
                           type="button"
                           onClick={() => onSelectCoin(row.coinId)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-emerald-950/60 text-slate-700 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-300 border border-slate-200 dark:border-slate-700 transition-colors"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] nv-btn-secondary hover:border-[#76B900] dark:hover:border-[#76B900]"
                         >
                           Manage
                           <ArrowRight className="w-3 h-3" />

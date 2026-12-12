@@ -60,7 +60,7 @@ interface AppContextValue {
 const AppContext = createContext<AppContextValue | undefined>(undefined);
 
 const LS_CURRENCY_KEY = 'hcc_currency';
-const LS_THEME_KEY = 'hcc_theme';
+const LS_THEME_KEY = 'hcc_theme_v2';
 const LS_AUTO_REFRESH_KEY = 'hcc_auto_refresh';
 const AUTO_REFRESH_INTERVAL_SECONDS = 60;
 
@@ -161,9 +161,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [theme, setThemeState] = useState<ThemeMode>(() => {
     try {
       const saved = localStorage.getItem(LS_THEME_KEY);
-      return saved === 'dark' || saved === 'light' ? saved : 'light';
+      return saved === 'dark' || saved === 'light' ? saved : 'dark';
     } catch {
-      return 'light';
+      return 'dark';
     }
   });
 

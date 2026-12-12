@@ -81,30 +81,30 @@ export const ZakatCalculator: React.FC = () => {
   return (
     <div
       id="zakat-calculator-section"
-      className="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5 scroll-mt-24"
+      className="nv-panel p-5 sm:p-6 space-y-5 scroll-mt-24"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <Calculator className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+            <Calculator className="w-5 h-5 text-[#4D7C0F] dark:text-[#76B900]" />
+            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-[#F2F2F2]">
               Interactive Educational Crypto Zakat Estimator (2.5%)
             </h2>
             {zakatSyncedHoldingsMyr !== null && (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm text-[11px] font-semibold bg-[#76B900]/15 text-[#4D7C0F] dark:text-[#8CE000] border border-[#76B900]/40">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 Synced from Buy Calculator Portfolio
                 <button
                   type="button"
                   onClick={clearZakatSync}
-                  className="ml-1 underline hover:text-emerald-950 dark:hover:text-white"
+                  className="ml-1 underline hover:text-slate-900 dark:hover:text-white"
                 >
                   Clear
                 </button>
               </span>
             )}
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          <p className="text-xs text-slate-500 dark:text-[#8E8E8E] mt-0.5">
             Estimates Zakat obligation based on the 85g Gold <em>Nisab</em> standard and 1
             Hijri lunar year (<em>Haul</em>) holding condition
           </p>
@@ -117,7 +117,7 @@ export const ZakatCalculator: React.FC = () => {
           <div>
             <label
               htmlFor="zakat-holdings"
-              className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1"
+              className="block text-xs font-semibold text-slate-700 dark:text-[#D4D4D4] mb-1"
             >
               Total Spot Crypto Market Value ({currency === 'MYR' ? 'MYR RM' : 'USD $'})
             </label>
@@ -128,14 +128,14 @@ export const ZakatCalculator: React.FC = () => {
               step="100"
               value={holdingsInput}
               onChange={(e) => setHoldingsInput(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-900 dark:text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full px-3.5 py-2 text-sm font-mono font-bold tabular-nums nv-input"
             />
           </div>
 
           <div>
             <label
               htmlFor="zakat-gold-price"
-              className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1"
+              className="block text-xs font-semibold text-slate-700 dark:text-[#D4D4D4] mb-1"
             >
               24K Gold Price Per Gram ({currency === 'MYR' ? 'RM / gram' : '$ / gram'}) —
               Editable
@@ -147,23 +147,25 @@ export const ZakatCalculator: React.FC = () => {
               step="1"
               value={goldInput}
               onChange={(e) => handleGoldChange(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-900 dark:text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full px-3.5 py-2 text-sm font-mono font-bold tabular-nums nv-input"
             />
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
+            <p className="text-[11px] font-mono text-slate-500 dark:text-[#8E8E8E] mt-1 tabular-nums">
               85g Gold <em>Nisab</em> Threshold = 85 ×{' '}
               {formatDirectCurrency(goldPerGramActive, currency)} ={' '}
-              <strong>{formatDirectCurrency(nisabThreshold, currency)}</strong>
+              <strong className="text-slate-800 dark:text-[#F2F2F2]">
+                {formatDirectCurrency(nisabThreshold, currency)}
+              </strong>
             </p>
           </div>
 
-          <label className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 cursor-pointer">
+          <label className="flex items-start gap-2.5 p-3 nv-recessed cursor-pointer">
             <input
               type="checkbox"
               checked={haulCompleted}
               onChange={(e) => setHaulCompleted(e.target.checked)}
-              className="mt-0.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+              className="mt-0.5 rounded-sm border-slate-300 dark:border-[#444444] accent-[#76B900]"
             />
-            <span className="text-xs text-slate-700 dark:text-slate-300">
+            <span className="text-xs text-slate-700 dark:text-[#D4D4D4]">
               <strong>Haul Condition Met:</strong> This Zakatable digital asset wealth has
               been held above <em>Nisab</em> for <strong>1 full Hijri lunar year</strong>{' '}
               (354 days).
@@ -172,16 +174,16 @@ export const ZakatCalculator: React.FC = () => {
         </div>
 
         {/* Result Box */}
-        <div className="rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 p-5 space-y-4">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+        <div className="rounded bg-[#76B900]/10 border border-[#76B900]/50 p-5 space-y-4">
+          <div className="flex items-center justify-between gap-2">
+            <span className="nv-kicker">
               Estimated Zakat Assessment
             </span>
             <span
-              className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+              className={`px-2.5 py-0.5 rounded-sm text-[11px] font-mono font-bold ${
                 isZakatDue
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                  ? 'bg-[#76B900] text-[#0B0B0B]'
+                  : 'bg-slate-200 text-slate-700 dark:bg-[#2E2E2E] dark:text-[#C5C5C5]'
               }`}
             >
               {isZakatDue
@@ -192,36 +194,36 @@ export const ZakatCalculator: React.FC = () => {
             </span>
           </div>
 
-          <div className="space-y-2 text-xs tabular-nums">
-            <div className="flex justify-between text-slate-600 dark:text-slate-300">
+          <div className="space-y-2 text-xs font-mono tabular-nums">
+            <div className="flex justify-between text-slate-600 dark:text-[#C5C5C5]">
               <span>Net Crypto Holdings Evaluated:</span>
-              <span className="font-semibold">
+              <span className="font-semibold text-slate-900 dark:text-[#F2F2F2]">
                 {formatDirectCurrency(holdings, currency)}
               </span>
             </div>
-            <div className="flex justify-between text-slate-600 dark:text-slate-300">
+            <div className="flex justify-between text-slate-600 dark:text-[#C5C5C5]">
               <span>85g Gold Nisab Threshold:</span>
-              <span className="font-semibold">
+              <span className="font-semibold text-slate-900 dark:text-[#F2F2F2]">
                 {formatDirectCurrency(nisabThreshold, currency)}
               </span>
             </div>
-            <div className="flex justify-between text-slate-600 dark:text-slate-300">
+            <div className="flex justify-between text-slate-600 dark:text-[#C5C5C5]">
               <span>Zakat Rate (Urud al-Tijarah / Liquid Wealth):</span>
-              <span className="font-semibold">2.5%</span>
+              <span className="font-semibold text-slate-900 dark:text-[#F2F2F2]">2.5%</span>
             </div>
           </div>
 
-          <div className="pt-3 border-t border-emerald-200/80 dark:border-emerald-800/60 flex items-baseline justify-between">
-            <span className="text-sm font-bold text-slate-800 dark:text-slate-100">
+          <div className="pt-3 border-t border-[#76B900]/30 flex items-baseline justify-between">
+            <span className="text-sm font-bold text-slate-800 dark:text-[#F2F2F2]">
               Estimated 2.5% Zakat Due:
             </span>
-            <span className="text-2xl font-extrabold text-emerald-700 dark:text-emerald-300 tabular-nums">
+            <span className="text-2xl font-extrabold font-mono text-[#3F6212] dark:text-[#8CE000] tabular-nums">
               {formatDirectCurrency(estimatedZakat, currency)}
             </span>
           </div>
 
-          <div className="flex items-start gap-2 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300 pt-1">
-            <Info className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+          <div className="flex items-start gap-2 text-[11px] leading-relaxed text-slate-600 dark:text-[#C5C5C5] pt-1">
+            <Info className="w-4 h-4 text-[#4D7C0F] dark:text-[#76B900] shrink-0 mt-0.5" />
             <span>
               <strong>Important Guidance:</strong> Official annual <em>Nisab</em> rates
               vary slightly by jurisdiction and calculation method (<em>Uruf</em>). Please
@@ -231,7 +233,7 @@ export const ZakatCalculator: React.FC = () => {
             </span>
           </div>
           {isZakatDue && (
-            <div className="flex items-center gap-1.5 text-xs font-medium text-emerald-800 dark:text-emerald-300">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#4D7C0F] dark:text-[#8CE000]">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>
                 Purifying wealth through Zakat fosters ethical stewardship (<em>Mal</em>).

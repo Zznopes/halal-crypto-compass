@@ -66,15 +66,15 @@ export const AcademyLayout: React.FC = () => {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* Left Sidebar: Search + Reading Progress + Chapter Navigation */}
-      <aside className="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-28 space-y-4">
-        <div className="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-4">
+      <aside className="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-16 space-y-4">
+        <div className="nv-panel p-4 space-y-4">
           <div className="flex items-center gap-2">
-            <BookOpen className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+            <BookOpen className="w-5 h-5 text-[#4D7C0F] dark:text-[#76B900]" />
             <div>
-              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-[#F2F2F2]">
                 Investment Academy
               </h2>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] text-slate-500 dark:text-[#8E8E8E]">
                 Buffett, Graham & Halal Mastery
               </p>
             </div>
@@ -83,16 +83,16 @@ export const AcademyLayout: React.FC = () => {
           {/* Reading Progress Bar */}
           <div>
             <div className="flex items-center justify-between text-xs mb-1">
-              <span className="font-medium text-slate-600 dark:text-slate-300">
+              <span className="font-medium text-slate-600 dark:text-[#C5C5C5]">
                 Mastery Progress
               </span>
-              <span className="font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
+              <span className="font-mono font-bold text-[#4D7C0F] dark:text-[#8CE000] tabular-nums">
                 {completedIds.length} / {ACADEMY_MODULES.length} ({progressPct}%)
               </span>
             </div>
-            <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div className="w-full h-1.5 bg-slate-200 dark:bg-[#181818] overflow-hidden">
               <div
-                className="h-full bg-emerald-600 rounded-full transition-all"
+                className="h-full bg-[#76B900] transition-all"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -100,19 +100,19 @@ export const AcademyLayout: React.FC = () => {
 
           {/* Search Bar */}
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-slate-400 dark:text-[#7A7A7A] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search Buffett, DCA, Riba, RSI..."
               aria-label="Search Academy curriculum"
-              className="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full pl-8 pr-3 py-2 text-xs nv-input"
             />
           </div>
 
           {/* Chapter List */}
-          <nav aria-label="Academy chapters" className="space-y-1.5">
+          <nav aria-label="Academy chapters" className="space-y-1">
             {filteredModules.map((mod) => {
               const isSelected = selectedView === mod.id;
               const isDone = completedIds.includes(mod.id);
@@ -124,26 +124,32 @@ export const AcademyLayout: React.FC = () => {
                     setSelectedView(mod.id);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className={`w-full text-left p-2.5 rounded-xl border transition-all flex items-start gap-2.5 ${
+                  className={`relative w-full text-left p-2.5 rounded-sm border transition-colors flex items-start gap-2.5 ${
                     isSelected
-                      ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700'
-                      : 'bg-transparent border-transparent hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                      ? 'bg-[#76B900]/10 border-[#76B900]/50'
+                      : 'bg-transparent border-transparent hover:bg-slate-50 dark:hover:bg-[#1E1E1E]'
                   }`}
                 >
+                  {isSelected && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-0 top-1 bottom-1 w-[3px] bg-[#76B900]"
+                    />
+                  )}
                   {isDone ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#4D7C0F] dark:text-[#76B900] shrink-0 mt-0.5" />
                   ) : (
-                    <Circle className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                    <Circle className="w-4 h-4 text-slate-400 dark:text-[#6E6E6E] shrink-0 mt-0.5" />
                   )}
                   <div className="min-w-0">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                    <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#4D7C0F] dark:text-[#76B900]">
                       Module {mod.number}
                     </div>
                     <div
                       className={`text-xs font-semibold leading-snug ${
                         isSelected
-                          ? 'text-slate-900 dark:text-white'
-                          : 'text-slate-700 dark:text-slate-300'
+                          ? 'text-slate-900 dark:text-[#F2F2F2]'
+                          : 'text-slate-700 dark:text-[#C5C5C5]'
                       }`}
                     >
                       {mod.title}
@@ -154,22 +160,22 @@ export const AcademyLayout: React.FC = () => {
             })}
 
             {filteredModules.length === 0 && (
-              <p className="text-xs text-slate-500 dark:text-slate-400 py-3 text-center">
+              <p className="text-xs text-slate-500 dark:text-[#8E8E8E] py-3 text-center">
                 No modules matched "{searchQuery}".
               </p>
             )}
 
-            <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div className="pt-2 border-t border-slate-200 dark:border-[#303030]">
               <button
                 type="button"
                 onClick={() => {
                   setSelectedView('interactive-lab');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className={`w-full text-left p-2.5 rounded-xl border transition-all flex items-center gap-2.5 ${
+                className={`w-full text-left p-2.5 rounded-sm border transition-colors flex items-center gap-2.5 ${
                   selectedView === 'interactive-lab'
-                    ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-                    : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-emerald-400'
+                    ? 'nv-btn-primary border-[#76B900]'
+                    : 'nv-recessed text-slate-700 dark:text-[#E5E5E5] hover:border-[#76B900] dark:hover:border-[#76B900]'
                 }`}
               >
                 <Calculator className="w-4 h-4 shrink-0" />
@@ -180,8 +186,8 @@ export const AcademyLayout: React.FC = () => {
                   <div
                     className={`text-[10px] ${
                       selectedView === 'interactive-lab'
-                        ? 'text-emerald-100'
-                        : 'text-slate-500 dark:text-slate-400'
+                        ? 'text-[#0B0B0B]/80 font-medium'
+                        : 'text-slate-500 dark:text-[#8E8E8E]'
                     }`}
                   >
                     All 3 interactive tools in one workspace
