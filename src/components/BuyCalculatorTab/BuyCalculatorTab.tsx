@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  Activity,
   Calculator,
   CheckCircle2,
   Coins,
@@ -26,6 +27,7 @@ import {
 import { formatDirectCurrency, formatSignedPct } from '../../utils/formatters';
 import { UnifiedPortfolioPanel } from './UnifiedPortfolioPanel';
 import { WhatIfNextBuyCard } from './WhatIfNextBuyCard';
+import { SwingSimulatorPanel } from './SwingSimulatorPanel';
 
 const LS_PURCHASES_KEY = 'hcc_spot_purchases_v1';
 const LS_SELL_FEE_KEY = 'hcc_spot_sell_fee_pct';
@@ -72,7 +74,7 @@ export const BuyCalculatorTab: React.FC = () => {
     refreshLiveSpotPrices,
   } = useAppContext();
 
-  const [viewMode, setViewMode] = useState<'coin' | 'portfolio'>('coin');
+  const [viewMode, setViewMode] = useState<'coin' | 'portfolio' | 'swing-sim'>('coin');
   const [selectedCoinId, setSelectedCoinId] = useState<AllowedCoinId>('bitcoin');
   const [purchasesByCoin, setPurchasesByCoin] = useState<
     Record<AllowedCoinId, PurchaseEntry[]>
@@ -452,43 +454,45 @@ export const BuyCalculatorTab: React.FC = () => {
           )}
         </div>
 
-        {/* View Switcher: Coin Calculator vs. All 7 Coins Portfolio */}
+        {/* View Switcher: Coin Calculator vs. All 7 Coins Portfolio vs. Swing Sim */}
         <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-[#303030]">
           <div
             role="tablist"
             aria-label="Buy Calculator view switcher"
-            className="inline-flex rounded-sm bg-slate-200/80 dark:bg-[#181818] p-0.5 border border-slate-300 dark:border-[#333333]"
+            className="flex flex-wrap sm:inline-flex gap-0.5 rounded-sm bg-slate-200/80 dark:bg-[#181818] p-0.5 border border-slate-300 dark:border-[#333333] max-w-full"
           >
             <button
               type="button"
               role="tab"
               aria-selected={viewMode === 'coin'}
               onClick={() => setViewMode('coin')}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-sm text-xs transition-colors ${
                 viewMode === 'coin'
                   ? 'bg-[#76B900] text-[#0B0B0B] font-bold'
                   : 'text-slate-600 dark:text-[#A3A3A3] font-semibold hover:text-slate-900 dark:hover:text-[#F2F2F2]'
               }`}
             >
-              <Calculator className="w-3.5 h-3.5" />
-              Coin Calculator
+              <Calculator className="w-3.5 h-3.5 shrink-0" />
+              <span className="sm:hidden">Coin Calc</span>
+              <span className="hidden sm:inline">Coin Calculator</span>
             </button>
             <button
               type="button"
               role="tab"
               aria-selected={viewMode === 'portfolio'}
               onClick={() => setViewMode('portfolio')}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-sm text-xs transition-colors ${
                 viewMode === 'portfolio'
                   ? 'bg-[#76B900] text-[#0B0B0B] font-bold'
                   : 'text-slate-600 dark:text-[#A3A3A3] font-semibold hover:text-slate-900 dark:hover:text-[#F2F2F2]'
               }`}
             >
-              <PieChartIcon className="w-3.5 h-3.5" />
-              All 7 Coins Portfolio
+              <PieChartIcon className="w-3.5 h-3.5 shrink-0" />
+              <span className="sm:hidden">Portfolio</span>
+              <span className="hidden sm:inline">All 7 Coins Portfolio</span>
               {unifiedPortfolio.activeCoinCount > 0 && (
                 <span
-                  className={`px-1.5 py-0.2 rounded-sm text-[10px] font-mono font-bold tabular-nums ${
+                  className={`px-1.5 py-0.5 rounded-sm text-[10px] font-mono font-bold leading-none tabular-nums ${
                     viewMode === 'portfolio'
                       ? 'bg-[#0B0B0B]/20 text-[#0B0B0B]'
                       : 'bg-[#76B900]/20 text-[#4D7C0F] dark:text-[#8CE000]'
@@ -497,6 +501,20 @@ export const BuyCalculatorTab: React.FC = () => {
                   {unifiedPortfolio.activeCoinCount}
                 </span>
               )}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'swing-sim'}
+              onClick={() => setViewMode('swing-sim')}
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-sm text-xs transition-colors ${
+                viewMode === 'swing-sim'
+                  ? 'bg-[#76B900] text-[#0B0B0B] font-bold'
+                  : 'text-slate-600 dark:text-[#A3A3A3] font-semibold hover:text-slate-900 dark:hover:text-[#F2F2F2]'
+              }`}
+            >
+              <Activity className="w-3.5 h-3.5 shrink-0" />
+              <span>Swing Sim</span>
             </button>
           </div>
 
@@ -515,8 +533,8 @@ export const BuyCalculatorTab: React.FC = () => {
           )}
         </div>
 
-        {/* Strict 7 SAC Coin Switcher (shown in Coin Calculator view) */}
-        {viewMode === 'coin' && (
+        {/* Strict 7 SAC Coin Switcher (shown in Coin Calculator & Swing Sim views) */}
+        {(viewMode === 'coin' || viewMode === 'swing-sim') && (
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
             {SHARIAH_ALLOWLIST.map((cfg) => {
               const isSelected = cfg.id === selectedCoinId;
@@ -548,7 +566,7 @@ export const BuyCalculatorTab: React.FC = () => {
                   </span>
                   {count > 0 && (
                     <span
-                      className={`px-1.5 py-0.2 rounded-sm text-[10px] font-mono font-bold tabular-nums ${
+                      className={`px-1.5 py-0.5 rounded-sm text-[10px] font-mono font-bold leading-none tabular-nums ${
                         isSelected
                           ? 'bg-[#0B0B0B]/20 text-[#0B0B0B]'
                           : 'bg-[#76B900]/20 text-[#4D7C0F] dark:text-[#8CE000]'
@@ -571,6 +589,19 @@ export const BuyCalculatorTab: React.FC = () => {
             setSelectedCoinId(coinId);
             setViewMode('coin');
           }}
+        />
+      ) : viewMode === 'swing-sim' ? (
+        <SwingSimulatorPanel
+          coinId={selectedCoinId}
+          coinSymbol={coinConfig.symbol}
+          coinName={coinConfig.name}
+          coinDecimals={displayCoinDecimals}
+          currency={currency}
+          usdToMyr={usdToMyr}
+          livePriceUsd={activeCoin?.priceUsd ?? 0}
+          livePriceActive={livePriceActive}
+          portfolioCoins={summary.totalCoins}
+          portfolioCostActive={summary.totalCost}
         />
       ) : (
         <>

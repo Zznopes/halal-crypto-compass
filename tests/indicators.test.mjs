@@ -32,6 +32,9 @@ import {
   calculateTargetProfitRate,
   calculateUnifiedPortfolioSummary,
   simulateNextBuy,
+  calculateSwingStressTest,
+  executePaperSwingTrade,
+  calculateSwingSimBenchmark,
 } from '../src/utils/purchaseCalcCore.mjs';
 
 test('Shariah Allowlist strictly permits ONLY the 7 SAC-verified coins', () => {
@@ -410,4 +413,100 @@ test('What-If Next Buy Simulator calculates average-down break-even improvement 
   assert.ok(Math.abs(sim.breakEvenDeltaPct - -20) < 1e-6);
   assert.equal(sim.improvesBreakEven, true);
   assert.equal(sim.newTotalCost, 600);
+});
+
+test('Swing Stress-Test Calculator computes cycle coin gain, recovery swings, and missed breakout loss accurately', () => {
+  // Blueprint example: 0.001721 BTC, $95.85 capital, Sell $48,000, Rebuy $43,500, 50% portion, +3% scalp, 0% fee, $41,000 ref
+  const res = calculateSwingStressTest({
+    currentCoins: 0.001721,
+    investedCapital: 95.85,
+    sellPrice: 48000,
+    rebuyPrice: 43500,
+    portionPct: 50,
+    targetScalpPct: 3,
+    feePct: 0,
+    referencePrice: 41000,
+  });
+
+  assert.ok(Math.abs(res.soldCoins - 0.0008605) < 1e-12);
+  assert.ok(Math.abs(res.cashFromSell - 41.304) < 1e-6);
+  // Rebought = 41.304 / 43500 = 0.00094951724...; total = 0.0008605 + 0.00094951724 = 0.00181001724
+  assert.ok(Math.abs(res.newTotalCoins - (0.0008605 + 41.304 / 43500)) < 1e-12);
+  assert.ok(res.effectiveGainPct > 5.1 && res.effectiveGainPct < 5.3);
+  // At 50% portion and +3% scalp (0% fee), multiplier = 1.015; ln(95.85 / 70.561) / ln(1.015) = 20.57 => 21 swings
+  assert.equal(res.consecutiveSwingsNeeded, 21);
+  assert.equal(res.feeExceedsScalp, false);
+  // +10% breakout above $48,000 ($52,800) loses 10% on the $41.304 cash side = $4.1304
+  assert.ok(Math.abs(res.missedBreakoutLoss - 4.1304) < 1e-6);
+
+  // If round-trip fees exceed scalp %, feeExceedsScalp triggers cleanly
+  const feeEaten = calculateSwingStressTest({
+    currentCoins: 0.001721,
+    investedCapital: 95.85,
+    sellPrice: 48000,
+    rebuyPrice: 43500,
+    portionPct: 100,
+    targetScalpPct: 0.3,
+    feePct: 0.25,
+    referencePrice: 41000,
+  });
+  assert.equal(feeEaten.feeExceedsScalp, true);
+  assert.equal(feeEaten.consecutiveSwingsNeeded, null);
+});
+
+test('Paper-Trade Swing Simulator executes spot-only buys/sells, tracks win rate, and benchmarks vs HODL', () => {
+  const initial = {
+    startingCoins: 0.001721,
+    currentCoins: 0.001721,
+    virtualCashUsd: 0,
+    feePercent: 0,
+    cashPoolAvgNetSellPriceUsd: 0,
+    wins: 0,
+    completedCycles: 0,
+  };
+
+  // Cannot BUY when virtualCashUsd is 0 (zero margin / zero borrowing)
+  assert.equal(
+    executePaperSwingTrade({ portfolio: initial, type: 'BUY', portionPct: 50, priceUsd: 48000 }),
+    null
+  );
+
+  // 1) Sell 50% at $48,000
+  const afterSell = executePaperSwingTrade({
+    portfolio: initial,
+    type: 'SELL',
+    portionPct: 50,
+    priceUsd: 48000,
+    id: 'sim_001',
+  });
+  assert.ok(afterSell);
+  assert.ok(Math.abs(afterSell.portfolio.currentCoins - 0.0008605) < 1e-12);
+  assert.ok(Math.abs(afterSell.portfolio.virtualCashUsd - 41.304) < 1e-6);
+  assert.equal(afterSell.trade.portion, '50%');
+
+  // 2) Rebuy 100% of cash at $43,500 => winning cycle!
+  const afterRebuy = executePaperSwingTrade({
+    portfolio: afterSell.portfolio,
+    type: 'BUY',
+    portionPct: 100,
+    priceUsd: 43500,
+    id: 'sim_002',
+  });
+  assert.ok(afterRebuy);
+  assert.equal(afterRebuy.portfolio.virtualCashUsd, 0);
+  assert.equal(afterRebuy.portfolio.completedCycles, 1);
+  assert.equal(afterRebuy.portfolio.wins, 1);
+  assert.equal(afterRebuy.trade.cycleOutcome, 'WIN');
+  assert.ok(afterRebuy.portfolio.currentCoins > initial.startingCoins);
+
+  // 3) Benchmark at live price $45,000 in MYR (FX 4.0)
+  const bench = calculateSwingSimBenchmark({
+    portfolio: afterRebuy.portfolio,
+    livePriceUsd: 45000,
+    targetCurrency: 'MYR',
+    usdToMyr: 4.0,
+  });
+  assert.ok(bench.simTotalValue > bench.hodlTotalValue);
+  assert.ok(bench.edgeVsHodl > 0);
+  assert.equal(bench.winRatePct, 100);
 });

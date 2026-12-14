@@ -416,3 +416,315 @@ export function simulateNextBuy({
       before.breakEvenPrice > 0 && after.breakEvenPrice < before.breakEvenPrice,
   };
 }
+
+/**
+ * Card 1: Pure Spot Swing Strategy Stress-Test Calculator (Static Math).
+ * Evaluates a single partial/full spot sell -> rebuy cycle, consecutive +X% scalp swings
+ * needed to recover original invested capital at a reference price, and the +10%
+ * Missed Breakout opportunity cost vs. simply holding (HODL).
+ * 100% Spot-Only — Zero Leverage, Zero Margin, Zero Short-Selling.
+ */
+export function calculateSwingStressTest({
+  currentCoins = 0,
+  investedCapital = 0,
+  sellPrice = 0,
+  rebuyPrice = 0,
+  portionPct = 50,
+  targetScalpPct = 3,
+  feePct = 0,
+  referencePrice = 0,
+}) {
+  const coins = toSafePositive(currentCoins);
+  const capital = toSafeNonNegative(investedCapital);
+  const sell = toSafePositive(sellPrice);
+  const rebuy = toSafePositive(rebuyPrice);
+  const validPortion =
+    portionPct === 25 || portionPct === 50 || portionPct === 100 ? portionPct : 50;
+  const p = validPortion / 100;
+  const scalpRate = toSafePositive(targetScalpPct) / 100;
+  const feeRate = Math.min(50, toSafeNonNegative(feePct)) / 100;
+  const refPrice = toSafePositive(referencePrice);
+
+  const soldCoins = coins * p;
+  const keptCoins = coins - soldCoins;
+  const cashFromSell = soldCoins * sell * (1 - feeRate);
+
+  const soldPortionCostBasis = capital * p;
+  const lockedInPnl = soldCoins > 0 && sell > 0 ? cashFromSell - soldPortionCostBasis : 0;
+  const lockedInPnlPct =
+    soldPortionCostBasis > 0 ? (lockedInPnl / soldPortionCostBasis) * 100 : 0;
+
+  const reboughtCoins =
+    rebuy > 0 && sell > 0 ? (cashFromSell * (1 - feeRate)) / rebuy : 0;
+  const newTotalCoins = rebuy > 0 && sell > 0 ? keptCoins + reboughtCoins : coins;
+  const coinDelta = newTotalCoins - coins;
+  const effectiveGainPct = coins > 0 ? (coinDelta / coins) * 100 : 0;
+
+  const oldBreakEvenPrice = coins > 0 && capital > 0 ? capital / coins : 0;
+  const newBreakEvenPrice =
+    newTotalCoins > 0 && capital > 0 ? capital / newTotalCoins : 0;
+
+  // Consecutive +targetScalpPct% winning swings needed to reach investedCapital at refPrice
+  const valueAtReferenceNow = coins * refPrice;
+  const targetCoinsAtReference = refPrice > 0 && capital > 0 ? capital / refPrice : 0;
+
+  const portionMultiplierPerScalp = (1 + scalpRate) * (1 - feeRate) * (1 - feeRate);
+  const totalPortfolioMultiplierPerSwing =
+    1 - p + p * portionMultiplierPerScalp;
+  const netGrowthPerScalpSwingPct = (totalPortfolioMultiplierPerSwing - 1) * 100;
+
+  let consecutiveSwingsNeeded = null;
+  let alreadyAtCapitalTarget = false;
+  let feeExceedsScalp = false;
+
+  if (coins > 0 && capital > 0 && refPrice > 0) {
+    if (valueAtReferenceNow >= capital - 1e-9) {
+      consecutiveSwingsNeeded = 0;
+      alreadyAtCapitalTarget = true;
+    } else if (totalPortfolioMultiplierPerSwing <= 1 + 1e-9) {
+      consecutiveSwingsNeeded = null;
+      feeExceedsScalp = true;
+    } else {
+      const rawSwings =
+        Math.log(capital / valueAtReferenceNow) /
+        Math.log(totalPortfolioMultiplierPerSwing);
+      consecutiveSwingsNeeded = Math.max(1, Math.ceil(rawSwings - 1e-9));
+    }
+  }
+
+  // Missed Breakout Warning (+10% jump above sellPrice while sitting in cash)
+  const breakoutPrice10Pct = sell * 1.1;
+  const hodlValueAtBreakout = coins * breakoutPrice10Pct;
+  const swingCashSideValueAtBreakout = keptCoins * breakoutPrice10Pct + cashFromSell;
+  const missedBreakoutLoss =
+    coins > 0 && sell > 0
+      ? Math.max(0, hodlValueAtBreakout - swingCashSideValueAtBreakout)
+      : 0;
+  const coinsIfFomoRebuy =
+    breakoutPrice10Pct > 0
+      ? keptCoins + (cashFromSell * (1 - feeRate)) / breakoutPrice10Pct
+      : coins;
+  const coinsLostIfFomoRebuy =
+    coins > 0 && sell > 0 ? Math.max(0, coins - coinsIfFomoRebuy) : 0;
+
+  return {
+    portionFraction: p,
+    soldCoins,
+    keptCoins,
+    cashFromSell,
+    soldPortionCostBasis,
+    lockedInPnl,
+    lockedInPnlPct,
+    reboughtCoins,
+    newTotalCoins,
+    coinDelta,
+    effectiveGainPct,
+    oldBreakEvenPrice,
+    newBreakEvenPrice,
+    valueAtReferenceNow,
+    targetCoinsAtReference,
+    netGrowthPerScalpSwingPct,
+    consecutiveSwingsNeeded,
+    alreadyAtCapitalTarget,
+    feeExceedsScalp,
+    breakoutPrice10Pct,
+    hodlValueAtBreakout,
+    swingCashSideValueAtBreakout,
+    missedBreakoutLoss,
+    coinsLostIfFomoRebuy,
+  };
+}
+
+/**
+ * Card 2: Executes a 100% spot-only paper swing trade (SELL owned coins -> virtual cash,
+ * or BUY coins using virtual cash). Never allows short-selling or margin borrowing.
+ */
+export function executePaperSwingTrade({
+  portfolio,
+  type,
+  portionPct = 50,
+  priceUsd = 0,
+  feePercent,
+  id = `sim_${Date.now()}`,
+  timestamp = new Date().toISOString(),
+}) {
+  if (!portfolio) return null;
+  const execPriceUsd = toSafePositive(priceUsd);
+  if (execPriceUsd <= 0) return null;
+
+  const validPortion =
+    portionPct === 25 || portionPct === 50 || portionPct === 100 ? portionPct : 50;
+  const p = validPortion / 100;
+  const portionLabel = `${validPortion}%`;
+  const resolvedFeePct = Math.min(
+    50,
+    toSafeNonNegative(feePercent ?? portfolio.feePercent ?? 0)
+  );
+  const feeRate = resolvedFeePct / 100;
+
+  const currentCoins = toSafeNonNegative(portfolio.currentCoins);
+  const virtualCashUsd = toSafeNonNegative(portfolio.virtualCashUsd);
+  const prevPoolAvgSell = toSafeNonNegative(portfolio.cashPoolAvgNetSellPriceUsd);
+  const prevWins = Math.max(0, Math.trunc(Number(portfolio.wins) || 0));
+  const prevCycles = Math.max(0, Math.trunc(Number(portfolio.completedCycles) || 0));
+
+  if (type === 'SELL') {
+    if (currentCoins <= 1e-12) return null;
+    const soldCoins = validPortion === 100 ? currentCoins : currentCoins * p;
+    const grossUsd = soldCoins * execPriceUsd;
+    const netCashAddedUsd = grossUsd * (1 - feeRate);
+    if (netCashAddedUsd <= 0) return null;
+
+    const nextCoins = validPortion === 100 ? 0 : Math.max(0, currentCoins - soldCoins);
+    const nextCashUsd = virtualCashUsd + netCashAddedUsd;
+
+    // Weighted average effective sell rate of the virtual cash pool
+    const prevEquivalentCoins =
+      prevPoolAvgSell > 0 && virtualCashUsd > 0 ? virtualCashUsd / prevPoolAvgSell : 0;
+    const totalEquivalentCoins = prevEquivalentCoins + soldCoins;
+    const nextPoolAvgSell =
+      totalEquivalentCoins > 0 ? nextCashUsd / totalEquivalentCoins : execPriceUsd * (1 - feeRate);
+
+    return {
+      portfolio: {
+        startingCoins: toSafeNonNegative(portfolio.startingCoins),
+        currentCoins: nextCoins,
+        virtualCashUsd: nextCashUsd,
+        feePercent: resolvedFeePct,
+        cashPoolAvgNetSellPriceUsd: nextPoolAvgSell,
+        wins: prevWins,
+        completedCycles: prevCycles,
+      },
+      trade: {
+        id,
+        timestamp,
+        type: 'SELL',
+        portion: portionLabel,
+        priceUsd: execPriceUsd,
+        coinAmount: soldCoins,
+        usdValue: netCashAddedUsd,
+        feePercent: resolvedFeePct,
+      },
+    };
+  }
+
+  if (type === 'BUY') {
+    if (virtualCashUsd <= 1e-8) return null;
+    const cashSpentUsd = validPortion === 100 ? virtualCashUsd : virtualCashUsd * p;
+    const netInvestedUsd = cashSpentUsd * (1 - feeRate);
+    const boughtCoins = netInvestedUsd / execPriceUsd;
+    if (boughtCoins <= 0) return null;
+
+    const nextCoins = currentCoins + boughtCoins;
+    const nextCashUsd = validPortion === 100 ? 0 : Math.max(0, virtualCashUsd - cashSpentUsd);
+
+    let nextWins = prevWins;
+    let nextCycles = prevCycles;
+    let cycleOutcome;
+    let cycleCoinDelta;
+
+    if (prevPoolAvgSell > 0) {
+      const coinsOriginallySoldForCash = cashSpentUsd / prevPoolAvgSell;
+      cycleCoinDelta = boughtCoins - coinsOriginallySoldForCash;
+      nextCycles += 1;
+      if (cycleCoinDelta > 1e-12) {
+        nextWins += 1;
+        cycleOutcome = 'WIN';
+      } else {
+        cycleOutcome = 'LOSS';
+      }
+    }
+
+    return {
+      portfolio: {
+        startingCoins: toSafeNonNegative(portfolio.startingCoins),
+        currentCoins: nextCoins,
+        virtualCashUsd: nextCashUsd,
+        feePercent: resolvedFeePct,
+        cashPoolAvgNetSellPriceUsd: nextCashUsd > 1e-8 ? prevPoolAvgSell : 0,
+        wins: nextWins,
+        completedCycles: nextCycles,
+      },
+      trade: {
+        id,
+        timestamp,
+        type: 'BUY',
+        portion: portionLabel,
+        priceUsd: execPriceUsd,
+        coinAmount: boughtCoins,
+        usdValue: cashSpentUsd,
+        feePercent: resolvedFeePct,
+        ...(cycleOutcome ? { cycleOutcome, cycleCoinDelta } : {}),
+      },
+    };
+  }
+
+  return null;
+}
+
+/**
+ * Card 2 Benchmark: Compares live Swing Sim total value (coins + virtual cash)
+ * against simply holding (HODL) the starting coin balance at the exact same live price.
+ */
+export function calculateSwingSimBenchmark({
+  portfolio,
+  livePriceUsd = 0,
+  targetCurrency = 'USD',
+  usdToMyr = 4.35,
+}) {
+  const startingCoins = toSafeNonNegative(portfolio?.startingCoins);
+  const currentCoins = toSafeNonNegative(portfolio?.currentCoins);
+  const virtualCashUsd = toSafeNonNegative(portfolio?.virtualCashUsd);
+  const priceUsd = toSafeNonNegative(livePriceUsd);
+  const wins = Math.max(0, Math.trunc(Number(portfolio?.wins) || 0));
+  const completedCycles = Math.max(
+    0,
+    Math.trunc(Number(portfolio?.completedCycles) || 0)
+  );
+
+  const simCoinValueUsd = currentCoins * priceUsd;
+  const simTotalValueUsd = simCoinValueUsd + virtualCashUsd;
+  const hodlTotalValueUsd = startingCoins * priceUsd;
+  const edgeVsHodlUsd = simTotalValueUsd - hodlTotalValueUsd;
+  const edgeVsHodlPct =
+    hodlTotalValueUsd > 0 ? (edgeVsHodlUsd / hodlTotalValueUsd) * 100 : 0;
+
+  const simTotalValue = convertCurrencyAmount(
+    simTotalValueUsd,
+    'USD',
+    targetCurrency,
+    usdToMyr
+  );
+  const hodlTotalValue = convertCurrencyAmount(
+    hodlTotalValueUsd,
+    'USD',
+    targetCurrency,
+    usdToMyr
+  );
+  const edgeVsHodl = simTotalValue - hodlTotalValue;
+  const virtualCashInCurrency = convertCurrencyAmount(
+    virtualCashUsd,
+    'USD',
+    targetCurrency,
+    usdToMyr
+  );
+  const simCoinValueInCurrency = convertCurrencyAmount(
+    simCoinValueUsd,
+    'USD',
+    targetCurrency,
+    usdToMyr
+  );
+  const winRatePct =
+    completedCycles > 0 ? (wins / completedCycles) * 100 : null;
+
+  return {
+    simTotalValue,
+    hodlTotalValue,
+    edgeVsHodl,
+    edgeVsHodlPct,
+    virtualCashInCurrency,
+    simCoinValueInCurrency,
+    coinDeltaVsHodl: currentCoins - startingCoins,
+    winRatePct,
+  };
+}

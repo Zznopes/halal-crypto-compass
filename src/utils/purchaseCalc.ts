@@ -6,6 +6,11 @@ import type {
   ProfitTargetProjection,
   PurchaseEntry,
   PurchasePortfolioSummary,
+  SwingPortionPct,
+  SwingSimBenchmarkResult,
+  SwingSimPortfolioState,
+  SwingSimTradeEntry,
+  SwingStressTestResult,
   UnifiedPortfolioSummary,
 } from '../types/market';
 import {
@@ -15,6 +20,9 @@ import {
   calculateTargetProfitRate as rawCalculateTargetProfitRate,
   calculateUnifiedPortfolioSummary as rawCalculateUnifiedPortfolioSummary,
   simulateNextBuy as rawSimulateNextBuy,
+  calculateSwingStressTest as rawCalculateSwingStressTest,
+  executePaperSwingTrade as rawExecutePaperSwingTrade,
+  calculateSwingSimBenchmark as rawCalculateSwingSimBenchmark,
 } from './purchaseCalcCore.mjs';
 
 export function resolvePurchaseTriplet(params: {
@@ -95,5 +103,65 @@ export function simulateNextBuy(params: {
     ...params,
     sellFeePct: params.sellFeePct ?? 0,
     nextBuyFeePct: params.nextBuyFeePct ?? 0,
+  });
+}
+
+export function calculateSwingStressTest(params: {
+  currentCoins: number;
+  investedCapital: number;
+  sellPrice: number;
+  rebuyPrice: number;
+  portionPct: SwingPortionPct;
+  targetScalpPct: number;
+  feePct?: number;
+  referencePrice: number;
+}): SwingStressTestResult {
+  return (rawCalculateSwingStressTest as (p: unknown) => SwingStressTestResult)({
+    currentCoins: params.currentCoins,
+    investedCapital: params.investedCapital,
+    sellPrice: params.sellPrice,
+    rebuyPrice: params.rebuyPrice,
+    portionPct: params.portionPct,
+    targetScalpPct: params.targetScalpPct,
+    feePct: params.feePct ?? 0,
+    referencePrice: params.referencePrice,
+  });
+}
+
+export function executePaperSwingTrade(params: {
+  portfolio: SwingSimPortfolioState;
+  type: 'SELL' | 'BUY';
+  portionPct: SwingPortionPct;
+  priceUsd: number;
+  feePercent?: number;
+  id?: string;
+  timestamp?: string;
+}): { portfolio: SwingSimPortfolioState; trade: SwingSimTradeEntry } | null {
+  return (
+    rawExecutePaperSwingTrade as (
+      p: unknown
+    ) => { portfolio: SwingSimPortfolioState; trade: SwingSimTradeEntry } | null
+  )({
+    portfolio: params.portfolio,
+    type: params.type,
+    portionPct: params.portionPct,
+    priceUsd: params.priceUsd,
+    feePercent: params.feePercent ?? params.portfolio.feePercent,
+    id: params.id ?? `sim_${Date.now()}`,
+    timestamp: params.timestamp ?? new Date().toISOString(),
+  });
+}
+
+export function calculateSwingSimBenchmark(params: {
+  portfolio: SwingSimPortfolioState;
+  livePriceUsd: number;
+  targetCurrency: CurrencyCode;
+  usdToMyr: number;
+}): SwingSimBenchmarkResult {
+  return (rawCalculateSwingSimBenchmark as (p: unknown) => SwingSimBenchmarkResult)({
+    portfolio: params.portfolio,
+    livePriceUsd: params.livePriceUsd,
+    targetCurrency: params.targetCurrency,
+    usdToMyr: params.usdToMyr,
   });
 }

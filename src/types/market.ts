@@ -115,6 +115,69 @@ export interface NextBuySimulationResult {
   improvesBreakEven: boolean;
 }
 
+export type SwingPortionPct = 25 | 50 | 100;
+
+export interface SwingStressTestResult {
+  portionFraction: number;
+  soldCoins: number;
+  keptCoins: number;
+  cashFromSell: number;
+  soldPortionCostBasis: number;
+  lockedInPnl: number;
+  lockedInPnlPct: number;
+  reboughtCoins: number;
+  newTotalCoins: number;
+  coinDelta: number;
+  effectiveGainPct: number;
+  oldBreakEvenPrice: number;
+  newBreakEvenPrice: number;
+  valueAtReferenceNow: number;
+  targetCoinsAtReference: number;
+  netGrowthPerScalpSwingPct: number;
+  consecutiveSwingsNeeded: number | null;
+  alreadyAtCapitalTarget: boolean;
+  feeExceedsScalp: boolean;
+  breakoutPrice10Pct: number;
+  hodlValueAtBreakout: number;
+  swingCashSideValueAtBreakout: number;
+  missedBreakoutLoss: number;
+  coinsLostIfFomoRebuy: number;
+}
+
+export interface SwingSimPortfolioState {
+  startingCoins: number;
+  currentCoins: number;
+  virtualCashUsd: number;
+  feePercent: number;
+  cashPoolAvgNetSellPriceUsd: number;
+  wins: number;
+  completedCycles: number;
+}
+
+export interface SwingSimTradeEntry {
+  id: string;
+  timestamp: string;
+  type: 'SELL' | 'BUY';
+  portion: '25%' | '50%' | '100%';
+  priceUsd: number;
+  coinAmount: number;
+  usdValue: number;
+  feePercent: number;
+  cycleOutcome?: 'WIN' | 'LOSS';
+  cycleCoinDelta?: number;
+}
+
+export interface SwingSimBenchmarkResult {
+  simTotalValue: number;
+  hodlTotalValue: number;
+  edgeVsHodl: number;
+  edgeVsHodlPct: number;
+  virtualCashInCurrency: number;
+  simCoinValueInCurrency: number;
+  coinDeltaVsHodl: number;
+  winRatePct: number | null;
+}
+
 export type DataStatus = 'live' | 'cached_fallback';
 
 export type TrendRegime =
