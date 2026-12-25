@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-25",
+    "generatedAt": "2026-12-25T11:50:53+08:00",
+    "dataStatus": "live",
+    "usdToMyr": 4.1585,
+    "fearGreedValue": 15,
+    "fearGreedLabel": "Extreme Fear",
+    "btcPriceUsd": 49405,
+    "btcPriceMyr": 205479,
+    "ethPriceUsd": 1564.66,
+    "ethPriceMyr": 6508.27,
+    "topDcaCoinSymbol": "BTC",
+    "topDcaScore": 83,
+    "reportFilename": "2026-12-25.md"
+  },
+  {
     "date": "2026-12-24",
     "generatedAt": "2026-12-24T12:05:22+08:00",
     "dataStatus": "live",
