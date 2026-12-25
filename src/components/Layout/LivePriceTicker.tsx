@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { useAppContext } from '../../context/AppContext';
 import { formatDirectCurrency, formatSignedPct } from '../../utils/formatters';
+import { CoinAvatar } from './CoinAvatar';
 
 export const LivePriceTicker: React.FC = () => {
   const {
@@ -29,62 +30,47 @@ export const LivePriceTicker: React.FC = () => {
   const otherCoins = snapshot.coins.filter((c) => c.id !== btc.id);
 
   const btcPrimary = currency === 'MYR' ? btc.priceMyr : btc.priceUsd;
-  const btcSecondary = currency === 'MYR' ? btc.priceUsd : btc.priceMyr;
-  const secondaryCurrency = currency === 'MYR' ? 'USD' : 'MYR';
   const btcDir = priceDirections[btc.id] ?? 'flat';
   const btcPositive = btc.change24h >= 0;
 
   return (
     <div
       aria-label="Live 60-second Shariah crypto price ticker"
-      className="lg:sticky lg:top-0 z-30 bg-slate-100/95 dark:bg-[#141414]/95 backdrop-blur border-b border-slate-300 dark:border-[#2A2A2A]"
+      className="lg:sticky lg:top-0 z-30 bg-white/90 dark:bg-[#0E182D]/90 backdrop-blur border-b border-slate-200 dark:border-[#1E2F4D]"
     >
-      <div className="max-w-[1440px] mx-auto px-3 sm:px-6 py-2">
+      <div className="max-w-[1400px] mx-auto px-3.5 sm:px-6 py-2">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
-          {/* Left: Prominent Bitcoin Telemetry Tile + Mobile Controls */}
-          <div className="flex flex-wrap items-center justify-between lg:justify-start gap-2 shrink-0">
+          {/* Left: Highlighted Live BTC Pill + Mobile Controls */}
+          <div className="flex items-center justify-between lg:justify-start gap-2 shrink-0">
             <button
               type="button"
               onClick={() => selectCoinForDeepDive(btc.id)}
-              className={`inline-flex items-center gap-2 px-2.5 py-1.5 rounded-sm border transition-colors text-left ${
+              className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border transition-colors text-left ${
                 btcDir === 'up'
-                  ? 'bg-[#76B900]/15 border-[#76B900]'
+                  ? 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-400'
                   : btcDir === 'down'
-                  ? 'bg-rose-500/10 border-rose-500/60'
-                  : 'bg-white dark:bg-[#1D1D1D] border-slate-300 dark:border-[#2E2E2E] hover:border-[#76B900] dark:hover:border-[#76B900]'
+                  ? 'bg-rose-50 dark:bg-rose-500/15 border-rose-400'
+                  : 'bg-[#F4F6F9] dark:bg-[#111C33] border-slate-200 dark:border-[#1E2F4D] hover:border-[#1D63DC]'
               }`}
-              title="Open Bitcoin Deep-Dive"
+              title="Open Bitcoin Chart & Details"
             >
-              <span className="inline-flex items-center gap-1.5">
-                <span
-                  className={`w-2 h-2 rounded-full ${
-                    autoRefreshEnabled
-                      ? 'bg-[#76B900] animate-pulse'
-                      : 'bg-amber-500'
-                  }`}
-                />
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#4D7C0F] dark:text-[#76B900]">
-                  {autoRefreshEnabled ? 'LIVE' : 'PAUSED'}
-                </span>
-              </span>
-
-              <span className="text-xs font-bold font-mono text-slate-900 dark:text-[#F2F2F2]">
+              <span
+                className={`w-2 h-2 rounded-full shrink-0 ${
+                  autoRefreshEnabled ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'
+                }`}
+              />
+              <CoinAvatar coinId={btc.id} size="xs" />
+              <span className="text-xs font-bold text-slate-900 dark:text-white">
                 BTC
               </span>
-
-              <span className="text-xs sm:text-sm font-extrabold font-mono text-slate-900 dark:text-[#F2F2F2] tabular-nums">
+              <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white tabular-nums">
                 {formatDirectCurrency(btcPrimary, currency)}
               </span>
-
-              <span className="hidden sm:inline text-[11px] font-mono text-slate-500 dark:text-[#8E8E8E] tabular-nums">
-                ({formatDirectCurrency(btcSecondary, secondaryCurrency)})
-              </span>
-
               <span
-                className={`inline-flex items-center gap-0.5 text-[11px] font-mono font-bold tabular-nums px-1.5 py-0.5 rounded-sm ${
+                className={`inline-flex items-center gap-0.5 text-[11px] font-bold tabular-nums px-1.5 py-0.5 rounded-full ${
                   btcPositive
-                    ? 'bg-[#76B900]/15 text-[#4D7C0F] dark:text-[#8CE000]'
-                    : 'bg-rose-500/15 text-rose-600 dark:text-[#FF5555]'
+                    ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
+                    : 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300'
                 }`}
               >
                 {btcPositive ? (
@@ -96,11 +82,11 @@ export const LivePriceTicker: React.FC = () => {
               </span>
             </button>
 
-            {/* Mobile Refresh Controls */}
-            <div className="flex lg:hidden items-center gap-1.5">
-              <span className="text-[11px] font-mono font-medium text-slate-500 dark:text-[#8E8E8E] tabular-nums">
+            {/* Mobile Auto-Refresh Controls */}
+            <div className="flex lg:hidden items-center gap-1.5 shrink-0">
+              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">
                 {isRefreshingLive
-                  ? 'Syncing...'
+                  ? 'Sync...'
                   : autoRefreshEnabled
                   ? `${secondsUntilNextRefresh}s`
                   : 'Paused'}
@@ -113,12 +99,7 @@ export const LivePriceTicker: React.FC = () => {
                     ? 'Pause 60-second auto-refresh'
                     : 'Resume 60-second auto-refresh'
                 }
-                title={
-                  autoRefreshEnabled
-                    ? 'Pause 60s Auto-Refresh'
-                    : 'Resume 60s Auto-Refresh'
-                }
-                className="p-1.5 nv-btn-secondary"
+                className="p-1.5 rounded-full bg-slate-100 dark:bg-[#162440] text-slate-600 dark:text-slate-300"
               >
                 {autoRefreshEnabled ? (
                   <Pause className="w-3.5 h-3.5" />
@@ -131,8 +112,7 @@ export const LivePriceTicker: React.FC = () => {
                 onClick={refreshLiveSpotPrices}
                 disabled={isRefreshingLive}
                 aria-label="Refresh live prices now"
-                title="Refresh live prices now"
-                className="p-1.5 nv-btn-secondary text-[#4D7C0F] dark:text-[#76B900]"
+                className="p-1.5 rounded-full bg-[#EBF2FF] dark:bg-[#1D63DC]/20 text-[#1D63DC] dark:text-[#60A5FA]"
               >
                 <RefreshCw
                   className={`w-3.5 h-3.5 ${isRefreshingLive ? 'animate-spin' : ''}`}
@@ -141,7 +121,7 @@ export const LivePriceTicker: React.FC = () => {
             </div>
           </div>
 
-          {/* Middle: Scrollable Strip of Remaining 6 SAC-Verified Coins */}
+          {/* Middle: Scrollable Remaining 6 Coins */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 lg:pb-0 min-w-0">
             {otherCoins.map((coin) => {
               const price = currency === 'MYR' ? coin.priceMyr : coin.priceUsd;
@@ -152,26 +132,27 @@ export const LivePriceTicker: React.FC = () => {
                   key={coin.id}
                   type="button"
                   onClick={() => selectCoinForDeepDive(coin.id)}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border text-xs whitespace-nowrap shrink-0 transition-colors ${
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs whitespace-nowrap shrink-0 transition-colors ${
                     dir === 'up'
-                      ? 'bg-[#76B900]/15 border-[#76B900]'
+                      ? 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-400'
                       : dir === 'down'
-                      ? 'bg-rose-500/10 border-rose-500/60'
-                      : 'bg-white dark:bg-[#1D1D1D] border-slate-300 dark:border-[#2E2E2E] hover:border-[#76B900] dark:hover:border-[#76B900]'
+                      ? 'bg-rose-50 dark:bg-rose-500/15 border-rose-400'
+                      : 'bg-[#F4F6F9] dark:bg-[#111C33] border-slate-200 dark:border-[#1E2F4D] hover:border-[#1D63DC]'
                   }`}
-                  title={`Open ${coin.name} Deep-Dive`}
+                  title={`Open ${coin.name} Details`}
                 >
-                  <span className="font-mono font-bold text-slate-700 dark:text-[#D4D4D4]">
+                  <CoinAvatar coinId={coin.id} size="xs" />
+                  <span className="font-bold text-slate-700 dark:text-slate-200">
                     {coin.symbol}
                   </span>
-                  <span className="font-mono font-semibold text-slate-900 dark:text-[#F2F2F2] tabular-nums">
+                  <span className="font-semibold text-slate-900 dark:text-white tabular-nums">
                     {formatDirectCurrency(price, currency)}
                   </span>
                   <span
-                    className={`text-[10px] font-mono font-bold tabular-nums ${
+                    className={`text-[10px] font-bold tabular-nums ${
                       isPos
-                        ? 'text-[#4D7C0F] dark:text-[#8CE000]'
-                        : 'text-rose-600 dark:text-[#FF5555]'
+                        ? 'text-emerald-600 dark:text-emerald-400'
+                        : 'text-rose-600 dark:text-rose-400'
                     }`}
                   >
                     {formatSignedPct(coin.change24h, 1)}
@@ -181,21 +162,21 @@ export const LivePriceTicker: React.FC = () => {
             })}
           </div>
 
-          {/* Right: Desktop 60s Countdown & Controls */}
+          {/* Right: Desktop Countdown & Source */}
           <div className="hidden lg:flex items-center gap-2 shrink-0">
             <div className="text-right leading-tight">
-              <div className="text-[11px] font-mono font-semibold text-slate-700 dark:text-[#D4D4D4] tabular-nums">
+              <div className="text-[11px] font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
                 {isRefreshingLive
-                  ? 'SYNCING SPOT...'
+                  ? 'Syncing...'
                   : autoRefreshEnabled
-                  ? `SYNC IN ${secondsUntilNextRefresh}s`
-                  : 'SYNC PAUSED'}
+                  ? `Next sync in ${secondsUntilNextRefresh}s`
+                  : 'Sync paused'}
               </div>
-              <div className="text-[10px] font-mono text-slate-500 dark:text-[#737373]">
+              <div className="text-[10px] text-slate-500 dark:text-slate-400">
                 {livePriceSource === 'coingecko'
-                  ? 'CoinGecko Live • 60s'
+                  ? 'CoinGecko Live'
                   : livePriceSource === 'binance'
-                  ? 'Binance Spot Fallback • 60s'
+                  ? 'Binance Spot Fallback'
                   : 'Daily Snapshot'}
               </div>
             </div>
@@ -208,12 +189,7 @@ export const LivePriceTicker: React.FC = () => {
                   ? 'Pause 60-second auto-refresh'
                   : 'Resume 60-second auto-refresh'
               }
-              title={
-                autoRefreshEnabled
-                  ? 'Pause 60-second auto-refresh'
-                  : 'Resume 60-second auto-refresh'
-              }
-              className="p-1.5 nv-btn-secondary"
+              className="p-1.5 rounded-full bg-slate-100 dark:bg-[#162440] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#1E3156] transition-colors"
             >
               {autoRefreshEnabled ? (
                 <Pause className="w-3.5 h-3.5" />
@@ -227,8 +203,7 @@ export const LivePriceTicker: React.FC = () => {
               onClick={refreshLiveSpotPrices}
               disabled={isRefreshingLive}
               aria-label="Refresh live prices now"
-              title="Refresh live prices now"
-              className="p-1.5 nv-btn-secondary text-[#4D7C0F] dark:text-[#76B900]"
+              className="p-1.5 rounded-full bg-[#EBF2FF] dark:bg-[#1D63DC]/20 text-[#1D63DC] dark:text-[#60A5FA] hover:bg-blue-100 dark:hover:bg-[#1D63DC]/30 transition-colors"
             >
               <RefreshCw
                 className={`w-3.5 h-3.5 ${isRefreshingLive ? 'animate-spin' : ''}`}

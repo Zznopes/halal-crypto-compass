@@ -8,38 +8,31 @@ function getSentimentColor(val: number): {
   stroke: string;
   badgeClass: string;
 } {
-  if (val <= 25) {
-    return {
-      stroke: '#76B900',
-      badgeClass:
-        'bg-[#76B900]/15 text-[#4D7C0F] dark:text-[#8CE000] border-[#76B900]/40',
-    };
-  }
   if (val <= 45) {
     return {
-      stroke: '#8CE000',
+      stroke: '#059669',
       badgeClass:
-        'bg-[#76B900]/15 text-[#4D7C0F] dark:text-[#8CE000] border-[#76B900]/40',
+        'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30',
     };
   }
   if (val <= 55) {
     return {
       stroke: '#F59E0B',
       badgeClass:
-        'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40',
+        'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30',
     };
   }
   if (val <= 75) {
     return {
       stroke: '#F97316',
       badgeClass:
-        'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40',
+        'bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-500/15 dark:text-orange-300 dark:border-orange-500/30',
     };
   }
   return {
-    stroke: '#EF4444',
+    stroke: '#E11D48',
     badgeClass:
-      'bg-rose-500/15 text-rose-700 dark:text-[#FF5555] border-rose-500/40',
+      'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30',
   };
 }
 
@@ -52,7 +45,6 @@ export const FearGreedGauge: React.FC = () => {
   const clamped = Math.max(0, Math.min(100, fearGreedValue));
   const { stroke, badgeClass } = getSentimentColor(clamped);
 
-  // Semi-circle SVG arc math (radius 72, center 90,90)
   const radius = 72;
   const circumference = Math.PI * radius;
   const dashOffset = circumference - (clamped / 100) * circumference;
@@ -63,69 +55,67 @@ export const FearGreedGauge: React.FC = () => {
   }));
 
   return (
-    <div className="nv-panel p-5 sm:p-6 h-full flex flex-col justify-between">
+    <div className="luno-card p-5 sm:p-6 h-full flex flex-col justify-between">
       <div>
         <div className="flex items-center justify-between gap-2 mb-4">
           <div className="flex items-center">
-            <h2 className="text-sm font-bold text-slate-900 dark:text-[#F2F2F2]">
-              Market Sentiment (Fear & Greed)
+            <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+              Market Sentiment
             </h2>
             <ExplainTooltip termKey="fearGreed" />
           </div>
           <span
-            className={`px-2.5 py-0.5 rounded-sm text-[11px] font-mono font-bold uppercase tracking-wider border ${badgeClass}`}
+            className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeClass}`}
           >
             {fearGreedLabel}
           </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-          {/* Semi-Circle Telemetry Gauge */}
+          {/* Semi-Circle Gauge */}
           <div className="flex flex-col items-center">
             <div className="relative w-44 h-24">
               <svg viewBox="0 0 180 100" className="w-full h-full overflow-visible">
-                {/* Track */}
                 <path
                   d="M 18 90 A 72 72 0 0 1 162 90"
                   fill="none"
                   stroke="currentColor"
-                  className="text-slate-200 dark:text-[#333333]"
-                  strokeWidth="12"
-                  strokeLinecap="butt"
+                  className="text-slate-200 dark:text-[#1E2F4D]"
+                  strokeWidth="13"
+                  strokeLinecap="round"
                 />
-                {/* Active Value Arc */}
                 <path
                   d="M 18 90 A 72 72 0 0 1 162 90"
                   fill="none"
                   stroke={stroke}
-                  strokeWidth="12"
-                  strokeLinecap="butt"
+                  strokeWidth="13"
+                  strokeLinecap="round"
                   strokeDasharray={circumference}
                   strokeDashoffset={dashOffset}
                 />
               </svg>
               <div className="absolute inset-x-0 bottom-0 text-center">
-                <div className="text-3xl font-extrabold font-mono text-slate-900 dark:text-[#F2F2F2] tabular-nums leading-none">
+                <div className="text-3xl font-extrabold text-[#12326B] dark:text-white tabular-nums leading-none">
                   {clamped}
                 </div>
-                <div className="text-[11px] font-mono text-slate-500 dark:text-[#8E8E8E] mt-0.5">
-                  / 100 INDEX
+                <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">
+                  out of 100
                 </div>
               </div>
             </div>
-            <div className="flex justify-between w-44 text-[10px] font-mono font-medium text-slate-500 dark:text-[#8A8A8A] mt-1">
-              <span>0 FEAR</span>
-              <span>100 GREED</span>
+            <div className="flex justify-between w-44 text-[10px] font-semibold text-slate-400 dark:text-slate-400 mt-1.5">
+              <span>Fear</span>
+              <span>Greed</span>
             </div>
           </div>
 
-          {/* 7-Day Sparkline */}
-          <div className="nv-recessed p-3">
+          {/* 7-Day Trend Sparkline */}
+          <div className="luno-recessed p-3.5">
             <div className="flex items-center justify-between text-xs mb-1.5">
-              <span className="font-semibold text-slate-600 dark:text-[#C5C5C5]">
+              <span className="font-semibold text-slate-700 dark:text-slate-200">
                 7-Day Trend
               </span>
-              <span className="text-[11px] font-mono text-slate-500 dark:text-[#8E8E8E] tabular-nums">
+              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">
                 {sevenDayTrend[0]} → {clamped}
               </span>
             </div>
@@ -136,11 +126,11 @@ export const FearGreedGauge: React.FC = () => {
                   <Tooltip
                     formatter={(value: number) => [`${value}/100`, 'Fear & Greed']}
                     contentStyle={{
-                      backgroundColor: theme === 'dark' ? '#141414' : '#ffffff',
-                      borderColor: theme === 'dark' ? '#3C3C3C' : '#cbd5e1',
-                      color: theme === 'dark' ? '#F2F2F2' : '#0f172a',
+                      backgroundColor: theme === 'dark' ? '#162440' : '#ffffff',
+                      borderColor: theme === 'dark' ? '#263B63' : '#e2e8f0',
+                      color: theme === 'dark' ? '#f1f5f9' : '#0f172a',
                       fontSize: '12px',
-                      borderRadius: '4px',
+                      borderRadius: '10px',
                     }}
                   />
                   <Line
@@ -158,11 +148,11 @@ export const FearGreedGauge: React.FC = () => {
       </div>
 
       {/* Buffett Contrarian Lens */}
-      <div className="mt-4 nv-recessed border-l-[3px] border-l-[#76B900] p-3.5 flex items-start gap-2.5">
-        <Quote className="w-4 h-4 text-[#4D7C0F] dark:text-[#76B900] shrink-0 mt-0.5" />
-        <p className="text-xs leading-relaxed text-slate-700 dark:text-[#D4D4D4]">
-          <strong className="text-[#4D7C0F] dark:text-[#8CE000]">
-            Warren Buffett Contrarian Lens:
+      <div className="mt-4 rounded-xl bg-[#EBF2FF]/70 dark:bg-[#1D63DC]/10 border border-blue-200/70 dark:border-[#1D63DC]/30 p-3.5 flex items-start gap-2.5">
+        <Quote className="w-4 h-4 text-[#1D63DC] dark:text-[#60A5FA] shrink-0 mt-0.5" />
+        <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+          <strong className="text-[#12326B] dark:text-[#60A5FA]">
+            Buffett Contrarian Lens:
           </strong>{' '}
           {buffettLens}
         </p>

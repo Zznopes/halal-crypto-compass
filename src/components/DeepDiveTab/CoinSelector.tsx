@@ -1,11 +1,9 @@
 import React from 'react';
-import { MessageSquareQuote, ShieldCheck } from 'lucide-react';
+import { MessageSquareQuote, Plus, ShieldCheck } from 'lucide-react';
 import { useAppContext } from '../../context/AppContext';
 import { SHARIAH_ALLOWLIST } from '../../config/shariahAllowlist';
-import {
-  formatDirectCurrency,
-  formatSignedPct,
-} from '../../utils/formatters';
+import { formatDirectCurrency, formatSignedPct } from '../../utils/formatters';
+import { CoinAvatar } from '../Layout/CoinAvatar';
 import type { CoinAnalysis } from '../../types/market';
 
 interface CoinSelectorProps {
@@ -13,7 +11,12 @@ interface CoinSelectorProps {
 }
 
 export const CoinSelector: React.FC<CoinSelectorProps> = ({ coin }) => {
-  const { selectedCoinId, selectCoinForDeepDive, currency } = useAppContext();
+  const {
+    selectedCoinId,
+    selectCoinForDeepDive,
+    openCoinWallet,
+    currency,
+  } = useAppContext();
 
   const primaryPrice =
     currency === 'MYR'
@@ -33,11 +36,11 @@ export const CoinSelector: React.FC<CoinSelectorProps> = ({ coin }) => {
 
   return (
     <div className="space-y-4">
-      {/* NVIDIA Program Selector Strip for 7 Shariah Coins */}
+      {/* Luno Pill Coin Switcher */}
       <div
         role="tablist"
         aria-label="Select Shariah-compliant coin"
-        className="flex items-center gap-1.5 overflow-x-auto pb-1"
+        className="flex items-center gap-2 overflow-x-auto pb-1"
       >
         {SHARIAH_ALLOWLIST.map((item) => {
           const active = item.id === selectedCoinId;
@@ -48,16 +51,17 @@ export const CoinSelector: React.FC<CoinSelectorProps> = ({ coin }) => {
               role="tab"
               aria-selected={active}
               onClick={() => selectCoinForDeepDive(item.id)}
-              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-sm text-xs sm:text-sm border transition-colors shrink-0 ${
+              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm border transition-all shrink-0 ${
                 active
-                  ? 'bg-[#76B900] text-[#0B0B0B] border-[#76B900] font-bold'
-                  : 'nv-panel text-slate-700 dark:text-[#D4D4D4] font-semibold hover:border-[#76B900] dark:hover:border-[#76B900]'
+                  ? 'bg-[#1D63DC] text-white border-[#1D63DC] font-bold shadow-sm'
+                  : 'luno-card text-slate-700 dark:text-slate-200 font-semibold hover:border-[#1D63DC]'
               }`}
             >
-              <span className="font-mono">{item.symbol}</span>
+              <CoinAvatar coinId={item.id} size="xs" />
+              <span>{item.symbol}</span>
               <span
-                className={`text-[11px] font-normal hidden sm:inline ${
-                  active ? 'text-[#0B0B0B]/80 font-medium' : 'text-slate-500 dark:text-[#8E8E8E]'
+                className={`text-[11px] hidden sm:inline ${
+                  active ? 'text-blue-100 font-medium' : 'text-slate-400'
                 }`}
               >
                 {item.name}
@@ -67,63 +71,79 @@ export const CoinSelector: React.FC<CoinSelectorProps> = ({ coin }) => {
         })}
       </div>
 
-      {/* Hero Telemetry Card */}
-      <div className="nv-panel p-5 sm:p-6 space-y-4">
+      {/* Hero Coin Detail Header */}
+      <div className="luno-card p-5 sm:p-6 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-          <div>
-            <div className="flex flex-wrap items-center gap-2 mb-1.5">
-              <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-[#F2F2F2]">
-                {coin.name} ({coin.symbol})
-              </h1>
-              <span className="px-2.5 py-0.5 rounded-sm text-xs font-mono font-semibold bg-slate-100 dark:bg-[#181818] text-slate-700 dark:text-[#C5C5C5] border border-slate-200 dark:border-[#333333]">
-                {coin.tier}
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm text-[11px] font-mono font-bold uppercase tracking-wider bg-[#76B900]/15 text-[#4D7C0F] dark:text-[#8CE000] border border-[#76B900]/40">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                {coin.shariahStatus}
-              </span>
+          <div className="flex items-start gap-3.5">
+            <CoinAvatar coinId={coin.id} size="lg" />
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="text-xl sm:text-2xl font-extrabold text-[#12326B] dark:text-white">
+                  {coin.name}
+                </h1>
+                <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-[#0D1629] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-[#1E2F4D]">
+                  {coin.symbol}
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  {coin.tier}
+                </span>
+                <span className="luno-pill-emerald px-2.5 py-0.5 text-[11px]">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  {coin.shariahStatus}
+                </span>
+              </div>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-end lg:items-end gap-3 sm:justify-between">
-            <div>
-              <div className="text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 dark:text-[#F2F2F2] tabular-nums">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+            <div className="sm:text-right">
+              <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums">
                 {primaryPrice}
               </div>
-              <div className="text-xs font-mono text-slate-500 dark:text-[#8E8E8E] tabular-nums">
-                Equivalent: {secondaryPrice}
+              <div className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                ≈ {secondaryPrice}
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5 font-mono tabular-nums">
-              {changeBadges.map((b) => {
-                if (b.val === null || b.val === undefined) return null;
-                const positive = b.val >= 0;
-                return (
-                  <span
-                    key={b.label}
-                    className={`px-2.5 py-1 rounded-sm text-xs font-bold border ${
-                      positive
-                        ? 'bg-[#76B900]/15 text-[#4D7C0F] dark:text-[#8CE000] border-[#76B900]/40'
-                        : 'bg-rose-500/15 text-rose-700 dark:text-[#FF5555] border-rose-500/40'
-                    }`}
-                  >
-                    {b.label}: {formatSignedPct(b.val)}
-                  </span>
-                );
-              })}
-            </div>
+            <button
+              type="button"
+              onClick={() => openCoinWallet(coin.id)}
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm luno-btn-primary shrink-0"
+            >
+              <Plus className="w-4 h-4" />
+              Log {coin.symbol} Buy
+            </button>
           </div>
         </div>
 
-        {/* Plain-English Diagnostic Box */}
-        <div className="nv-recessed border-l-[3px] border-l-[#76B900] p-4 flex items-start gap-3">
-          <MessageSquareQuote className="w-5 h-5 text-[#4D7C0F] dark:text-[#76B900] shrink-0 mt-0.5" />
+        {/* Performance Pills */}
+        <div className="flex flex-wrap items-center gap-2 pt-1 tabular-nums">
+          {changeBadges.map((b) => {
+            if (b.val === null || b.val === undefined) return null;
+            const positive = b.val >= 0;
+            return (
+              <span
+                key={b.label}
+                className={`px-3 py-1 rounded-full text-xs font-bold border ${
+                  positive
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30'
+                    : 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30'
+                }`}
+              >
+                {b.label}: {formatSignedPct(b.val)}
+              </span>
+            );
+          })}
+        </div>
+
+        {/* Plain-English Summary Callout */}
+        <div className="rounded-xl bg-[#EBF2FF]/70 dark:bg-[#1D63DC]/10 border border-blue-200/70 dark:border-[#1D63DC]/30 p-4 flex items-start gap-3">
+          <MessageSquareQuote className="w-5 h-5 text-[#1D63DC] dark:text-[#60A5FA] shrink-0 mt-0.5" />
           <div>
-            <p className="nv-kicker mb-1">
-              What The Numbers Mean Right Now
-            </p>
-            <p className="text-sm text-slate-700 dark:text-[#D4D4D4] leading-relaxed tabular-nums">
+            <p className="luno-kicker mb-1">What The Numbers Mean Right Now</p>
+            <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed tabular-nums">
               {coin.plainEnglishSummary}
             </p>
           </div>

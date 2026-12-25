@@ -13,14 +13,11 @@ import {
   TrendingDown,
   TrendingUp,
 } from 'lucide-react';
-import { SHARIAH_ALLOWLIST } from '../../config/shariahAllowlist';
 import type {
   AllowedCoinId,
   AllowedSymbol,
   CurrencyCode,
   SwingPortionPct,
-  SwingSimPortfolioState,
-  SwingSimTradeEntry,
 } from '../../types/market';
 import {
   calculateSwingSimBenchmark,
@@ -34,24 +31,20 @@ import {
   formatSignedPct,
 } from '../../utils/formatters';
 
+import {
+  parseSafeSwingState,
+  type SavedCoinSwingState,
+  type SavedSwingMap,
+} from '../../utils/security';
+
 const LS_SWING_SIM_KEY = 'hcc_swing_sim_v1';
 const PORTION_OPTIONS: SwingPortionPct[] = [25, 50, 100];
 const FEE_PRESETS = [
-  { label: '0% Maker', value: '0' },
-  { label: '0.1%', value: '0.1' },
-  { label: '0.2% Taker', value: '0.2' },
-  { label: '0.5%', value: '0.5' },
+  { label: '0% Post-Only', value: '0' },
+  { label: '0.4% Luno Maker', value: '0.4' },
+  { label: '0.6% Luno Taker', value: '0.6' },
+  { label: '1.5% Instant Buy', value: '1.5' },
 ];
-
-interface SavedCoinSwingState {
-  simPortfolio: SwingSimPortfolioState & {
-    startingBtc?: number;
-    currentBtc?: number;
-  };
-  simTrades: SwingSimTradeEntry[];
-}
-
-type SavedSwingMap = Partial<Record<AllowedCoinId, SavedCoinSwingState>>;
 
 interface SwingSimulatorPanelProps {
   coinId: AllowedCoinId;
@@ -134,73 +127,7 @@ function buildFreshCoinSimState(
 
 function loadSavedSwingState(): SavedSwingMap {
   try {
-    const raw = localStorage.getItem(LS_SWING_SIM_KEY);
-    if (!raw) return {};
-    const parsed = JSON.parse(raw) as Record<string, unknown>;
-    if (!parsed || typeof parsed !== 'object') return {};
-
-    // Support direct single-BTC blueprint JSON shape if ever pasted into localStorage
-    if ('simPortfolio' in parsed && parsed.simPortfolio && typeof parsed.simPortfolio === 'object') {
-      const sp = parsed.simPortfolio as Record<string, unknown>;
-      const startBtc = Number(sp.startingCoins ?? sp.startingBtc) || 0.001721;
-      const currBtc =
-        sp.currentCoins !== undefined || sp.currentBtc !== undefined
-          ? Number(sp.currentCoins ?? sp.currentBtc) || 0
-          : startBtc;
-      return {
-        bitcoin: {
-          simPortfolio: {
-            startingCoins: startBtc,
-            currentCoins: currBtc,
-            startingBtc: startBtc,
-            currentBtc: currBtc,
-            virtualCashUsd: Number(sp.virtualCashUsd) || 0,
-            feePercent: Number(sp.feePercent) || 0,
-            cashPoolAvgNetSellPriceUsd: Number(sp.cashPoolAvgNetSellPriceUsd) || 0,
-            wins: Number(sp.wins) || 0,
-            completedCycles: Number(sp.completedCycles) || 0,
-          },
-          simTrades: Array.isArray(parsed.simTrades)
-            ? (parsed.simTrades as SwingSimTradeEntry[])
-            : [],
-        },
-      };
-    }
-
-    const result: SavedSwingMap = {};
-    for (const cfg of SHARIAH_ALLOWLIST) {
-      const item = parsed[cfg.id] as SavedCoinSwingState | undefined;
-      if (item && item.simPortfolio) {
-        const startC =
-          Number(item.simPortfolio.startingCoins ?? item.simPortfolio.startingBtc) || 0;
-        const currC =
-          Number(item.simPortfolio.currentCoins ?? item.simPortfolio.currentBtc) || 0;
-        if (startC > 0) {
-          result[cfg.id] = {
-            simPortfolio: {
-              startingCoins: startC,
-              currentCoins: currC,
-              virtualCashUsd: Math.max(0, Number(item.simPortfolio.virtualCashUsd) || 0),
-              feePercent: Math.max(0, Number(item.simPortfolio.feePercent) || 0),
-              cashPoolAvgNetSellPriceUsd: Math.max(
-                0,
-                Number(item.simPortfolio.cashPoolAvgNetSellPriceUsd) || 0
-              ),
-              wins: Math.max(0, Math.trunc(Number(item.simPortfolio.wins) || 0)),
-              completedCycles: Math.max(
-                0,
-                Math.trunc(Number(item.simPortfolio.completedCycles) || 0)
-              ),
-              ...(cfg.id === 'bitcoin'
-                ? { startingBtc: startC, currentBtc: currC }
-                : {}),
-            },
-            simTrades: Array.isArray(item.simTrades) ? item.simTrades : [],
-          };
-        }
-      }
-    }
-    return result;
+    return parseSafeSwingState(localStorage.getItem(LS_SWING_SIM_KEY));
   } catch {
     return {};
   }
@@ -476,18 +403,18 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
   return (
     <div className="space-y-6">
       {/* Shariah Spot-Only Educational Header Strip */}
-      <div className="nv-recessed border-l-[3px] border-l-[#76B900] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div className="nv-recessed border-l-[3px] border-l-[#1D63DC] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
-          <ShieldCheck className="w-4 h-4 text-[#4D7C0F] dark:text-[#76B900] shrink-0" />
-          <p className="text-xs text-slate-700 dark:text-[#D4D4D4]">
-            <strong className="text-slate-900 dark:text-[#F2F2F2]">
+          <ShieldCheck className="w-4 h-4 text-[#1D63DC] dark:text-[#60A5FA] shrink-0" />
+          <p className="text-xs text-slate-700 dark:text-slate-200">
+            <strong className="text-slate-900 dark:text-white">
               Spot Swing Lab ({coinName} • {coinSymbol}):
             </strong>{' '}
             100% Spot-Only math & virtual paper tracker (zero leverage, zero margin, zero
             short-selling) benchmarked honestly against patient HODL ownership.
           </p>
         </div>
-        <span className="px-2 py-0.5 rounded-sm text-[10px] font-mono font-bold uppercase tracking-wider bg-[#76B900]/15 text-[#4D7C0F] dark:text-[#8CE000] border border-[#76B900]/40">
+        <span className="px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold uppercase tracking-wider bg-[#EBF2FF] dark:bg-[#1D63DC]/20 text-[#1D63DC] dark:text-emerald-400 border border-blue-200/80 dark:border-[#1D63DC]/35">
           SPOT ONLY • ZERO RIBA
         </span>
       </div>
@@ -496,16 +423,16 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
       {/* CARD 1: STRATEGY STRESS-TEST CALCULATOR (STATIC MATH)               */}
       {/* =================================================================== */}
       <section className="nv-panel p-5 sm:p-6 space-y-5">
-        <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-slate-200 dark:border-[#303030]">
+        <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-slate-200 dark:border-[#1E2F4D]">
           <div>
             <div className="inline-flex items-center gap-1.5 nv-kicker mb-1">
               <SlidersHorizontal className="w-3.5 h-3.5" />
               Card 1 • Strategy Stress-Test Calculator
             </div>
-            <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-[#F2F2F2]">
+            <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
               Test Spot Swing Parameters Before Committing Real {coinSymbol}
             </h2>
-            <p className="text-xs text-slate-500 dark:text-[#8E8E8E] mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Evaluate 1 sell-to-rebuy cycle, consecutive scalp swings needed for capital
               recovery, and +10% missed-breakout risk
             </p>
@@ -514,9 +441,9 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
           <button
             type="button"
             onClick={handleSyncFromPortfolio}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs nv-btn-secondary hover:border-[#76B900]"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs nv-btn-secondary hover:border-[#1D63DC]"
           >
-            <RefreshCw className="w-3.5 h-3.5 text-[#4D7C0F] dark:text-[#76B900]" />
+            <RefreshCw className="w-3.5 h-3.5 text-[#1D63DC] dark:text-[#60A5FA]" />
             {portfolioCoins > 0
               ? `Sync Logged ${coinSymbol} (${portfolioCoins.toFixed(coinDecimals)})`
               : `Load Default ${coinSymbol} Sample`}
@@ -530,7 +457,7 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
               <div>
                 <label
                   htmlFor="swing-current-coins"
-                  className="block text-xs font-semibold text-slate-700 dark:text-[#D4D4D4] mb-1"
+                  className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1"
                 >
                   Current {coinSymbol} Balance
                 </label>
@@ -548,7 +475,7 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
               <div>
                 <label
                   htmlFor="swing-invested-capital"
-                  className="block text-xs font-semibold text-slate-700 dark:text-[#D4D4D4] mb-1"
+                  className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1"
                 >
                   Invested Capital ({currency === 'MYR' ? 'RM' : '$'})
                 </label>
@@ -569,7 +496,7 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
                 <div className="flex items-center justify-between mb-1">
                   <label
                     htmlFor="swing-sell-price"
-                    className="text-xs font-semibold text-slate-700 dark:text-[#D4D4D4]"
+                    className="text-xs font-semibold text-slate-700 dark:text-slate-200"
                   >
                     Target Sell ({currency === 'MYR' ? 'RM' : '$'})
                   </label>
@@ -577,7 +504,7 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
                     <button
                       type="button"
                       onClick={() => setSellPriceInput(formatInputPrice(livePriceActive))}
-                      className="text-[10px] font-semibold text-[#4D7C0F] dark:text-[#8CE000] hover:underline"
+                      className="text-[10px] font-semibold text-[#1D63DC] dark:text-emerald-400 hover:underline"
                     >
                       Use Live
                     </button>
@@ -598,7 +525,7 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
                 <div className="flex items-center justify-between mb-1">
                   <label
                     htmlFor="swing-rebuy-price"
-                    className="text-xs font-semibold text-slate-700 dark:text-[#D4D4D4]"
+                    className="text-xs font-semibold text-slate-700 dark:text-slate-200"
                   >
                     Target Rebuy ({currency === 'MYR' ? 'RM' : '$'})
                   </label>
@@ -608,7 +535,7 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
                       const s = Number(sellPriceInput) || livePriceActive;
                       if (s > 0) setRebuyPriceInput(formatInputPrice(s * 0.92));
                     }}
-                    className="text-[10px] font-semibold text-[#4D7C0F] dark:text-[#8CE000] hover:underline"
+                    className="text-[10px] font-semibold text-[#1D63DC] dark:text-emerald-400 hover:underline"
                   >
                     -8% Pullback
                   </button>
@@ -627,7 +554,7 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
 
             {/* Portion Size Selector (25% / 50% / 100%) */}
             <div>
-              <span className="block text-xs font-semibold text-slate-700 dark:text-[#D4D4D4] mb-1.5">
+              <span className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
                 Swing Portion Size
               </span>
               <div
@@ -642,10 +569,10 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
                       key={pct}
                       type="button"
                       onClick={() => setPortionPct(pct)}
-                      className={`py-2 rounded-sm text-xs font-mono border transition-colors ${
+                      className={`py-2 rounded-lg text-xs font-mono border transition-colors ${
                         active
-                          ? 'bg-[#76B900] text-[#0B0B0B] border-[#76B900] font-bold'
-                          : 'nv-recessed text-slate-700 dark:text-[#D4D4D4] font-semibold hover:border-[#76B900]'
+                          ? 'bg-[#1D63DC] text-white border-[#1D63DC] font-bold'
+                          : 'nv-recessed text-slate-700 dark:text-slate-200 font-semibold hover:border-[#1D63DC]'
                       }`}
                     >
                       {pct}% Stack
@@ -660,7 +587,7 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
               <div>
                 <label
                   htmlFor="swing-target-scalp"
-                  className="block text-xs font-semibold text-slate-700 dark:text-[#D4D4D4] mb-1"
+                  className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1"
                 >
                   Target Scalp %
                 </label>
@@ -679,7 +606,7 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
               <div>
                 <label
                   htmlFor="swing-fee-pct"
-                  className="block text-xs font-semibold text-slate-700 dark:text-[#D4D4D4] mb-1"
+                  className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1"
                 >
                   Exchange Fee %
                 </label>
@@ -698,7 +625,7 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
               <div>
                 <label
                   htmlFor="swing-ref-price"
-                  className="block text-xs font-semibold text-slate-700 dark:text-[#D4D4D4] mb-1"
+                  className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1"
                   title="BTC/Coin benchmark price used to calculate how many consecutive scalp wins are needed to reach your original invested capital"
                 >
                   Recovery @ ({currency === 'MYR' ? 'RM' : '$'})
@@ -717,7 +644,7 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
 
             {/* Quick Fee Presets */}
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] text-slate-500 dark:text-[#8E8E8E] mr-1">
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 mr-1">
                 Fee Presets:
               </span>
               {FEE_PRESETS.map((fp) => (
@@ -725,10 +652,10 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
                   key={fp.label}
                   type="button"
                   onClick={() => setStressFeePctInput(fp.value)}
-                  className={`px-2 py-1 rounded-sm text-[11px] font-mono border transition-colors ${
+                  className={`px-2 py-1 rounded-lg text-[11px] font-mono border transition-colors ${
                     stressFeePctInput === fp.value
-                      ? 'border-[#76B900] bg-[#76B900]/15 text-[#4D7C0F] dark:text-[#8CE000] font-bold'
-                      : 'nv-recessed text-slate-600 dark:text-[#B5B5B5] hover:border-[#76B900]/60'
+                      ? 'border-[#1D63DC] bg-[#EBF2FF] dark:bg-[#1D63DC]/20 text-[#1D63DC] dark:text-emerald-400 font-bold'
+                      : 'nv-recessed text-slate-600 dark:text-slate-300 hover:border-blue-300 dark:border-[#1D63DC]/50'
                   }`}
                 >
                   {fp.label}
@@ -742,16 +669,16 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 font-mono tabular-nums">
               {/* Output 1: Locked-in Cash & P&L After First Sell */}
               <div className="nv-recessed p-4">
-                <div className="text-[11px] font-sans font-semibold text-slate-500 dark:text-[#9A9A9A] mb-1">
+                <div className="text-[11px] font-sans font-semibold text-slate-500 dark:text-slate-400 mb-1">
                   1. First Sell Proceeds & Locked-In P&L ({portionPct}%)
                 </div>
-                <div className="text-lg font-extrabold text-slate-900 dark:text-[#F2F2F2]">
+                <div className="text-lg font-extrabold text-slate-900 dark:text-white">
                   {formatDirectCurrency(stressResult.cashFromSell, currency)} Cash
                 </div>
                 <div
                   className={`text-xs font-bold mt-1 ${
                     stressResult.lockedInPnl >= 0
-                      ? 'text-[#4D7C0F] dark:text-[#8CE000]'
+                      ? 'text-[#1D63DC] dark:text-emerald-400'
                       : 'text-amber-600 dark:text-amber-400'
                   }`}
                 >
@@ -765,21 +692,21 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
               <div
                 className={`rounded p-4 border ${
                   stressResult.coinDelta > 0
-                    ? 'bg-[#76B900]/10 border-[#76B900]/60'
+                    ? 'bg-[#EBF2FF]/70 dark:bg-[#1D63DC]/15 border-blue-300 dark:border-[#1D63DC]/50'
                     : 'nv-recessed'
                 }`}
               >
-                <div className="text-[11px] font-sans font-bold text-[#4D7C0F] dark:text-[#8CE000] mb-1">
+                <div className="text-[11px] font-sans font-bold text-[#1D63DC] dark:text-emerald-400 mb-1">
                   2. New Total {coinSymbol} After Rebuy
                 </div>
-                <div className="text-lg font-extrabold text-slate-900 dark:text-[#F2F2F2]">
+                <div className="text-lg font-extrabold text-slate-900 dark:text-white">
                   {stressResult.newTotalCoins.toFixed(coinDecimals)} {coinSymbol}
                 </div>
                 <div
                   className={`text-xs font-bold mt-1 ${
                     stressResult.coinDelta >= 0
-                      ? 'text-[#4D7C0F] dark:text-[#8CE000]'
-                      : 'text-rose-600 dark:text-[#FF5555]'
+                      ? 'text-[#1D63DC] dark:text-emerald-400'
+                      : 'text-rose-600 dark:text-rose-400'
                   }`}
                 >
                   {stressResult.coinDelta >= 0 ? '+' : ''}
@@ -791,36 +718,36 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
               {/* Output 3: Consecutive +X% Winning Swings Needed */}
               <div className="nv-recessed p-4 sm:col-span-2">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                  <span className="text-[11px] font-sans font-semibold text-slate-500 dark:text-[#9A9A9A]">
+                  <span className="text-[11px] font-sans font-semibold text-slate-500 dark:text-slate-400">
                     3. Consecutive +{Number(targetScalpPctInput) || 0}% Winning Swings to
                     Recover {formatDirectCurrency(Number(stressCapitalInput) || 0, currency)}{' '}
                     @ {formatDirectCurrency(Number(referencePriceInput) || 0, currency)}
                   </span>
-                  <Target className="w-4 h-4 text-[#4D7C0F] dark:text-[#76B900]" />
+                  <Target className="w-4 h-4 text-[#1D63DC] dark:text-[#60A5FA]" />
                 </div>
 
                 {stressResult.alreadyAtCapitalTarget ? (
-                  <div className="text-base font-extrabold text-[#4D7C0F] dark:text-[#8CE000]">
+                  <div className="text-base font-extrabold text-[#1D63DC] dark:text-emerald-400">
                     0 Swings Needed — Holding value (
                     {formatDirectCurrency(stressResult.valueAtReferenceNow, currency)})
                     already meets invested capital!
                   </div>
                 ) : stressResult.feeExceedsScalp ? (
-                  <div className="text-sm font-bold text-rose-600 dark:text-[#FF5555]">
+                  <div className="text-sm font-bold text-rose-600 dark:text-rose-400">
                     Impossible — Round-trip fees ({Number(stressFeePctInput) || 0}% × 2)
                     consume the +{Number(targetScalpPctInput) || 0}% scalp edge.
                   </div>
                 ) : (
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <div className="text-xl font-extrabold text-slate-900 dark:text-[#F2F2F2]">
+                    <div className="text-xl font-extrabold text-slate-900 dark:text-white">
                       {stressResult.consecutiveSwingsNeeded ?? '—'} Consecutive Wins{' '}
-                      <span className="text-xs font-sans font-normal text-slate-500 dark:text-[#9A9A9A]">
+                      <span className="text-xs font-sans font-normal text-slate-500 dark:text-slate-400">
                         (with 0 losses • +{stressResult.netGrowthPerScalpSwingPct.toFixed(2)}%
                         net stack/swing)
                       </span>
                     </div>
                     {stressResult.newBreakEvenPrice > 0 && (
-                      <div className="text-xs text-[#4D7C0F] dark:text-[#8CE000]">
+                      <div className="text-xs text-[#1D63DC] dark:text-emerald-400">
                         1 Cycle Break-Even:{' '}
                         {formatDirectCurrency(stressResult.oldBreakEvenPrice, currency)} →{' '}
                         <strong>
@@ -834,9 +761,9 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
             </div>
 
             {/* Output 4: "Missed Breakout" Warning (+10% Jump While in Cash) */}
-            <div className="rounded-sm bg-amber-500/10 border border-amber-500/40 border-l-[3px] border-l-amber-500 p-4 flex items-start gap-3">
+            <div className="rounded-lg bg-amber-500/10 border border-amber-500/40 border-l-[3px] border-l-amber-500 p-4 flex items-start gap-3">
               <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-              <div className="text-xs leading-relaxed text-slate-800 dark:text-[#E5E5E5] space-y-1">
+              <div className="text-xs leading-relaxed text-slate-800 dark:text-slate-100 space-y-1">
                 <div className="font-bold text-amber-800 dark:text-amber-300">
                   “Missed Breakout” Warning (+10% Rally While Sitting in Cash)
                 </div>
@@ -850,11 +777,11 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
                     {formatDirectCurrency(stressResult.breakoutPrice10Pct, currency)}
                   </strong>{' '}
                   instead of dropping, sitting in cash trails simple HODL by{' '}
-                  <strong className="font-mono text-rose-600 dark:text-[#FF6B6B]">
+                  <strong className="font-mono text-rose-600 dark:text-rose-400">
                     -{formatDirectCurrency(stressResult.missedBreakoutLoss, currency)}
                   </strong>{' '}
                   (and panic-rebuying at that breakout permanently costs{' '}
-                  <strong className="font-mono text-rose-600 dark:text-[#FF6B6B]">
+                  <strong className="font-mono text-rose-600 dark:text-rose-400">
                     -{stressResult.coinsLostIfFomoRebuy.toFixed(coinDecimals)} {coinSymbol}
                   </strong>
                   ).
@@ -869,18 +796,18 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
       {/* CARD 2: PAPER-TRADE SWING SIMULATOR (LOCALSTORAGE INTERACTIVE)      */}
       {/* =================================================================== */}
       <section className="nv-panel p-5 sm:p-6 space-y-5">
-        <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-slate-200 dark:border-[#303030]">
+        <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-slate-200 dark:border-[#1E2F4D]">
           <div>
             <div className="inline-flex items-center gap-1.5 nv-kicker mb-1">
               <Activity className="w-3.5 h-3.5" />
               Card 2 • Paper-Trade Swing Simulator (Saved in Browser)
             </div>
-            <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-[#F2F2F2]">
+            <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
               Practice Live {coinSymbol} Timing With Virtual Funds vs. Just Holding (HODL)
             </h2>
-            <p className="text-xs text-slate-500 dark:text-[#8E8E8E] mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Initialized with{' '}
-              <strong className="font-mono text-slate-700 dark:text-[#D4D4D4]">
+              <strong className="font-mono text-slate-700 dark:text-slate-200">
                 {activeSimState.simPortfolio.startingCoins.toFixed(coinDecimals)}{' '}
                 {coinSymbol}
               </strong>{' '}
@@ -903,22 +830,22 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
         <div
           className={`rounded p-4 border-l-[3px] border ${
             edgePositive
-              ? 'bg-[#76B900]/10 border-[#76B900]/50 border-l-[#76B900]'
+              ? 'bg-[#EBF2FF]/70 dark:bg-[#1D63DC]/15 border-blue-200 dark:border-[#1D63DC]/40 border-l-[#1D63DC]'
               : edgeNegative
               ? 'bg-rose-500/10 border-rose-500/40 border-l-rose-500'
-              : 'nv-recessed border-l-[#76B900]'
+              : 'nv-recessed border-l-[#1D63DC]'
           }`}
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-mono tabular-nums">
             {/* 1. Your Swing Sim Value */}
             <div>
-              <div className="text-[11px] font-sans font-bold uppercase tracking-wider text-slate-500 dark:text-[#9A9A9A]">
+              <div className="text-[11px] font-sans font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Your Swing Sim Value
               </div>
-              <div className="text-xl font-extrabold text-slate-900 dark:text-[#F2F2F2] mt-0.5">
+              <div className="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">
                 {formatDirectCurrency(benchmark.simTotalValue, currency)}
               </div>
-              <div className="text-[11px] text-slate-600 dark:text-[#C5C5C5] mt-0.5">
+              <div className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">
                 {activeSimState.simPortfolio.currentCoins.toFixed(coinDecimals)} {coinSymbol}{' '}
                 + {formatDirectCurrency(benchmark.virtualCashInCurrency, currency)} cash
               </div>
@@ -926,13 +853,13 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
 
             {/* 2. Just Holding (HODL) Value */}
             <div>
-              <div className="text-[11px] font-sans font-bold uppercase tracking-wider text-slate-500 dark:text-[#9A9A9A]">
+              <div className="text-[11px] font-sans font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Just Holding (HODL) Value
               </div>
-              <div className="text-xl font-extrabold text-slate-900 dark:text-[#F2F2F2] mt-0.5">
+              <div className="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">
                 {formatDirectCurrency(benchmark.hodlTotalValue, currency)}
               </div>
-              <div className="text-[11px] text-slate-600 dark:text-[#C5C5C5] mt-0.5">
+              <div className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">
                 Holding {activeSimState.simPortfolio.startingCoins.toFixed(coinDecimals)}{' '}
                 {coinSymbol} @ live spot
               </div>
@@ -940,16 +867,16 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
 
             {/* 3. Live Edge vs. HODL */}
             <div>
-              <div className="text-[11px] font-sans font-bold uppercase tracking-wider text-slate-500 dark:text-[#9A9A9A]">
+              <div className="text-[11px] font-sans font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Swing Edge vs. HODL
               </div>
               <div
                 className={`text-xl font-extrabold mt-0.5 flex items-center gap-1 ${
                   edgePositive
-                    ? 'text-[#4D7C0F] dark:text-[#8CE000]'
+                    ? 'text-[#1D63DC] dark:text-emerald-400'
                     : edgeNegative
-                    ? 'text-rose-600 dark:text-[#FF5555]'
-                    : 'text-slate-800 dark:text-[#E5E5E5]'
+                    ? 'text-rose-600 dark:text-rose-400'
+                    : 'text-slate-800 dark:text-slate-100'
                 }`}
               >
                 {edgePositive && <TrendingUp className="w-4 h-4 shrink-0" />}
@@ -962,10 +889,10 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
               <div
                 className={`text-[11px] font-bold mt-0.5 ${
                   edgePositive
-                    ? 'text-[#4D7C0F] dark:text-[#8CE000]'
+                    ? 'text-[#1D63DC] dark:text-emerald-400'
                     : edgeNegative
-                    ? 'text-rose-600 dark:text-[#FF5555]'
-                    : 'text-slate-500 dark:text-[#8E8E8E]'
+                    ? 'text-rose-600 dark:text-rose-400'
+                    : 'text-slate-500 dark:text-slate-400'
                 }`}
               >
                 {edgePositive
@@ -978,19 +905,19 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
 
             {/* 4. Completed Cycle Win Rate */}
             <div>
-              <div className="text-[11px] font-sans font-bold uppercase tracking-wider text-slate-500 dark:text-[#9A9A9A]">
+              <div className="text-[11px] font-sans font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Cycle Win Rate
               </div>
-              <div className="text-xl font-extrabold text-slate-900 dark:text-[#F2F2F2] mt-0.5">
+              <div className="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">
                 {activeSimState.simPortfolio.wins} /{' '}
                 {activeSimState.simPortfolio.completedCycles}{' '}
-                <span className="text-sm text-[#4D7C0F] dark:text-[#8CE000]">
+                <span className="text-sm text-[#1D63DC] dark:text-emerald-400">
                   {benchmark.winRatePct !== null
                     ? `(${benchmark.winRatePct.toFixed(0)}%)`
                     : '(—)'}
                 </span>
               </div>
-              <div className="text-[11px] text-slate-600 dark:text-[#C5C5C5] mt-0.5">
+              <div className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">
                 Wins / Completed Sell → Buy Cycles
               </div>
             </div>
@@ -1000,21 +927,21 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
         {/* Execution Price Mode & Sim Fee Controls */}
         <div className="nv-recessed p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-slate-700 dark:text-[#D4D4D4]">
+            <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
               Execution Price:
             </span>
             <div
               role="group"
               aria-label="Paper execution price mode"
-              className="inline-flex rounded-sm bg-slate-200/80 dark:bg-[#111111] p-0.5 border border-slate-300 dark:border-[#333333]"
+              className="inline-flex rounded-lg bg-slate-200/80 dark:bg-[#0D1629] p-0.5 border border-slate-300 dark:border-[#1E2F4D]"
             >
               <button
                 type="button"
                 onClick={() => setPriceMode('live')}
-                className={`px-2.5 py-1 rounded-sm text-xs transition-colors ${
+                className={`px-2.5 py-1 rounded-lg text-xs transition-colors ${
                   priceMode === 'live'
-                    ? 'bg-[#76B900] text-[#0B0B0B] font-bold'
-                    : 'text-slate-600 dark:text-[#A3A3A3] font-semibold'
+                    ? 'bg-[#1D63DC] text-white font-bold'
+                    : 'text-slate-600 dark:text-slate-300 font-semibold'
                 }`}
               >
                 Live Spot ({formatDirectCurrency(livePriceActive, currency)})
@@ -1022,10 +949,10 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
               <button
                 type="button"
                 onClick={() => setPriceMode('custom')}
-                className={`px-2.5 py-1 rounded-sm text-xs transition-colors ${
+                className={`px-2.5 py-1 rounded-lg text-xs transition-colors ${
                   priceMode === 'custom'
-                    ? 'bg-[#76B900] text-[#0B0B0B] font-bold'
-                    : 'text-slate-600 dark:text-[#A3A3A3] font-semibold'
+                    ? 'bg-[#1D63DC] text-white font-bold'
+                    : 'text-slate-600 dark:text-slate-300 font-semibold'
                 }`}
               >
                 Custom Limit Price
@@ -1050,7 +977,7 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
             )}
           </div>
 
-          <label className="inline-flex items-center gap-2 text-xs text-slate-700 dark:text-[#D4D4D4]">
+          <label className="inline-flex items-center gap-2 text-xs text-slate-700 dark:text-slate-200">
             <span className="font-semibold">Sim Fee %:</span>
             <input
               type="number"
@@ -1070,17 +997,17 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
           <div className="nv-recessed p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-[#F2F2F2] flex items-center gap-1.5">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                   <ArrowUpRight className="w-4 h-4 text-amber-500" />
                   Simulate Spot Sell ({coinSymbol} → Cash)
                 </h3>
-                <p className="text-[11px] font-mono text-slate-500 dark:text-[#8E8E8E] tabular-nums">
+                <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">
                   Available: {activeSimState.simPortfolio.currentCoins.toFixed(coinDecimals)}{' '}
                   {coinSymbol}
                 </p>
               </div>
               {activeSimState.simPortfolio.cashPoolAvgNetSellPriceUsd > 0 && (
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-sm bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 tabular-nums">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 tabular-nums">
                   Avg Exit:{' '}
                   {formatDirectCurrency(
                     convertCurrencyAmount(
@@ -1102,7 +1029,7 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
                   type="button"
                   disabled={!canPaperSell}
                   onClick={() => handlePaperTrade('SELL', pct)}
-                  className="py-2.5 px-2 rounded-sm text-xs font-mono font-bold bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-[#0B0B0B] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="py-2.5 px-2 rounded-lg text-xs font-mono font-bold bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-[#0B0B0B] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   Sell {pct}%
                 </button>
@@ -1114,11 +1041,11 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
           <div className="nv-recessed p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-[#F2F2F2] flex items-center gap-1.5">
-                  <ArrowDownRight className="w-4 h-4 text-[#4D7C0F] dark:text-[#76B900]" />
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <ArrowDownRight className="w-4 h-4 text-[#1D63DC] dark:text-[#60A5FA]" />
                   Simulate Spot Rebuy (Cash → {coinSymbol})
                 </h3>
-                <p className="text-[11px] font-mono text-slate-500 dark:text-[#8E8E8E] tabular-nums">
+                <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">
                   Virtual Cash:{' '}
                   {formatDirectCurrency(benchmark.virtualCashInCurrency, currency)} (
                   {formatDirectCurrency(
@@ -1136,11 +1063,11 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
               {canPaperBuy &&
                 activeSimState.simPortfolio.cashPoolAvgNetSellPriceUsd > 0 && (
                   <span
-                    className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-sm tabular-nums ${
+                    className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-lg tabular-nums ${
                       activeExecPriceUsd <
                       activeSimState.simPortfolio.cashPoolAvgNetSellPriceUsd
-                        ? 'bg-[#76B900]/15 text-[#4D7C0F] dark:text-[#8CE000] border border-[#76B900]/40'
-                        : 'bg-rose-500/15 text-rose-600 dark:text-[#FF6B6B] border border-rose-500/40'
+                        ? 'bg-[#EBF2FF] dark:bg-[#1D63DC]/20 text-[#1D63DC] dark:text-emerald-400 border border-blue-200/80 dark:border-[#1D63DC]/35'
+                        : 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/40'
                     }`}
                   >
                     {activeExecPriceUsd <
@@ -1170,16 +1097,16 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
         {/* Simulated Trade History Log */}
         <div className="space-y-2.5">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-[#F2F2F2]">
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
               Paper-Trade Execution Log ({activeSimState.simTrades.length})
             </h3>
-            <span className="text-[11px] font-mono text-slate-500 dark:text-[#8E8E8E]">
+            <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
               Displayed in {currency}
             </span>
           </div>
 
           {activeSimState.simTrades.length === 0 ? (
-            <div className="nv-recessed border-dashed p-6 text-center text-xs text-slate-500 dark:text-[#8E8E8E]">
+            <div className="nv-recessed border-dashed p-6 text-center text-xs text-slate-500 dark:text-slate-400">
               No simulated swings logged yet. Click <strong>Sell 25% / 50% / 100%</strong>{' '}
               above to lock virtual cash, then practice rebuying at a lower price to test if
               your timing beats HODL.
@@ -1188,7 +1115,7 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
             <div className="overflow-x-auto -mx-2 px-2">
               <table className="w-full text-left text-xs border-collapse font-mono tabular-nums">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-[#333333] text-slate-500 dark:text-[#9A9A9A]">
+                  <tr className="border-b border-slate-200 dark:border-[#1E2F4D] text-slate-500 dark:text-slate-400">
                     <th className="py-2 pr-3 font-semibold">Time (MYT)</th>
                     <th className="py-2 px-2.5 font-semibold">Action</th>
                     <th className="py-2 px-2.5 font-semibold">Exec Rate</th>
@@ -1197,7 +1124,7 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
                     <th className="py-2 pl-2.5 font-semibold text-right">Cycle Result</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 dark:divide-[#2E2E2E]">
+                <tbody className="divide-y divide-slate-200 dark:divide-[#1A2945]">
                   {activeSimState.simTrades.map((tr) => {
                     const rateInCurr = convertCurrencyAmount(
                       tr.priceUsd,
@@ -1213,37 +1140,37 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
                     );
                     return (
                       <tr key={tr.id}>
-                        <td className="py-2.5 pr-3 text-[11px] text-slate-500 dark:text-[#9A9A9A] whitespace-nowrap">
+                        <td className="py-2.5 pr-3 text-[11px] text-slate-500 dark:text-slate-400 whitespace-nowrap">
                           {formatKualaLumpurTimestamp(tr.timestamp)}
                         </td>
                         <td className="py-2.5 px-2.5 whitespace-nowrap">
                           <span
-                            className={`inline-flex items-center px-2 py-0.5 rounded-sm text-[11px] font-bold ${
+                            className={`inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-bold ${
                               tr.type === 'SELL'
                                 ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30'
-                                : 'bg-[#76B900]/15 text-[#4D7C0F] dark:text-[#8CE000] border border-[#76B900]/40'
+                                : 'bg-[#EBF2FF] dark:bg-[#1D63DC]/20 text-[#1D63DC] dark:text-emerald-400 border border-blue-200/80 dark:border-[#1D63DC]/35'
                             }`}
                           >
                             {tr.type} {tr.portion}
                           </span>
                         </td>
-                        <td className="py-2.5 px-2.5 font-semibold text-slate-800 dark:text-[#E5E5E5] whitespace-nowrap">
+                        <td className="py-2.5 px-2.5 font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">
                           {formatDirectCurrency(rateInCurr, currency)}
                         </td>
-                        <td className="py-2.5 px-2.5 font-bold text-slate-900 dark:text-[#F2F2F2] whitespace-nowrap">
+                        <td className="py-2.5 px-2.5 font-bold text-slate-900 dark:text-white whitespace-nowrap">
                           {tr.type === 'SELL' ? '-' : '+'}
                           {tr.coinAmount.toFixed(coinDecimals)} {coinSymbol}
                         </td>
-                        <td className="py-2.5 px-2.5 text-slate-700 dark:text-[#C5C5C5] whitespace-nowrap">
+                        <td className="py-2.5 px-2.5 text-slate-700 dark:text-slate-300 whitespace-nowrap">
                           {formatDirectCurrency(valInCurr, currency)}
                         </td>
                         <td className="py-2.5 pl-2.5 text-right whitespace-nowrap">
                           {tr.cycleOutcome ? (
                             <span
-                              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-sm text-[11px] font-bold ${
+                              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-bold ${
                                 tr.cycleOutcome === 'WIN'
-                                  ? 'bg-[#76B900] text-[#0B0B0B]'
-                                  : 'bg-rose-500/15 text-rose-600 dark:text-[#FF5555] border border-rose-500/40'
+                                  ? 'bg-[#1D63DC] text-white'
+                                  : 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/40'
                               }`}
                             >
                               {tr.cycleOutcome === 'WIN' && (
@@ -1258,7 +1185,7 @@ export const SwingSimulatorPanel: React.FC<SwingSimulatorPanelProps> = ({
                               )}
                             </span>
                           ) : (
-                            <span className="text-[11px] text-slate-400 dark:text-[#737373]">
+                            <span className="text-[11px] text-slate-400 dark:text-slate-400">
                               Cash Locked
                             </span>
                           )}

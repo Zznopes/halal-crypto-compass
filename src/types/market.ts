@@ -24,6 +24,16 @@ export type PriceDirection = 'up' | 'down' | 'flat';
 
 export type LivePriceSource = 'coingecko' | 'binance' | 'snapshot';
 
+export interface SpotPriceAlert {
+  id: string;
+  coinId: AllowedCoinId;
+  currency: CurrencyCode;
+  direction: 'above' | 'below';
+  targetPrice: number;
+  enabled: boolean;
+  createdAt: string;
+}
+
 export interface PurchaseEntry {
   id: string;
   coinId: AllowedCoinId;

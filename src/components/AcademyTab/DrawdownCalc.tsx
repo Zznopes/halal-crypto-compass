@@ -39,8 +39,8 @@ export const DrawdownCalc: React.FC = () => {
     });
   }, [dropPct]);
 
-  const gridColor = theme === 'dark' ? '#2C2C2C' : '#e2e8f0';
-  const axisColor = theme === 'dark' ? '#8A8A8A' : '#64748b';
+  const gridColor = theme === 'dark' ? '#1E2F4D' : '#e2e8f0';
+  const axisColor = theme === 'dark' ? '#94a3b8' : '#64748b';
 
   return (
     <div className="nv-recessed border-amber-500/40 p-5 sm:p-6 space-y-5">
@@ -49,7 +49,7 @@ export const DrawdownCalc: React.FC = () => {
           <ShieldAlert className="w-4 h-4" />
           Interactive Tool 2 • Buffett’s Rule No. 1 Drawdown Recovery Calculator
         </div>
-        <h4 className="text-base font-bold text-slate-900 dark:text-[#F2F2F2]">
+        <h4 className="text-base font-bold text-slate-900 dark:text-white">
           Why Avoiding Catastrophic Loss Matters More Than Chasing Jackpots
         </h4>
       </div>
@@ -57,10 +57,10 @@ export const DrawdownCalc: React.FC = () => {
       {/* Slider */}
       <div className="nv-panel p-4">
         <div className="flex items-center justify-between text-xs font-semibold mb-2">
-          <label htmlFor="drawdown-slider" className="text-slate-700 dark:text-[#D4D4D4]">
+          <label htmlFor="drawdown-slider" className="text-slate-700 dark:text-slate-200">
             Simulated Portfolio Drop Percentage
           </label>
-          <span className="text-base font-extrabold font-mono text-rose-600 dark:text-[#FF5555] tabular-nums">
+          <span className="text-base font-extrabold font-mono text-rose-600 dark:text-rose-400 tabular-nums">
             -{dropPct}% Loss
           </span>
         </div>
@@ -74,7 +74,7 @@ export const DrawdownCalc: React.FC = () => {
           onChange={(e) => setDropPct(Number(e.target.value))}
           className="w-full accent-rose-600 cursor-pointer"
         />
-        <div className="flex justify-between text-[10px] font-mono text-slate-400 dark:text-[#7A7A7A] mt-1 tabular-nums">
+        <div className="flex justify-between text-[10px] font-mono text-slate-400 dark:text-slate-400 mt-1 tabular-nums">
           <span>-5% Mild Dip</span>
           <span>-50% Bear Crash</span>
           <span>-95% Altcoin Wipeout</span>
@@ -84,22 +84,22 @@ export const DrawdownCalc: React.FC = () => {
       {/* Output Summary */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono tabular-nums">
         <div className="nv-panel p-3.5">
-          <div className="text-[11px] font-sans text-slate-500 dark:text-[#8E8E8E]">
+          <div className="text-[11px] font-sans text-slate-500 dark:text-slate-400">
             If {formatDirectCurrency(startingCapital, currency)} Drops -{dropPct}%
           </div>
-          <div className="text-lg font-extrabold text-slate-900 dark:text-[#F2F2F2] mt-0.5">
+          <div className="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">
             {formatDirectCurrency(remainingCapital, currency)} Left
           </div>
         </div>
 
         <div className="rounded bg-rose-500/10 border border-rose-500/40 p-3.5 sm:col-span-2">
-          <div className="text-[11px] font-sans font-semibold text-rose-700 dark:text-[#FF7B7B]">
+          <div className="text-[11px] font-sans font-semibold text-rose-700 dark:text-rose-300">
             Exact Gain Required Just to Break Even
           </div>
-          <div className="text-2xl font-extrabold text-rose-600 dark:text-[#FF5555] mt-0.5">
+          <div className="text-2xl font-extrabold text-rose-600 dark:text-rose-400 mt-0.5">
             +{requiredRecoveryPct.toFixed(1)}% Gain Required
           </div>
-          <p className="text-[11px] text-slate-600 dark:text-[#C5C5C5] mt-0.5">
+          <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">
             Formula: <code>(1 / (1 − {(dropPct / 100).toFixed(2)})) − 1</code>
           </p>
         </div>
@@ -120,9 +120,9 @@ export const DrawdownCalc: React.FC = () => {
             <Tooltip
               formatter={(val: number) => [`+${val}% gain needed`, 'Break-Even Recovery']}
               contentStyle={{
-                backgroundColor: theme === 'dark' ? '#141414' : '#ffffff',
-                borderColor: theme === 'dark' ? '#3C3C3C' : '#cbd5e1',
-                color: theme === 'dark' ? '#F2F2F2' : '#0f172a',
+                backgroundColor: theme === 'dark' ? '#162440' : '#ffffff',
+                borderColor: theme === 'dark' ? '#263B63' : '#e2e8f0',
+                color: theme === 'dark' ? '#f1f5f9' : '#0f172a',
                 borderRadius: '4px',
                 fontSize: '12px',
               }}

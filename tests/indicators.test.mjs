@@ -510,3 +510,123 @@ test('Paper-Trade Swing Simulator executes spot-only buys/sells, tracks win rate
   assert.ok(bench.edgeVsHodl > 0);
   assert.equal(bench.winRatePct, 100);
 });
+
+import {
+  sanitizeFiniteNumber,
+  clampFiniteNumber,
+  sanitizePlainText,
+  sanitizeReportFilename,
+  parseSafePurchasesMap,
+  parseSafeSwingState,
+  parseSafeAcademyProgress,
+  parseSafePriceAlerts,
+  validateSnapshotPayload,
+} from '../src/utils/securityCore.mjs';
+
+test('Security validators reject Infinity, NaN, out-of-range numbers, and control chars', () => {
+  assert.equal(sanitizeFiniteNumber(NaN, { fallback: 5 }), 5);
+  assert.equal(sanitizeFiniteNumber(Infinity, { fallback: 5 }), 5);
+  assert.equal(sanitizeFiniteNumber(-Infinity, { fallback: 5 }), 5);
+  assert.equal(sanitizeFiniteNumber(-10, { min: 0, fallback: 0 }), 0);
+  assert.equal(sanitizeFiniteNumber(1e15, { max: 1e12, fallback: 0 }), 0);
+  assert.equal(sanitizeFiniteNumber(250.5, { min: 0, max: 1e12 }), 250.5);
+
+  assert.equal(clampFiniteNumber(150, { min: 0, max: 100 }), 100);
+  assert.equal(clampFiniteNumber(-20, { min: 0, max: 100 }), 0);
+  assert.equal(clampFiniteNumber('not-a-num', { min: 0, max: 100, fallback: 50 }), 50);
+
+  assert.equal(sanitizePlainText('Hello\n<script>alert(1)</script>`test`', 80), 'Hello scriptalert(1)/scripttest');
+  assert.equal(sanitizePlainText('A'.repeat(100), 40).length, 40);
+
+  assert.equal(sanitizeReportFilename('2026-12-25.md'), '2026-12-25.md');
+  assert.equal(sanitizeReportFilename('../../etc/passwd', '2026-12-25'), '2026-12-25.md');
+  assert.equal(sanitizeReportFilename('evil.html', 'bad-date'), 'daily-report.md');
+});
+
+test('parseSafePurchasesMap blocks non-allowlisted coins, __proto__, and invalid entries', () => {
+  const maliciousPayload = JSON.stringify({
+    bitcoin: [
+      { id: 'ok1', coinId: 'bitcoin', currency: 'MYR', amount: 0.01, unitRate: 250000, totalSpent: 2500, buyFeePct: 99, note: 'Good\n<note>' },
+      { id: 'bad_inf', coinId: 'bitcoin', currency: 'MYR', amount: null, unitRate: 100, totalSpent: 100 },
+      { id: 'bad_neg', coinId: 'bitcoin', currency: 'USD', amount: -5, unitRate: 100, totalSpent: -500 },
+      { id: 'bad_huge', coinId: 'bitcoin', currency: 'USD', amount: 1e15, unitRate: 1, totalSpent: 1e15 },
+    ],
+    dogecoin: [{ id: 'nope', coinId: 'dogecoin', currency: 'MYR', amount: 100, unitRate: 1, totalSpent: 100 }],
+    aave: [{ id: 'nope2', coinId: 'aave', currency: 'USD', amount: 10, unitRate: 100, totalSpent: 1000 }],
+    __proto__: { polluted: true },
+  });
+
+  const clean = parseSafePurchasesMap(maliciousPayload);
+  assert.equal(clean.bitcoin.length, 1);
+  assert.equal(clean.bitcoin[0].buyFeePct, 20); // clamped to safe max
+  assert.equal(clean.bitcoin[0].note, 'Good note');
+  assert.equal('dogecoin' in clean, false);
+  assert.equal('aave' in clean, false);
+  assert.equal(({}).polluted, undefined);
+});
+
+test('parseSafeSwingState drops malformed trades and non-allowlisted coins', () => {
+  const raw = JSON.stringify({
+    bitcoin: {
+      simPortfolio: { startingCoins: 0.01, currentCoins: 0.01, virtualCashUsd: 10, feePercent: 50, wins: 5, completedCycles: 2 },
+      simTrades: [
+        { id: 't1', type: 'SELL', portion: '50%', priceUsd: 50000, coinAmount: 0.005, usdValue: 250, feePercent: 0.4 },
+        { id: 't_bad_type', type: 'SHORT', portion: '50%', priceUsd: 50000, coinAmount: 0.005, usdValue: 250 },
+        { id: 't_bad_port', type: 'BUY', portion: '99%', priceUsd: 50000, coinAmount: 0.005, usdValue: 250 },
+        { id: 't_bad_val', type: 'BUY', portion: '25%', priceUsd: 0, coinAmount: 0.005, usdValue: 250 },
+      ],
+    },
+    pepe: {
+      simPortfolio: { startingCoins: 100, currentCoins: 100 },
+      simTrades: [],
+    },
+  });
+
+  const clean = parseSafeSwingState(raw);
+  assert.ok(clean.bitcoin);
+  assert.equal(clean.bitcoin.simPortfolio.feePercent, 20);
+  assert.equal(clean.bitcoin.simPortfolio.wins, 2); // capped at completedCycles
+  assert.equal(clean.bitcoin.simTrades.length, 1);
+  assert.equal(clean.pepe, undefined);
+});
+
+test('parseSafeAcademyProgress and parseSafePriceAlerts enforce strict allowlists', () => {
+  const progress = parseSafeAcademyProgress(
+    JSON.stringify(['module-1', 'module-1', 'module-99', '<xss>', 123, 'module-6']),
+    ['module-1', 'module-2', 'module-3', 'module-4', 'module-5', 'module-6']
+  );
+  assert.deepEqual(progress, ['module-1', 'module-6']);
+
+  const alerts = parseSafePriceAlerts(
+    JSON.stringify([
+      { id: 'a1', coinId: 'bitcoin', currency: 'MYR', direction: 'below', targetPrice: 300000, enabled: true },
+      { id: 'a2', coinId: 'dogecoin', currency: 'MYR', direction: 'above', targetPrice: 2, enabled: true },
+      { id: 'a3', coinId: 'ethereum', currency: 'USD', direction: 'sideways', targetPrice: 2000, enabled: true },
+      { id: 'a4', coinId: 'solana', currency: 'USD', direction: 'above', targetPrice: -10, enabled: true },
+    ])
+  );
+  assert.equal(alerts.length, 1);
+  assert.equal(alerts[0].coinId, 'bitcoin');
+});
+
+test('validateSnapshotPayload strips disallowed coins and clamps Fear & Greed', () => {
+  const validated = validateSnapshotPayload({
+    usdToMyr: 999,
+    dataStatus: 'hacked',
+    reportFilename: '../../evil.md',
+    marketSentiment: { fearGreedValue: 180, fearGreedLabel: 'Greed\n<script>' },
+    executiveSummary: { headline: 'Test', bulletInsights: ['Line 1'] },
+    coins: [
+      { id: 'bitcoin', priceUsd: 90000, priceMyr: 390000, indicators: {}, dcaScore: {} },
+      { id: 'dogecoin', priceUsd: 0.2, priceMyr: 0.8, indicators: {}, dcaScore: {} },
+      { id: 'ethereum', priceUsd: -1, priceMyr: 100, indicators: {}, dcaScore: {} },
+    ],
+  });
+  assert.ok(validated);
+  assert.equal(validated.usdToMyr, 4.35);
+  assert.equal(validated.dataStatus, 'cached_fallback');
+  assert.equal(validated.reportFilename, 'daily-report.md');
+  assert.equal(validated.marketSentiment.fearGreedValue, 100);
+  assert.equal(validated.coins.length, 1);
+  assert.equal(validated.coins[0].id, 'bitcoin');
+});

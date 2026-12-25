@@ -15,32 +15,42 @@
 }
 
 @layer components {
+  .luno-card,
   .nv-panel {
-    @apply rounded bg-white dark:bg-[#242424] border border-slate-300/90 dark:border-[#333333];
+    @apply rounded-2xl bg-white dark:bg-[#111C33] border border-slate-200/90 dark:border-[#1E2F4D] shadow-[0_1px_3px_rgba(18,50,107,0.06)] dark:shadow-none;
   }
 
+  .luno-recessed,
   .nv-recessed {
-    @apply rounded-sm bg-slate-100 dark:bg-[#181818] border border-slate-200 dark:border-[#2C2C2C];
+    @apply rounded-xl bg-[#F4F6F9] dark:bg-[#0D1629] border border-slate-200/80 dark:border-[#1A2945];
   }
 
+  .luno-btn-primary,
   .nv-btn-primary {
-    @apply rounded-sm bg-[#76B900] hover:bg-[#86D100] active:bg-[#659E00] text-[#0B0B0B] font-bold transition-colors disabled:opacity-50;
+    @apply rounded-xl bg-[#1D63DC] hover:bg-[#1552BD] active:bg-[#12326B] text-white font-semibold shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
+  .luno-btn-secondary,
   .nv-btn-secondary {
-    @apply rounded-sm bg-slate-100 hover:bg-slate-200 dark:bg-[#2E2E2E] dark:hover:bg-[#383838] text-slate-800 dark:text-[#E5E5E5] border border-slate-300 dark:border-[#404040] font-semibold transition-colors disabled:opacity-50;
+    @apply rounded-xl bg-white hover:bg-slate-50 dark:bg-[#162440] dark:hover:bg-[#1E3156] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-[#263B63] font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
+  .luno-input,
   .nv-input {
-    @apply rounded-sm bg-slate-50 dark:bg-[#161616] border border-slate-300 dark:border-[#383838] text-slate-900 dark:text-[#F2F2F2] focus:outline-none focus:border-[#76B900] dark:focus:border-[#76B900] focus:ring-1 focus:ring-[#76B900];
+    @apply rounded-xl bg-white dark:bg-[#0D1629] border border-slate-300 dark:border-[#263B63] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#1D63DC] dark:focus:border-[#3B82F6] focus:ring-2 focus:ring-[#1D63DC]/20;
   }
 
+  .luno-kicker,
   .nv-kicker {
-    @apply text-[11px] font-bold uppercase tracking-[0.08em] text-[#4D7C0F] dark:text-[#76B900];
+    @apply text-[11px] font-bold uppercase tracking-[0.07em] text-[#1D63DC] dark:text-[#60A5FA];
+  }
+
+  .luno-pill-emerald {
+    @apply inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/30 font-semibold;
   }
 }
 
-/* Custom NVIDIA precision scrollbar */
+/* Luno sleek scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -51,10 +61,14 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #3a3a3a;
-  border-radius: 2px;
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #243656;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #76b900;
+  background: #1d63dc;
 }

@@ -34,6 +34,11 @@ import {
   getBuffettSentimentLens,
 } from '../src/utils/indicatorsCore.mjs';
 
+import {
+  clampFiniteNumber,
+  sanitizePlainText,
+} from '../src/utils/securityCore.mjs';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -111,7 +116,10 @@ async function fetchJsonWithRetry(url, label, backoffMs = 22000) {
   const started = Date.now();
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
-      const res = await fetch(url, { headers: REQUEST_HEADERS });
+      const res = await fetch(url, {
+        headers: REQUEST_HEADERS,
+        signal: AbortSignal.timeout(15000),
+      });
       if (res.status === 429 && attempt < 3) {
         const retryAfterSec = Number(res.headers.get('retry-after'));
         const waitMs =
@@ -348,12 +356,17 @@ async function main() {
     fearGreedLatencyMs = fngRes.latencyMs;
     const entries = Array.isArray(fngRes.data?.data) ? fngRes.data.data : [];
     if (entries.length > 0) {
-      const todayVal = Number(entries[0].value);
-      const todayLabel = entries[0].value_classification || 'Neutral';
+      const todayVal = Math.round(
+        clampFiniteNumber(entries[0].value, { min: 0, max: 100, fallback: 50 })
+      );
+      const todayLabel =
+        sanitizePlainText(entries[0].value_classification, 32) || 'Neutral';
       const trend = entries
         .slice(0, 7)
         .reverse()
-        .map((e) => Number(e.value));
+        .map((e) =>
+          Math.round(clampFiniteNumber(e.value, { min: 0, max: 100, fallback: 50 }))
+        );
       marketSentiment = {
         fearGreedValue: todayVal,
         fearGreedLabel: todayLabel,

@@ -1,67 +1,102 @@
 import React from 'react';
 import {
+  Bell,
   BookOpen,
-  Calculator,
   Compass,
+  Eye,
+  EyeOff,
+  Home,
   Info,
-  LineChart,
   Moon,
   RefreshCw,
   ShieldCheck,
   Sun,
-  Terminal,
+  User,
+  Wallet,
 } from 'lucide-react';
 import { useAppContext } from '../../context/AppContext';
 import type { TabId } from '../../types/market';
 
-const NAV_TABS: {
+const DESKTOP_NAV_TABS: {
   id: TabId;
   label: string;
-  shortLabel: string;
   sublabel: string;
   icon: React.ReactNode;
 }[] = [
   {
     id: 'overview',
     label: 'Home',
-    shortLabel: 'Home',
-    sublabel: 'Brief & Watchlist',
-    icon: <Compass className="w-4 h-4" />,
-  },
-  {
-    id: 'deep-dive',
-    label: 'Coin Deep-Dive',
-    shortLabel: 'Charts',
-    sublabel: '90d Chart & Planner',
-    icon: <LineChart className="w-4 h-4" />,
+    sublabel: 'Portfolio & Brief',
+    icon: <Home className="w-4 h-4" />,
   },
   {
     id: 'buy-calculator',
-    label: 'Buy Calculator',
-    shortLabel: 'Calc',
-    sublabel: 'Portfolio & Break-Even',
-    icon: <Calculator className="w-4 h-4" />,
+    label: 'Wallets',
+    sublabel: 'Holdings & Break-Even',
+    icon: <Wallet className="w-4 h-4" />,
+  },
+  {
+    id: 'deep-dive',
+    label: 'Explore',
+    sublabel: 'Coin Charts & Limits',
+    icon: <Compass className="w-4 h-4" />,
   },
   {
     id: 'shariah',
     label: 'Shariah Hub',
-    shortLabel: 'Shariah',
-    sublabel: 'SAC Rulings & Zakat',
+    sublabel: 'SAC-7 & Zakat',
     icon: <ShieldCheck className="w-4 h-4" />,
   },
   {
     id: 'academy',
-    label: 'Investment Academy',
-    shortLabel: 'Academy',
+    label: 'Academy',
     sublabel: '6 Modules & Labs',
     icon: <BookOpen className="w-4 h-4" />,
   },
   {
     id: 'automation',
-    label: 'System & Logs',
-    shortLabel: 'System',
-    sublabel: 'Pipeline & Reports',
-    icon: <Terminal className="w-4 h-4" />,
+    label: 'Profile & System',
+    sublabel: 'Security & Reports',
+    icon: <User className="w-4 h-4" />,
+  },
+];
+
+// True Luno 5-Tab Mobile Bottom Navigation Bar (Option A)
+const MOBILE_NAV_TABS: {
+  id: TabId;
+  label: string;
+  icon: React.ReactNode;
+  matchTabs: TabId[];
+}[] = [
+  {
+    id: 'overview',
+    label: 'Home',
+    icon: <Home className="w-5 h-5" />,
+    matchTabs: ['overview'],
+  },
+  {
+    id: 'buy-calculator',
+    label: 'Wallets',
+    icon: <Wallet className="w-5 h-5" />,
+    matchTabs: ['buy-calculator'],
+  },
+  {
+    id: 'deep-dive',
+    label: 'Explore',
+    icon: <Compass className="w-5 h-5" />,
+    matchTabs: ['deep-dive', 'academy'],
+  },
+  {
+    id: 'shariah',
+    label: 'Shariah',
+    icon: <ShieldCheck className="w-5 h-5" />,
+    matchTabs: ['shariah'],
+  },
+  {
+    id: 'automation',
+    label: 'Profile',
+    icon: <User className="w-5 h-5" />,
+    matchTabs: ['automation'],
   },
 ];
 
@@ -71,10 +106,14 @@ export const Navbar: React.FC = () => {
     setCurrency,
     theme,
     toggleTheme,
+    hideBalances,
+    toggleHideBalances,
     activeTab,
     setActiveTab,
     isRefreshingLive,
     refreshLiveSpotPrices,
+    triggeredAlerts,
+    setIsAlertsOpen,
     setIsAboutOpen,
   } = useAppContext();
 
@@ -83,87 +122,89 @@ export const Navbar: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const alertCount = triggeredAlerts.length;
+
   return (
     <>
-      {/* Desktop Left Sidebar Rail (NVIDIA App Architecture) */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-60 lg:shrink-0 lg:sticky lg:top-0 lg:h-screen bg-white dark:bg-[#111111] border-r border-slate-300 dark:border-[#2A2A2A] z-40">
+      {/* Desktop Left Sidebar (Luno Web Dashboard Architecture) */}
+      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 lg:sticky lg:top-0 lg:h-screen bg-white dark:bg-[#0E182D] border-r border-slate-200 dark:border-[#1E2F4D] z-40">
         {/* Brand Header */}
-        <div className="px-4 py-4 border-b border-slate-200 dark:border-[#242424]">
+        <div className="px-5 py-5 border-b border-slate-100 dark:border-[#1A2945]">
           <button
             type="button"
             onClick={() => handleSelectTab('overview')}
-            className="flex items-center gap-2.5 text-left focus:outline-none group w-full"
+            className="flex items-center gap-3 text-left focus:outline-none group w-full"
           >
-            <div className="w-8 h-8 rounded-sm bg-[#76B900] text-[#0B0B0B] flex items-center justify-center group-hover:bg-[#86D100] transition-colors shrink-0">
-              <Compass className="w-4 h-4 stroke-[2.4]" />
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#12326B] to-[#1D63DC] text-white flex items-center justify-center shadow-sm group-hover:scale-[1.03] transition-transform shrink-0">
+              <Compass className="w-5 h-5 stroke-[2.2]" />
             </div>
             <div className="min-w-0">
-              <div className="text-sm font-extrabold tracking-tight text-slate-900 dark:text-[#F2F2F2] leading-tight">
-                HALALCRYPTO
+              <div className="text-[15px] font-extrabold tracking-tight text-[#12326B] dark:text-white leading-tight">
+                HalalCrypto
               </div>
-              <div className="text-[10px] font-mono font-semibold uppercase tracking-[0.08em] text-[#4D7C0F] dark:text-[#76B900]">
-                COMPASS // SAC-7
+              <div className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                Compass • SAC-7 Spot
               </div>
             </div>
           </button>
         </div>
 
-        {/* Vertical Navigation List */}
+        {/* Vertical Navigation Pills */}
         <nav
           aria-label="Primary sidebar navigation"
-          className="flex-1 py-3 px-2 space-y-1 overflow-y-auto"
+          className="flex-1 py-4 px-3 space-y-1 overflow-y-auto"
         >
-          {NAV_TABS.map((tab) => {
+          {DESKTOP_NAV_TABS.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => handleSelectTab(tab.id)}
-                className={`relative w-full flex items-center gap-3 px-3 py-2.5 rounded-sm text-left transition-colors ${
+                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left transition-all ${
                   isActive
-                    ? 'bg-slate-100 dark:bg-[#1F1F1F] text-slate-900 dark:text-[#F2F2F2]'
-                    : 'text-slate-600 dark:text-[#A3A3A3] hover:bg-slate-50 dark:hover:bg-[#1A1A1A] hover:text-slate-900 dark:hover:text-[#F2F2F2]'
+                    ? 'bg-[#EBF2FF] dark:bg-[#1D63DC]/20 text-[#1D63DC] dark:text-[#60A5FA]'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-[#162440]'
                 }`}
               >
-                {isActive && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-0 top-1 bottom-1 w-[3px] bg-[#76B900]"
-                  />
-                )}
                 <span
-                  className={
+                  className={`shrink-0 ${
                     isActive
-                      ? 'text-[#4D7C0F] dark:text-[#76B900] shrink-0'
-                      : 'text-slate-500 dark:text-[#7A7A7A] shrink-0'
-                  }
+                      ? 'text-[#1D63DC] dark:text-[#60A5FA]'
+                      : 'text-slate-400 dark:text-slate-400'
+                  }`}
                 >
                   {tab.icon}
                 </span>
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <div
-                    className={`text-xs leading-tight truncate ${
+                    className={`text-sm leading-tight truncate ${
                       isActive ? 'font-bold' : 'font-medium'
                     }`}
                   >
                     {tab.label}
                   </div>
-                  <div className="text-[10px] text-slate-500 dark:text-[#737373] truncate mt-0.5">
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                     {tab.sublabel}
                   </div>
                 </div>
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="w-1.5 h-1.5 rounded-full bg-[#1D63DC] dark:bg-[#60A5FA] shrink-0"
+                  />
+                )}
               </button>
             );
           })}
         </nav>
 
-        {/* Bottom System Utility Dock */}
-        <div className="p-3 border-t border-slate-200 dark:border-[#242424] space-y-2.5 bg-slate-50/70 dark:bg-[#0D0D0D]">
-          <div className="flex items-center gap-2 px-2.5 py-1.5 nv-recessed">
-            <span className="w-2 h-2 rounded-full bg-[#76B900] shrink-0" />
-            <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-700 dark:text-[#C5C5C5] truncate">
-              SPOT ONLY • 7 SAC ASSETS
+        {/* Bottom Utility Dock */}
+        <div className="p-3.5 border-t border-slate-100 dark:border-[#1A2945] space-y-2.5 bg-[#F8FAFC] dark:bg-[#0B1325]">
+          <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/70 dark:border-emerald-500/30">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              Spot Only • Zero Riba
             </span>
           </div>
 
@@ -171,15 +212,15 @@ export const Navbar: React.FC = () => {
           <div
             role="group"
             aria-label="Global currency switcher"
-            className="grid grid-cols-2 rounded-sm bg-slate-200/80 dark:bg-[#1A1A1A] p-0.5 border border-slate-300 dark:border-[#2E2E2E]"
+            className="grid grid-cols-2 rounded-full bg-slate-200/75 dark:bg-[#162440] p-1"
           >
             <button
               type="button"
               onClick={() => setCurrency('MYR')}
-              className={`py-1.5 rounded-sm text-[11px] font-bold transition-colors ${
+              className={`py-1.5 rounded-full text-xs font-bold transition-all ${
                 currency === 'MYR'
-                  ? 'bg-[#76B900] text-[#0B0B0B]'
-                  : 'text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-[#1D63DC] text-white shadow-sm'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               MYR (RM)
@@ -187,44 +228,58 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               onClick={() => setCurrency('USD')}
-              className={`py-1.5 rounded-sm text-[11px] font-bold transition-colors ${
+              className={`py-1.5 rounded-full text-xs font-bold transition-all ${
                 currency === 'USD'
-                  ? 'bg-[#76B900] text-[#0B0B0B]'
-                  : 'text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-[#1D63DC] text-white shadow-sm'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               USD ($)
             </button>
           </div>
 
-          {/* Refresh, Theme & About Row */}
-          <div className="flex items-center gap-1.5">
+          {/* Quick Utility Buttons */}
+          <div className="grid grid-cols-4 gap-1.5">
             <button
               type="button"
-              onClick={refreshLiveSpotPrices}
-              disabled={isRefreshingLive}
-              title="Refresh Live Spot Prices from CoinGecko"
-              className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-[11px] nv-btn-secondary"
+              onClick={toggleHideBalances}
+              aria-label={hideBalances ? 'Show balances' : 'Hide balances'}
+              title={hideBalances ? 'Show Balances' : 'Hide Balances'}
+              className="flex items-center justify-center p-2 luno-btn-secondary"
             >
-              <RefreshCw
-                className={`w-3.5 h-3.5 text-[#4D7C0F] dark:text-[#76B900] ${
-                  isRefreshingLive ? 'animate-spin' : ''
-                }`}
-              />
-              <span>{isRefreshingLive ? 'Syncing' : 'Refresh'}</span>
+              {hideBalances ? (
+                <EyeOff className="w-4 h-4 text-[#1D63DC] dark:text-[#60A5FA]" />
+              ) : (
+                <Eye className="w-4 h-4" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsAlertsOpen(true)}
+              aria-label="Open spot price alerts"
+              title="Spot Price Alerts"
+              className="relative flex items-center justify-center p-2 luno-btn-secondary"
+            >
+              <Bell className="w-4 h-4" />
+              {alertCount > 0 && (
+                <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center">
+                  {alertCount}
+                </span>
+              )}
             </button>
 
             <button
               type="button"
               onClick={toggleTheme}
               aria-label={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
-              title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
-              className="p-1.5 nv-btn-secondary"
+              title={theme === 'light' ? 'Dark Mode' : 'Light Mode'}
+              className="flex items-center justify-center p-2 luno-btn-secondary"
             >
               {theme === 'light' ? (
-                <Moon className="w-3.5 h-3.5" />
+                <Moon className="w-4 h-4" />
               ) : (
-                <Sun className="w-3.5 h-3.5 text-[#76B900]" />
+                <Sun className="w-4 h-4 text-amber-400" />
               )}
             </button>
 
@@ -232,32 +287,42 @@ export const Navbar: React.FC = () => {
               type="button"
               onClick={() => setIsAboutOpen(true)}
               aria-label="About and Educational Disclaimer"
-              title="About & Educational Disclaimer"
-              className="p-1.5 nv-btn-secondary"
+              title="About & Disclaimer"
+              className="flex items-center justify-center p-2 luno-btn-secondary"
             >
-              <Info className="w-3.5 h-3.5" />
+              <Info className="w-4 h-4" />
             </button>
           </div>
+
+          <button
+            type="button"
+            onClick={refreshLiveSpotPrices}
+            disabled={isRefreshingLive}
+            className="w-full inline-flex items-center justify-center gap-1.5 py-2 text-xs luno-btn-primary"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${isRefreshingLive ? 'animate-spin' : ''}`} />
+            <span>{isRefreshingLive ? 'Syncing Spot...' : 'Refresh Live Prices'}</span>
+          </button>
         </div>
       </aside>
 
-      {/* Mobile Sticky Top Utility Header (<lg) */}
-      <header className="lg:hidden sticky top-0 z-40 bg-white/95 dark:bg-[#111111]/95 backdrop-blur border-b border-slate-300 dark:border-[#2A2A2A]">
-        <div className="px-3 py-2 flex items-center justify-between gap-2">
+      {/* Mobile Sticky Top Header (<lg) */}
+      <header className="lg:hidden sticky top-0 z-40 bg-white/95 dark:bg-[#0E182D]/95 backdrop-blur border-b border-slate-200 dark:border-[#1E2F4D]">
+        <div className="px-3.5 py-2.5 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => handleSelectTab('overview')}
             className="flex items-center gap-2 text-left focus:outline-none min-w-0"
           >
-            <div className="w-7 h-7 rounded-sm bg-[#76B900] text-[#0B0B0B] flex items-center justify-center shrink-0">
-              <Compass className="w-4 h-4 stroke-[2.4]" />
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#12326B] to-[#1D63DC] text-white flex items-center justify-center shrink-0">
+              <Compass className="w-4 h-4 stroke-[2.2]" />
             </div>
             <div className="min-w-0">
-              <div className="text-xs font-extrabold tracking-tight text-slate-900 dark:text-[#F2F2F2] truncate">
-                HALALCRYPTO
+              <div className="text-sm font-extrabold tracking-tight text-[#12326B] dark:text-white truncate leading-tight">
+                HalalCrypto
               </div>
-              <div className="text-[9px] font-mono font-semibold uppercase tracking-[0.06em] text-[#4D7C0F] dark:text-[#76B900]">
-                COMPASS // SAC-7
+              <div className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+                SAC-7 Spot
               </div>
             </div>
           </button>
@@ -266,15 +331,15 @@ export const Navbar: React.FC = () => {
             <div
               role="group"
               aria-label="Global currency switcher"
-              className="inline-flex rounded-sm bg-slate-200/80 dark:bg-[#1A1A1A] p-0.5 border border-slate-300 dark:border-[#2E2E2E]"
+              className="inline-flex rounded-full bg-slate-100 dark:bg-[#162440] p-0.5 border border-slate-200 dark:border-[#263B63]"
             >
               <button
                 type="button"
                 onClick={() => setCurrency('MYR')}
-                className={`px-2 py-1 rounded-sm text-[11px] font-bold transition-colors ${
+                className={`px-2 py-1 rounded-full text-[11px] font-bold transition-colors ${
                   currency === 'MYR'
-                    ? 'bg-[#76B900] text-[#0B0B0B]'
-                    : 'text-slate-600 dark:text-[#A3A3A3]'
+                    ? 'bg-[#1D63DC] text-white'
+                    : 'text-slate-600 dark:text-slate-300'
                 }`}
               >
                 MYR
@@ -282,10 +347,10 @@ export const Navbar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setCurrency('USD')}
-                className={`px-2 py-1 rounded-sm text-[11px] font-bold transition-colors ${
+                className={`px-2 py-1 rounded-full text-[11px] font-bold transition-colors ${
                   currency === 'USD'
-                    ? 'bg-[#76B900] text-[#0B0B0B]'
-                    : 'text-slate-600 dark:text-[#A3A3A3]'
+                    ? 'bg-[#1D63DC] text-white'
+                    : 'text-slate-600 dark:text-slate-300'
                 }`}
               >
                 USD
@@ -294,73 +359,76 @@ export const Navbar: React.FC = () => {
 
             <button
               type="button"
-              onClick={refreshLiveSpotPrices}
-              disabled={isRefreshingLive}
-              aria-label="Refresh Live Spot Prices"
-              title="Refresh Live Spot Prices"
-              className="p-1.5 nv-btn-secondary"
+              onClick={toggleHideBalances}
+              aria-label={hideBalances ? 'Show balances' : 'Hide balances'}
+              className="p-2 rounded-full bg-slate-100 dark:bg-[#162440] text-slate-700 dark:text-slate-200"
             >
-              <RefreshCw
-                className={`w-3.5 h-3.5 text-[#4D7C0F] dark:text-[#76B900] ${
-                  isRefreshingLive ? 'animate-spin' : ''
-                }`}
-              />
+              {hideBalances ? (
+                <EyeOff className="w-4 h-4 text-[#1D63DC] dark:text-[#60A5FA]" />
+              ) : (
+                <Eye className="w-4 h-4" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsAlertsOpen(true)}
+              aria-label="Open spot price alerts"
+              className="relative p-2 rounded-full bg-slate-100 dark:bg-[#162440] text-slate-700 dark:text-slate-200"
+            >
+              <Bell className="w-4 h-4" />
+              {alertCount > 0 && (
+                <span className="absolute top-0.5 right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-[#0E182D]" />
+              )}
             </button>
 
             <button
               type="button"
               onClick={toggleTheme}
               aria-label={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
-              title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
-              className="p-1.5 nv-btn-secondary"
+              className="p-2 rounded-full bg-slate-100 dark:bg-[#162440] text-slate-700 dark:text-slate-200"
             >
               {theme === 'light' ? (
-                <Moon className="w-3.5 h-3.5" />
+                <Moon className="w-4 h-4" />
               ) : (
-                <Sun className="w-3.5 h-3.5 text-[#76B900]" />
+                <Sun className="w-4 h-4 text-amber-400" />
               )}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setIsAboutOpen(true)}
-              aria-label="About and Educational Disclaimer"
-              title="About & Educational Disclaimer"
-              className="p-1.5 nv-btn-secondary"
-            >
-              <Info className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Fixed 6-Column Bottom Navigation Bar (<lg) */}
+      {/* Mobile Fixed 5-Tab Bottom Navigation Bar (Authentic Luno Layout) */}
       <nav
         aria-label="Primary mobile navigation"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-6 bg-white/95 dark:bg-[#111111]/95 backdrop-blur border-t border-slate-300 dark:border-[#2A2A2A]"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-5 bg-white/95 dark:bg-[#0E182D]/95 backdrop-blur border-t border-slate-200 dark:border-[#1E2F4D] pb-[env(safe-area-inset-bottom)]"
       >
-        {NAV_TABS.map((tab) => {
-          const isActive = activeTab === tab.id;
+        {MOBILE_NAV_TABS.map((tab) => {
+          const isActive = tab.matchTabs.includes(activeTab);
           return (
             <button
               key={tab.id}
               type="button"
               onClick={() => handleSelectTab(tab.id)}
-              className={`relative flex flex-col items-center justify-center gap-0.5 py-2 px-0.5 text-center transition-colors ${
+              className={`flex flex-col items-center justify-center gap-1 py-2.5 px-1 text-center transition-colors ${
                 isActive
-                  ? 'text-[#4D7C0F] dark:text-[#76B900] bg-slate-100/80 dark:bg-[#1B1B1B]'
-                  : 'text-slate-600 dark:text-[#8E8E8E]'
+                  ? 'text-[#1D63DC] dark:text-[#60A5FA]'
+                  : 'text-slate-500 dark:text-slate-400'
               }`}
             >
-              {isActive && (
-                <span
-                  aria-hidden="true"
-                  className="absolute top-0 inset-x-2 h-[2px] bg-[#76B900]"
-                />
-              )}
-              {tab.icon}
-              <span className="text-[10px] font-semibold leading-none truncate max-w-full">
-                {tab.shortLabel}
+              <span
+                className={`p-1 rounded-full transition-colors ${
+                  isActive ? 'bg-[#EBF2FF] dark:bg-[#1D63DC]/20' : ''
+                }`}
+              >
+                {tab.icon}
+              </span>
+              <span
+                className={`text-[11px] leading-none truncate max-w-full ${
+                  isActive ? 'font-bold' : 'font-medium'
+                }`}
+              >
+                {tab.label}
               </span>
             </button>
           );

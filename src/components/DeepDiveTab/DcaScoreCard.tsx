@@ -38,36 +38,34 @@ export const DcaScoreCard: React.FC<DcaScoreCardProps> = ({ coin }) => {
 
   const badgeTone =
     total >= 55
-      ? 'bg-[#76B900]/15 text-[#4D7C0F] dark:text-[#8CE000] border-[#76B900]/40'
+      ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30'
       : total >= 35
-      ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40'
-      : 'bg-rose-500/15 text-rose-700 dark:text-[#FF5555] border-rose-500/40';
+      ? 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30'
+      : 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30';
 
   return (
-    <div className="nv-panel p-5 sm:p-6 flex flex-col justify-between">
+    <div className="luno-card p-5 sm:p-6 flex flex-col justify-between">
       <div>
         <div className="flex flex-wrap items-start justify-between gap-2 mb-4">
           <div>
             <div className="flex items-center">
-              <h3 className="text-base font-bold text-slate-900 dark:text-[#F2F2F2]">
-                Transparent Shariah DCA Zone Score
+              <h3 className="text-base font-bold text-[#12326B] dark:text-white">
+                Shariah DCA Zone Score
               </h3>
               <ExplainTooltip termKey="dcaScore" />
             </div>
-            <p className="text-xs text-slate-500 dark:text-[#8E8E8E]">
-              100% rule-based educational breakdown — zero black-box predictions
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              100% transparent rule-based scoring — zero black-box predictions
             </p>
           </div>
 
           <div className="text-right">
-            <div className="text-2xl font-extrabold font-mono text-slate-900 dark:text-[#F2F2F2] tabular-nums">
+            <div className="text-2xl font-extrabold text-[#12326B] dark:text-white tabular-nums">
               {total}{' '}
-              <span className="text-sm font-medium text-slate-400 dark:text-[#7A7A7A]">
-                / 100
-              </span>
+              <span className="text-sm font-medium text-slate-400">/ 100</span>
             </div>
             <span
-              className={`inline-block mt-1 px-2.5 py-0.5 rounded-sm text-[11px] font-mono font-bold border ${badgeTone}`}
+              className={`inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeTone}`}
             >
               {zone}
             </span>
@@ -80,20 +78,20 @@ export const DcaScoreCard: React.FC<DcaScoreCardProps> = ({ coin }) => {
             return (
               <div key={comp.label}>
                 <div className="flex items-center justify-between text-xs mb-1">
-                  <span className="font-semibold text-slate-800 dark:text-[#E5E5E5]">
+                  <span className="font-semibold text-slate-800 dark:text-slate-100">
                     {comp.label}
                   </span>
-                  <span className="font-mono font-bold text-[#4D7C0F] dark:text-[#8CE000] tabular-nums">
+                  <span className="font-bold text-[#1D63DC] dark:text-[#60A5FA] tabular-nums">
                     {comp.pts} / {comp.max} pts
                   </span>
                 </div>
-                <div className="w-full h-2 bg-slate-200 dark:bg-[#181818] overflow-hidden">
+                <div className="w-full h-2 rounded-full bg-slate-200 dark:bg-[#0D1629] overflow-hidden">
                   <div
-                    className="h-full bg-[#76B900] transition-all"
+                    className="h-full rounded-full bg-gradient-to-r from-[#1D63DC] to-emerald-500 transition-all"
                     style={{ width: `${pct}%` }}
                   />
                 </div>
-                <p className="text-[11px] text-slate-500 dark:text-[#8E8E8E] mt-0.5">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                   {comp.desc}
                 </p>
               </div>
@@ -102,8 +100,8 @@ export const DcaScoreCard: React.FC<DcaScoreCardProps> = ({ coin }) => {
         </div>
       </div>
 
-      <div className="mt-4 pt-3 border-t border-slate-200 dark:border-[#303030] text-[11px] text-slate-500 dark:text-[#8E8E8E]">
-        <strong className="text-slate-700 dark:text-[#C5C5C5]">Zone Guide:</strong>{' '}
+      <div className="mt-4 pt-3 border-t border-slate-100 dark:border-[#1E2F4D] text-[11px] text-slate-500 dark:text-slate-400">
+        <strong className="text-slate-700 dark:text-slate-200">Zone Guide:</strong>{' '}
         75–100 Strong Accumulation • 55–74 Steady DCA • 35–54 Neutral / Hold • 0–34
         Overheated / Caution
       </div>

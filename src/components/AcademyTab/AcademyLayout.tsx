@@ -7,6 +7,8 @@ import {
   Search,
 } from 'lucide-react';
 import { ACADEMY_MODULES } from '../../data/academyContent';
+import { parseSafeAcademyProgress } from '../../utils/security';
+import { ExploreSubNav } from '../Layout/ExploreSubNav';
 import { LessonReader } from './LessonReader';
 import { DcaSimulator } from './DcaSimulator';
 import { DrawdownCalc } from './DrawdownCalc';
@@ -19,15 +21,13 @@ export const AcademyLayout: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [completedIds, setCompletedIds] = useState<string[]>(() => {
     try {
-      const saved = localStorage.getItem(LS_ACADEMY_PROGRESS_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
-      }
+      return parseSafeAcademyProgress(
+        localStorage.getItem(LS_ACADEMY_PROGRESS_KEY),
+        ACADEMY_MODULES.map((m) => m.id)
+      );
     } catch {
-      // ignore
+      return [];
     }
-    return [];
   });
 
   useEffect(() => {
@@ -64,17 +64,24 @@ export const AcademyLayout: React.FC = () => {
   );
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <ExploreSubNav />
+        <p className="text-xs text-slate-500 dark:text-slate-400">
+          6 unabridged modules + 3 interactive tools
+        </p>
+      </div>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* Left Sidebar: Search + Reading Progress + Chapter Navigation */}
       <aside className="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-16 space-y-4">
         <div className="nv-panel p-4 space-y-4">
           <div className="flex items-center gap-2">
-            <BookOpen className="w-5 h-5 text-[#4D7C0F] dark:text-[#76B900]" />
+            <BookOpen className="w-5 h-5 text-[#1D63DC] dark:text-[#60A5FA]" />
             <div>
-              <h2 className="text-sm font-bold text-slate-900 dark:text-[#F2F2F2]">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                 Investment Academy
               </h2>
-              <p className="text-[11px] text-slate-500 dark:text-[#8E8E8E]">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 Buffett, Graham & Halal Mastery
               </p>
             </div>
@@ -83,16 +90,16 @@ export const AcademyLayout: React.FC = () => {
           {/* Reading Progress Bar */}
           <div>
             <div className="flex items-center justify-between text-xs mb-1">
-              <span className="font-medium text-slate-600 dark:text-[#C5C5C5]">
+              <span className="font-medium text-slate-600 dark:text-slate-300">
                 Mastery Progress
               </span>
-              <span className="font-mono font-bold text-[#4D7C0F] dark:text-[#8CE000] tabular-nums">
+              <span className="font-mono font-bold text-[#1D63DC] dark:text-emerald-400 tabular-nums">
                 {completedIds.length} / {ACADEMY_MODULES.length} ({progressPct}%)
               </span>
             </div>
-            <div className="w-full h-1.5 bg-slate-200 dark:bg-[#181818] overflow-hidden">
+            <div className="w-full h-1.5 bg-slate-200 dark:bg-[#0D1629] overflow-hidden">
               <div
-                className="h-full bg-[#76B900] transition-all"
+                className="h-full bg-[#1D63DC] transition-all"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -100,7 +107,7 @@ export const AcademyLayout: React.FC = () => {
 
           {/* Search Bar */}
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-slate-400 dark:text-[#7A7A7A] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-slate-400 dark:text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
@@ -124,32 +131,32 @@ export const AcademyLayout: React.FC = () => {
                     setSelectedView(mod.id);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className={`relative w-full text-left p-2.5 rounded-sm border transition-colors flex items-start gap-2.5 ${
+                  className={`relative w-full text-left p-2.5 rounded-lg border transition-colors flex items-start gap-2.5 ${
                     isSelected
-                      ? 'bg-[#76B900]/10 border-[#76B900]/50'
-                      : 'bg-transparent border-transparent hover:bg-slate-50 dark:hover:bg-[#1E1E1E]'
+                      ? 'bg-[#EBF2FF]/70 dark:bg-[#1D63DC]/15 border-blue-200 dark:border-[#1D63DC]/40'
+                      : 'bg-transparent border-transparent hover:bg-slate-50 dark:hover:bg-[#162440]'
                   }`}
                 >
                   {isSelected && (
                     <span
                       aria-hidden="true"
-                      className="absolute left-0 top-1 bottom-1 w-[3px] bg-[#76B900]"
+                      className="absolute left-0 top-1 bottom-1 w-[3px] bg-[#1D63DC]"
                     />
                   )}
                   {isDone ? (
-                    <CheckCircle2 className="w-4 h-4 text-[#4D7C0F] dark:text-[#76B900] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#1D63DC] dark:text-[#60A5FA] shrink-0 mt-0.5" />
                   ) : (
-                    <Circle className="w-4 h-4 text-slate-400 dark:text-[#6E6E6E] shrink-0 mt-0.5" />
+                    <Circle className="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0 mt-0.5" />
                   )}
                   <div className="min-w-0">
-                    <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#4D7C0F] dark:text-[#76B900]">
+                    <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#1D63DC] dark:text-[#60A5FA]">
                       Module {mod.number}
                     </div>
                     <div
                       className={`text-xs font-semibold leading-snug ${
                         isSelected
-                          ? 'text-slate-900 dark:text-[#F2F2F2]'
-                          : 'text-slate-700 dark:text-[#C5C5C5]'
+                          ? 'text-slate-900 dark:text-white'
+                          : 'text-slate-700 dark:text-slate-300'
                       }`}
                     >
                       {mod.title}
@@ -160,22 +167,22 @@ export const AcademyLayout: React.FC = () => {
             })}
 
             {filteredModules.length === 0 && (
-              <p className="text-xs text-slate-500 dark:text-[#8E8E8E] py-3 text-center">
+              <p className="text-xs text-slate-500 dark:text-slate-400 py-3 text-center">
                 No modules matched "{searchQuery}".
               </p>
             )}
 
-            <div className="pt-2 border-t border-slate-200 dark:border-[#303030]">
+            <div className="pt-2 border-t border-slate-200 dark:border-[#1E2F4D]">
               <button
                 type="button"
                 onClick={() => {
                   setSelectedView('interactive-lab');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className={`w-full text-left p-2.5 rounded-sm border transition-colors flex items-center gap-2.5 ${
+                className={`w-full text-left p-2.5 rounded-lg border transition-colors flex items-center gap-2.5 ${
                   selectedView === 'interactive-lab'
-                    ? 'nv-btn-primary border-[#76B900]'
-                    : 'nv-recessed text-slate-700 dark:text-[#E5E5E5] hover:border-[#76B900] dark:hover:border-[#76B900]'
+                    ? 'nv-btn-primary border-[#1D63DC]'
+                    : 'nv-recessed text-slate-700 dark:text-slate-100 hover:border-[#1D63DC] dark:hover:border-[#1D63DC]'
                 }`}
               >
                 <Calculator className="w-4 h-4 shrink-0" />
@@ -186,8 +193,8 @@ export const AcademyLayout: React.FC = () => {
                   <div
                     className={`text-[10px] ${
                       selectedView === 'interactive-lab'
-                        ? 'text-[#0B0B0B]/80 font-medium'
-                        : 'text-slate-500 dark:text-[#8E8E8E]'
+                        ? 'text-blue-100 font-medium'
+                        : 'text-slate-500 dark:text-slate-400'
                     }`}
                   >
                     All 3 interactive tools in one workspace
@@ -233,6 +240,7 @@ export const AcademyLayout: React.FC = () => {
             }
           />
         )}
+      </div>
       </div>
     </div>
   );

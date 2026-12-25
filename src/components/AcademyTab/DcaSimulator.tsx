@@ -66,18 +66,18 @@ export const DcaSimulator: React.FC = () => {
     };
   }, [monthlyAmount, years, annualRate]);
 
-  const gridColor = theme === 'dark' ? '#2C2C2C' : '#e2e8f0';
-  const axisColor = theme === 'dark' ? '#8A8A8A' : '#64748b';
+  const gridColor = theme === 'dark' ? '#1E2F4D' : '#e2e8f0';
+  const axisColor = theme === 'dark' ? '#94a3b8' : '#64748b';
 
   return (
-    <div className="nv-recessed border-[#76B900]/40 p-5 sm:p-6 space-y-5">
+    <div className="nv-recessed border-blue-200/80 dark:border-[#1D63DC]/35 p-5 sm:p-6 space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <div className="inline-flex items-center gap-1.5 nv-kicker mb-1">
             <TrendingUp className="w-4 h-4" />
             Interactive Tool 1 • DCA & Compounding Simulator
           </div>
-          <h4 className="text-base font-bold text-slate-900 dark:text-[#F2F2F2]">
+          <h4 className="text-base font-bold text-slate-900 dark:text-white">
             Visualize Long-Term Monthly Dollar-Cost Averaging ({currency})
           </h4>
         </div>
@@ -87,10 +87,10 @@ export const DcaSimulator: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="nv-panel p-4">
           <div className="flex justify-between text-xs font-semibold mb-2">
-            <label htmlFor="dca-monthly-slider" className="text-slate-600 dark:text-[#C5C5C5]">
+            <label htmlFor="dca-monthly-slider" className="text-slate-600 dark:text-slate-300">
               Monthly Contribution
             </label>
-            <span className="font-mono text-[#4D7C0F] dark:text-[#8CE000] font-bold tabular-nums">
+            <span className="font-mono text-[#1D63DC] dark:text-emerald-400 font-bold tabular-nums">
               {formatDirectCurrency(monthlyAmount, currency)} / month
             </span>
           </div>
@@ -102,9 +102,9 @@ export const DcaSimulator: React.FC = () => {
             step={stepMonthly}
             value={monthlyAmount}
             onChange={(e) => setMonthlyAmount(Number(e.target.value))}
-            className="w-full accent-[#76B900] cursor-pointer"
+            className="w-full accent-[#1D63DC] cursor-pointer"
           />
-          <div className="flex justify-between text-[10px] font-mono text-slate-400 dark:text-[#7A7A7A] mt-1 tabular-nums">
+          <div className="flex justify-between text-[10px] font-mono text-slate-400 dark:text-slate-400 mt-1 tabular-nums">
             <span>{formatDirectCurrency(minMonthly, currency)}</span>
             <span>{formatDirectCurrency(maxMonthly, currency)}</span>
           </div>
@@ -112,10 +112,10 @@ export const DcaSimulator: React.FC = () => {
 
         <div className="nv-panel p-4">
           <div className="flex justify-between text-xs font-semibold mb-2">
-            <label htmlFor="dca-years-slider" className="text-slate-600 dark:text-[#C5C5C5]">
+            <label htmlFor="dca-years-slider" className="text-slate-600 dark:text-slate-300">
               Investment Horizon
             </label>
-            <span className="font-mono text-[#4D7C0F] dark:text-[#8CE000] font-bold tabular-nums">
+            <span className="font-mono text-[#1D63DC] dark:text-emerald-400 font-bold tabular-nums">
               {years} {years === 1 ? 'Year' : 'Years'} ({years * 12} months)
             </span>
           </div>
@@ -127,9 +127,9 @@ export const DcaSimulator: React.FC = () => {
             step={1}
             value={years}
             onChange={(e) => setYears(Number(e.target.value))}
-            className="w-full accent-[#76B900] cursor-pointer"
+            className="w-full accent-[#1D63DC] cursor-pointer"
           />
-          <div className="flex justify-between text-[10px] font-mono text-slate-400 dark:text-[#7A7A7A] mt-1 tabular-nums">
+          <div className="flex justify-between text-[10px] font-mono text-slate-400 dark:text-slate-400 mt-1 tabular-nums">
             <span>1 Year</span>
             <span>15 Years</span>
           </div>
@@ -138,7 +138,7 @@ export const DcaSimulator: React.FC = () => {
 
       {/* Annualized Return Scenario Pills */}
       <div>
-        <span className="block text-xs font-semibold text-slate-700 dark:text-[#D4D4D4] mb-2">
+        <span className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-2">
           Illustrative Annualized Return Scenario
         </span>
         <div className="flex flex-wrap gap-2">
@@ -149,10 +149,10 @@ export const DcaSimulator: React.FC = () => {
                 key={sc.id}
                 type="button"
                 onClick={() => setAnnualRate(sc.rate)}
-                className={`px-3 py-1.5 rounded-sm text-xs border transition-colors ${
+                className={`px-3 py-1.5 rounded-lg text-xs border transition-colors ${
                   active
-                    ? 'bg-[#76B900] text-[#0B0B0B] border-[#76B900] font-bold'
-                    : 'nv-panel text-slate-700 dark:text-[#D4D4D4] font-semibold hover:border-[#76B900]'
+                    ? 'bg-[#1D63DC] text-white border-[#1D63DC] font-bold'
+                    : 'nv-panel text-slate-700 dark:text-slate-200 font-semibold hover:border-[#1D63DC]'
                 }`}
               >
                 {sc.label}
@@ -165,25 +165,25 @@ export const DcaSimulator: React.FC = () => {
       {/* Summary Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono tabular-nums">
         <div className="nv-panel p-3.5">
-          <div className="text-[11px] font-sans text-slate-500 dark:text-[#8E8E8E]">
+          <div className="text-[11px] font-sans text-slate-500 dark:text-slate-400">
             Total Principal Contributed
           </div>
-          <div className="text-lg font-extrabold text-slate-900 dark:text-[#F2F2F2] mt-0.5">
+          <div className="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">
             {formatDirectCurrency(totalContributed, currency)}
           </div>
         </div>
 
         <div className="nv-panel p-3.5">
-          <div className="text-[11px] font-sans text-slate-500 dark:text-[#8E8E8E]">
+          <div className="text-[11px] font-sans text-slate-500 dark:text-slate-400">
             Estimated Compounding Growth
           </div>
-          <div className="text-lg font-extrabold text-[#4D7C0F] dark:text-[#8CE000] mt-0.5">
+          <div className="text-lg font-extrabold text-[#1D63DC] dark:text-emerald-400 mt-0.5">
             +{formatDirectCurrency(totalGrowth, currency)}
           </div>
         </div>
 
-        <div className="rounded bg-[#76B900] text-[#0B0B0B] p-3.5">
-          <div className="text-[11px] font-sans font-bold text-[#0B0B0B]/80">
+        <div className="rounded bg-[#1D63DC] text-white p-3.5">
+          <div className="text-[11px] font-sans font-bold text-blue-100">
             Projected Portfolio Value
           </div>
           <div className="text-lg font-extrabold mt-0.5">
@@ -198,8 +198,8 @@ export const DcaSimulator: React.FC = () => {
           <AreaChart data={chartData} margin={{ top: 10, right: 12, left: 4, bottom: 0 }}>
             <defs>
               <linearGradient id="projGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#76B900" stopOpacity={0.35} />
-                <stop offset="95%" stopColor="#76B900" stopOpacity={0.02} />
+                <stop offset="5%" stopColor="#1D63DC" stopOpacity={0.35} />
+                <stop offset="95%" stopColor="#1D63DC" stopOpacity={0.02} />
               </linearGradient>
             </defs>
             <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
@@ -218,9 +218,9 @@ export const DcaSimulator: React.FC = () => {
                 name,
               ]}
               contentStyle={{
-                backgroundColor: theme === 'dark' ? '#141414' : '#ffffff',
-                borderColor: theme === 'dark' ? '#3C3C3C' : '#cbd5e1',
-                color: theme === 'dark' ? '#F2F2F2' : '#0f172a',
+                backgroundColor: theme === 'dark' ? '#162440' : '#ffffff',
+                borderColor: theme === 'dark' ? '#263B63' : '#e2e8f0',
+                color: theme === 'dark' ? '#f1f5f9' : '#0f172a',
                 borderRadius: '4px',
                 fontSize: '12px',
               }}
@@ -229,7 +229,7 @@ export const DcaSimulator: React.FC = () => {
               type="monotone"
               dataKey="projected"
               name="Projected Portfolio Value"
-              stroke="#76B900"
+              stroke="#1D63DC"
               strokeWidth={2.5}
               fill="url(#projGrad)"
             />
@@ -246,8 +246,8 @@ export const DcaSimulator: React.FC = () => {
         </ResponsiveContainer>
       </div>
 
-      <p className="text-[11px] text-slate-500 dark:text-[#8E8E8E] leading-relaxed">
-        <strong className="text-slate-700 dark:text-[#C5C5C5]">
+      <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+        <strong className="text-slate-700 dark:text-slate-300">
           Volatility Disclaimer:
         </strong>{' '}
         Real cryptocurrency returns never follow a smooth straight line—markets experience

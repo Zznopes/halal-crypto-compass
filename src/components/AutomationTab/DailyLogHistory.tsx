@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Download, Eye, EyeOff, FileText, History } from 'lucide-react';
 import { useAppContext } from '../../context/AppContext';
 import { formatDirectCurrency } from '../../utils/formatters';
+import { sanitizeReportFilename } from '../../utils/security';
 
 export const DailyLogHistory: React.FC = () => {
   const { snapshot, historyLog, currency } = useAppContext();
@@ -9,8 +10,10 @@ export const DailyLogHistory: React.FC = () => {
 
   if (!snapshot) return null;
 
-  const reportFilename =
-    snapshot.reportFilename || `${snapshot.generatedAt.slice(0, 10)}.md`;
+  const reportFilename = sanitizeReportFilename(
+    snapshot.reportFilename,
+    snapshot.generatedAt.slice(0, 10)
+  );
   const markdownText =
     snapshot.dailyReportMarkdown ||
     `# HalalCrypto Compass Daily Brief (${reportFilename})\n\n${snapshot.executiveSummary.headline}\n\n` +
@@ -34,16 +37,16 @@ export const DailyLogHistory: React.FC = () => {
       <div className="nv-panel p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="flex items-start gap-2.5">
-            <FileText className="w-5 h-5 text-[#4D7C0F] dark:text-[#76B900] shrink-0 mt-0.5" />
+            <FileText className="w-5 h-5 text-[#1D63DC] dark:text-[#60A5FA] shrink-0 mt-0.5" />
             <div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-[#F2F2F2]">
+              <h2 className="text-base font-bold text-slate-900 dark:text-white">
                 Today’s Auto-Generated Markdown Report (
-                <code className="text-xs font-mono text-[#4D7C0F] dark:text-[#8CE000]">
+                <code className="text-xs font-mono text-[#1D63DC] dark:text-emerald-400">
                   reports/{reportFilename}
                 </code>
                 )
               </h2>
-              <p className="text-xs text-slate-500 dark:text-[#8E8E8E]">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Plain-English institutional brief archived automatically by{' '}
                 <code>scripts/daily_update.mjs</code>
               </p>
@@ -81,7 +84,7 @@ export const DailyLogHistory: React.FC = () => {
         </div>
 
         {showMarkdownPreview && (
-          <pre className="nv-recessed p-4 text-xs leading-relaxed text-slate-700 dark:text-[#D4D4D4] overflow-x-auto whitespace-pre-wrap font-mono max-h-96 overflow-y-auto">
+          <pre className="nv-recessed p-4 text-xs leading-relaxed text-slate-700 dark:text-slate-200 overflow-x-auto whitespace-pre-wrap font-mono max-h-96 overflow-y-auto">
             {markdownText}
           </pre>
         )}
@@ -90,12 +93,12 @@ export const DailyLogHistory: React.FC = () => {
       {/* Rolling 90-Day History Table */}
       <div className="nv-panel p-5 sm:p-6 space-y-4">
         <div className="flex items-center gap-2">
-          <History className="w-5 h-5 text-[#4D7C0F] dark:text-[#76B900]" />
+          <History className="w-5 h-5 text-[#1D63DC] dark:text-[#60A5FA]" />
           <div>
-            <h2 className="text-base font-bold text-slate-900 dark:text-[#F2F2F2]">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">
               Rolling 90-Day Daily Snapshot Archive (<code>history_log.json</code>)
             </h2>
-            <p className="text-xs text-slate-500 dark:text-[#8E8E8E]">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Historical log of daily automated runs displayed in {currency}
             </p>
           </div>
@@ -104,7 +107,7 @@ export const DailyLogHistory: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs sm:text-sm font-mono tabular-nums">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-[#333333] text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#9A9A9A]">
+              <tr className="border-b border-slate-200 dark:border-[#1E2F4D] text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 <th className="py-3 pr-4">Date (MYT)</th>
                 <th className="py-3 px-4">Feed</th>
                 <th className="py-3 px-4">BTC Spot ({currency})</th>
@@ -113,12 +116,12 @@ export const DailyLogHistory: React.FC = () => {
                 <th className="py-3 px-4">Top DCA Opportunity</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 dark:divide-[#2E2E2E]">
+            <tbody className="divide-y divide-slate-200 dark:divide-[#1A2945]">
               {historyLog.length === 0 ? (
                 <tr>
                   <td
                     colSpan={6}
-                    className="py-6 text-center text-xs font-sans text-slate-500 dark:text-[#8E8E8E]"
+                    className="py-6 text-center text-xs font-sans text-slate-500 dark:text-slate-400"
                   >
                     No historical snapshots recorded yet. Run{' '}
                     <code>node scripts/daily_update.mjs</code> to log today’s snapshot.
@@ -134,33 +137,33 @@ export const DailyLogHistory: React.FC = () => {
                   return (
                     <tr
                       key={entry.date}
-                      className="hover:bg-slate-50 dark:hover:bg-[#2A2A2A] transition-colors"
+                      className="hover:bg-slate-50 dark:hover:bg-[#162440] transition-colors"
                     >
-                      <td className="py-3 pr-4 font-semibold text-slate-900 dark:text-[#F2F2F2] whitespace-nowrap">
+                      <td className="py-3 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">
                         {entry.date}
                       </td>
                       <td className="py-3 px-4 whitespace-nowrap">
                         <span
-                          className={`px-2 py-0.5 rounded-sm text-[11px] font-bold uppercase ${
+                          className={`px-2 py-0.5 rounded-lg text-[11px] font-bold uppercase ${
                             entry.dataStatus === 'live'
-                              ? 'bg-[#76B900]/15 text-[#4D7C0F] dark:text-[#8CE000]'
+                              ? 'bg-[#EBF2FF] dark:bg-[#1D63DC]/20 text-[#1D63DC] dark:text-emerald-400'
                               : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
                           }`}
                         >
                           {entry.dataStatus}
                         </span>
                       </td>
-                      <td className="py-3 px-4 font-medium text-slate-800 dark:text-[#E5E5E5] whitespace-nowrap">
+                      <td className="py-3 px-4 font-medium text-slate-800 dark:text-slate-100 whitespace-nowrap">
                         {formatDirectCurrency(btcVal, currency)}
                       </td>
-                      <td className="py-3 px-4 font-medium text-slate-800 dark:text-[#E5E5E5] whitespace-nowrap">
+                      <td className="py-3 px-4 font-medium text-slate-800 dark:text-slate-100 whitespace-nowrap">
                         {formatDirectCurrency(ethVal, currency)}
                       </td>
-                      <td className="py-3 px-4 whitespace-nowrap text-slate-700 dark:text-[#C5C5C5]">
+                      <td className="py-3 px-4 whitespace-nowrap text-slate-700 dark:text-slate-300">
                         {entry.fearGreedValue}/100 ({entry.fearGreedLabel})
                       </td>
                       <td className="py-3 px-4 whitespace-nowrap">
-                        <span className="font-bold text-[#4D7C0F] dark:text-[#8CE000]">
+                        <span className="font-bold text-[#1D63DC] dark:text-emerald-400">
                           {entry.topDcaCoinSymbol} ({entry.topDcaScore}/100)
                         </span>
                       </td>

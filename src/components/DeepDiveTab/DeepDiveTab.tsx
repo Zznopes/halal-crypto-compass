@@ -1,5 +1,6 @@
 import React from 'react';
 import { useAppContext } from '../../context/AppContext';
+import { ExploreSubNav } from '../Layout/ExploreSubNav';
 import { CoinSelector } from './CoinSelector';
 import { PriceChart } from './PriceChart';
 import { IndicatorPanel } from './IndicatorPanel';
@@ -15,6 +16,12 @@ export const DeepDiveTab: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <ExploreSubNav />
+        <p className="text-xs text-slate-500 dark:text-slate-400">
+          Spot-only market charts & Exchange Maker limit planning
+        </p>
+      </div>
       <CoinSelector coin={coin} />
       <PriceChart coin={coin} />
       <IndicatorPanel coin={coin} />
