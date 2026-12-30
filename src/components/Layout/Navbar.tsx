@@ -7,6 +7,7 @@ import {
   EyeOff,
   Home,
   Info,
+  Layers,
   Moon,
   RefreshCw,
   ShieldCheck,
@@ -40,6 +41,12 @@ const DESKTOP_NAV_TABS: {
     label: 'Explore',
     sublabel: 'Coin Charts & Limits',
     icon: <Compass className="w-4 h-4" />,
+  },
+  {
+    id: 'coin-guide',
+    label: 'Coin Guide',
+    sublabel: '15 Luno & Hata Coins',
+    icon: <Layers className="w-4 h-4" />,
   },
   {
     id: 'shariah',
@@ -84,7 +91,7 @@ const MOBILE_NAV_TABS: {
     id: 'deep-dive',
     label: 'Explore',
     icon: <Compass className="w-5 h-5" />,
-    matchTabs: ['deep-dive', 'academy'],
+    matchTabs: ['deep-dive', 'coin-guide', 'academy'],
   },
   {
     id: 'shariah',

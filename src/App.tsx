@@ -7,6 +7,7 @@ import { AboutModal } from './components/Layout/AboutModal';
 import { PriceAlertsModal } from './components/Layout/PriceAlertsModal';
 import { OverviewTab } from './components/OverviewTab/OverviewTab';
 import { DeepDiveTab } from './components/DeepDiveTab/DeepDiveTab';
+import { CoinGuideTab } from './components/CoinGuideTab/CoinGuideTab';
 import { BuyCalculatorTab } from './components/BuyCalculatorTab/BuyCalculatorTab';
 import { ShariahTab } from './components/ShariahTab/ShariahTab';
 import { AcademyLayout } from './components/AcademyTab/AcademyLayout';
@@ -34,6 +35,7 @@ const MainShell: React.FC = () => {
             <>
               {activeTab === 'overview' && <OverviewTab />}
               {activeTab === 'deep-dive' && <DeepDiveTab />}
+              {activeTab === 'coin-guide' && <CoinGuideTab />}
               {activeTab === 'buy-calculator' && <BuyCalculatorTab />}
               {activeTab === 'shariah' && <ShariahTab />}
               {activeTab === 'academy' && <AcademyLayout />}

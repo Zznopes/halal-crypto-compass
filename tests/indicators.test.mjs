@@ -630,3 +630,127 @@ test('validateSnapshotPayload strips disallowed coins and clamps Fear & Greed', 
   assert.equal(validated.coins.length, 1);
   assert.equal(validated.coins[0].id, 'bitcoin');
 });
+
+import {
+  LUNO_HATA_RESEARCH_META,
+  COIN_GUIDE_CATEGORIES,
+  LUNO_HATA_SHARIAH_COINS,
+  filterCoinGuideProfiles,
+  groupCoinsByCategory,
+} from '../src/data/lunoHataCoinGuideCore.mjs';
+
+test('Luno & Hata Coin Guide contains strictly the 15 SAC-certified coins across 5 functional categories', () => {
+  assert.equal(SHARIAH_ALLOWLIST.length, 7);
+  assert.equal(LUNO_HATA_SHARIAH_COINS.length, 15);
+  assert.equal(COIN_GUIDE_CATEGORIES.length, 5);
+  assert.equal(LUNO_HATA_RESEARCH_META.combinedShariahCoins, 15);
+  assert.equal(LUNO_HATA_RESEARCH_META.lunoShariahCoins, 14);
+  assert.equal(LUNO_HATA_RESEARCH_META.hataShariahCoins, 15);
+  assert.equal(LUNO_HATA_RESEARCH_META.sharedOnBothApps, 14);
+  assert.equal(LUNO_HATA_RESEARCH_META.hataExclusiveCoins, 1);
+
+  const expectedSymbols = [
+    'BTC',
+    'LTC',
+    'BCH',
+    'XRP',
+    'XLM',
+    'ETH',
+    'SOL',
+    'ADA',
+    'AVAX',
+    'POL',
+    'DOT',
+    'ATOM',
+    'LINK',
+    'UNI',
+    'WLD',
+  ];
+  assert.deepEqual(
+    LUNO_HATA_SHARIAH_COINS.map((c) => c.symbol),
+    expectedSymbols
+  );
+
+  // Unique IDs and unique brand glyphs
+  assert.equal(new Set(LUNO_HATA_SHARIAH_COINS.map((c) => c.id)).size, 15);
+  assert.equal(new Set(LUNO_HATA_SHARIAH_COINS.map((c) => c.glyph)).size, 15);
+
+  // Strictly zero meme, riba/lending, gambling, or privacy coins
+  const forbiddenSymbols = new Set([
+    'DOGE',
+    'SHIB',
+    'PEPE',
+    'WIF',
+    'FLOKI',
+    'TRUMP',
+    'AAVE',
+    'COMP',
+    'MKR',
+    'SKY',
+    'PENDLE',
+    'XMR',
+    'ZEC',
+    'RLB',
+  ]);
+  for (const coin of LUNO_HATA_SHARIAH_COINS) {
+    assert.equal(forbiddenSymbols.has(coin.symbol), false, `Forbidden coin ${coin.symbol}`);
+    assert.ok(coin.whatItActuallyIs.trim().length > 40);
+    assert.ok(coin.tokenUtility.trim().length > 30);
+    assert.ok(coin.howItComparesToPeers.trim().length > 30);
+    assert.ok(coin.shariahRationale.trim().length > 30);
+    assert.ok(coin.investorRisks.trim().length > 30);
+    assert.match(coin.sacMeeting, /SAC Meeting/);
+  }
+
+  // Core 7 watchlist links match SHARIAH_ALLOWLIST 1-for-1
+  const linkedCoreIds = LUNO_HATA_SHARIAH_COINS.map((c) => c.coreWatchlistCoinId)
+    .filter(Boolean)
+    .sort();
+  assert.deepEqual(linkedCoreIds, [...ALLOWED_COIN_IDS].sort());
+});
+
+test('Luno & Hata Coin Guide filters by exchange, category, and search query accurately', () => {
+  const lunoOnly = filterCoinGuideProfiles({ exchangeFilter: 'LUNO' });
+  assert.equal(lunoOnly.length, 14);
+  assert.equal(lunoOnly.some((c) => c.symbol === 'WLD'), false);
+
+  const hataAll = filterCoinGuideProfiles({ exchangeFilter: 'HATA' });
+  assert.equal(hataAll.length, 15);
+
+  const bothApps = filterCoinGuideProfiles({ exchangeFilter: 'BOTH' });
+  assert.equal(bothApps.length, 14);
+  assert.equal(bothApps.some((c) => c.symbol === 'WLD'), false);
+
+  const hataExclusive = filterCoinGuideProfiles({ exchangeFilter: 'HATA_ONLY' });
+  assert.deepEqual(
+    hataExclusive.map((c) => c.symbol),
+    ['WLD']
+  );
+
+  const grouped = groupCoinsByCategory();
+  assert.equal(grouped.length, 5);
+  assert.deepEqual(
+    grouped.map((g) => g.coins.length),
+    [3, 2, 4, 3, 3]
+  );
+
+  const remittanceHits = filterCoinGuideProfiles({ query: 'remittance' });
+  assert.ok(remittanceHits.some((c) => c.symbol === 'XRP'));
+  assert.ok(remittanceHits.some((c) => c.symbol === 'XLM'));
+
+  const oracleHits = filterCoinGuideProfiles({ query: 'oracle' });
+  assert.deepEqual(
+    oracleHits.map((c) => c.symbol),
+    ['LINK']
+  );
+
+  const smartCat = filterCoinGuideProfiles({ categoryFilter: 'smart-contract-l1' });
+  assert.deepEqual(
+    smartCat.map((c) => c.symbol),
+    ['ETH', 'SOL', 'ADA', 'AVAX']
+  );
+
+  // Overlong query is safely bounded and returns no crashes
+  const overlongHits = filterCoinGuideProfiles({ query: 'x'.repeat(200) });
+  assert.equal(overlongHits.length, 0);
+});

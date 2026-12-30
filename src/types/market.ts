@@ -15,6 +15,7 @@ export type ThemeMode = 'light' | 'dark';
 export type TabId =
   | 'overview'
   | 'deep-dive'
+  | 'coin-guide'
   | 'buy-calculator'
   | 'shariah'
   | 'academy'
