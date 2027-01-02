@@ -1,39 +1,39 @@
 {
-  "generatedAt": "2027-01-01T12:37:52+08:00",
+  "generatedAt": "2027-01-02T12:01:47+08:00",
   "timezone": "Asia/Kuala_Lumpur",
   "usdToMyr": 4.1783,
   "dataStatus": "live",
   "sourceHealth": {
     "coingeckoStatus": "ok",
-    "coingeckoLatencyMs": 331,
+    "coingeckoLatencyMs": 379,
     "fearGreedStatus": "ok",
-    "fearGreedLatencyMs": 378
+    "fearGreedLatencyMs": 278
   },
   "marketSentiment": {
-    "fearGreedValue": 19,
+    "fearGreedValue": 12,
     "fearGreedLabel": "Extreme Fear",
     "sevenDayTrend": [
-      15,
       16,
       13,
       12,
       10,
       19,
-      19
+      19,
+      12
     ],
     "buffettLens": "Extreme Fear dominates headlines. Warren Buffett reminds us to \"be greedy only when others are fearful\"—historically a strong environment for calm, scheduled DCA into top-tier assets."
   },
   "executiveSummary": {
-    "headline": "Bitcoin Pulls Back at RM 205,407 ($49,150) Amid Extreme Fear Market Sentiment",
+    "headline": "Bitcoin Pulls Back at RM 197,378 ($47,251) Amid Extreme Fear Market Sentiment",
     "bulletInsights": [
-      "Bitcoin (BTC) trades at RM 205,407 ($49,150), sitting 27.7% below its 200-day moving average ($68,026) with RSI-14 at 47.9 and 30-day support at RM 179,844.",
-      "Market emotion registers 19/100 (Extreme Fear) on the Crypto Fear & Greed Index, with USD/MYR implied at RM 4.1783 per US dollar.",
-      "Strongest DCA Zone Score today: XRP (XRP) at 88/100 — \"Strong Accumulation Zone\" (RSI 37.2, ATH drawdown -79.7%).",
-      "Highest momentum / warmest RSI today: Ethereum (ETH) with RSI-14 at 53.2 (Neutral / Balanced) and a DCA Zone Score of 78/100."
+      "Bitcoin (BTC) trades at RM 197,378 ($47,251), sitting 30.4% below its 200-day moving average ($67,932) with RSI-14 at 42.8 and 30-day support at RM 179,844.",
+      "Market emotion registers 12/100 (Extreme Fear) on the Crypto Fear & Greed Index, with USD/MYR implied at RM 4.1783 per US dollar.",
+      "Strongest DCA Zone Score today: XRP (XRP) at 91/100 — \"Strong Accumulation Zone\" (RSI 34.8, ATH drawdown -80.2%).",
+      "Highest momentum / warmest RSI today: Ethereum (ETH) with RSI-14 at 48.2 (Neutral / Balanced) and a DCA Zone Score of 83/100."
     ]
   },
-  "reportFilename": "2027-01-01.md",
-  "dailyReportMarkdown": "# HalalCrypto Compass — Daily Shariah Market Brief\n\n- **Generated At:** 2027-01-01T12:37:52+08:00 (`Asia/Kuala_Lumpur`)\n- **Data Feed Status:** `live`\n- **USD / MYR Spot Rate:** `1 USD = RM 4.1783`\n- **Scope:** Strict 7-Coin SC Malaysia SAC Shariah Allowlist (Spot Ownership Only)\n\n---\n\n## 1. Executive Summary\n\n### Bitcoin Pulls Back at RM 205,407 ($49,150) Amid Extreme Fear Market Sentiment\n\n- Bitcoin (BTC) trades at RM 205,407 ($49,150), sitting 27.7% below its 200-day moving average ($68,026) with RSI-14 at 47.9 and 30-day support at RM 179,844.\n- Market emotion registers 19/100 (Extreme Fear) on the Crypto Fear & Greed Index, with USD/MYR implied at RM 4.1783 per US dollar.\n- Strongest DCA Zone Score today: XRP (XRP) at 88/100 — \"Strong Accumulation Zone\" (RSI 37.2, ATH drawdown -79.7%).\n- Highest momentum / warmest RSI today: Ethereum (ETH) with RSI-14 at 53.2 (Neutral / Balanced) and a DCA Zone Score of 78/100.\n\n---\n\n## 2. Market Sentiment & Contrarian Lens\n\n- **Crypto Fear & Greed Index:** **19 / 100 (Extreme Fear)**\n- **7-Day Trend (Oldest → Today):** 15 → 16 → 13 → 12 → 10 → 19 → 19\n- **Warren Buffett Behavioral Reminder:** Extreme Fear dominates headlines. Warren Buffett reminds us to \"be greedy only when others are fearful\"—historically a strong environment for calm, scheduled DCA into top-tier assets.\n\n---\n\n## 3. Shariah Watchlist Valuation & Technical Snapshot\n\n| Coin | Price (MYR) | Price (USD) | 24h | 7d | RSI-14 | Trend Regime | DCA Score | DCA Zone |\n|---|---:|---:|---:|---:|---:|---|---:|---|\n| **Bitcoin (BTC)** | RM 205,407 | $49,150 | -3.91% | -0.35% | 47.9 | Downtrend (Bearish Structure) | **82/100** | Strong Accumulation Zone |\n| **Ethereum (ETH)** | RM 6,642 | $1,589 | -3.27% | +1.83% | 53.2 | Downtrend (Bearish Structure) | **78/100** | Strong Accumulation Zone |\n| **Solana (SOL)** | RM 249.88 | $59.80 | -2.20% | -2.29% | 45.6 | Downtrend (Bearish Structure) | **83/100** | Strong Accumulation Zone |\n| **XRP (XRP)** | RM 3.09 | $0.7396 | -3.71% | -8.69% | 37.2 | Downtrend (Bearish Structure) | **88/100** | Strong Accumulation Zone |\n| **Cardano (ADA)** | RM 0.5159 | $0.1236 | -4.52% | -5.40% | 41.8 | Downtrend (Bearish Structure) | **85/100** | Strong Accumulation Zone |\n| **Chainlink (LINK)** | RM 30.81 | $7.37 | -5.58% | -6.75% | 41.2 | Downtrend (Bearish Structure) | **86/100** | Strong Accumulation Zone |\n| **Litecoin (LTC)** | RM 165.14 | $39.53 | -3.81% | -5.76% | 43.2 | Downtrend (Bearish Structure) | **84/100** | Strong Accumulation Zone |\n\n---\n\n## 4. Per-Coin Plain-English Notes\n\n### Bitcoin (BTC) — *Tier 1 — Core Store of Value*\n- **Regulatory Reference:** Shariah-Compliant (SC Malaysia SAC, 234th Meeting — 20 Jul 2020)\n- **Analysis:** Bitcoin (BTC) trades at RM 205,407 ($49,150), sitting 27.7% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 47.9 (Neutral / Balanced), yielding a Shariah DCA Zone Score of 82/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 179,844 ($43,042).\n- **Key Levels:** Support 1: RM 179,844 ($43,042) | Support 2: RM 179,844 ($43,042) | Resistance 1: RM 246,062 ($58,890)\n- **DCA Breakdown:** RSI (16.2/30) + SMA-200 (25/25) + Sentiment (20.3/25) + ATH Drawdown (20/20) = **82/100**\n\n### Ethereum (ETH) — *Tier 1 — Core Smart Contracts*\n- **Regulatory Reference:** Shariah-Compliant (SC Malaysia SAC, 234th Meeting — 20 Jul 2020)\n- **Analysis:** Ethereum (ETH) trades at RM 6,642 ($1,589), sitting 21.8% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 53.2 (Neutral / Balanced), yielding a Shariah DCA Zone Score of 78/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 5,551 ($1,329).\n- **Key Levels:** Support 1: RM 5,551 ($1,329) | Support 2: RM 5,551 ($1,329) | Resistance 1: RM 6,875 ($1,645)\n- **DCA Breakdown:** RSI (13.1/30) + SMA-200 (25/25) + Sentiment (20.3/25) + ATH Drawdown (20/20) = **78/100**\n\n### Solana (SOL) — *Tier 2 — High-Speed Layer 1*\n- **Regulatory Reference:** Shariah-Compliant (SC Malaysia SAC, 264th Meeting — 12 Jan 2023)\n- **Analysis:** Solana (SOL) trades at RM 249.88 ($59.80), sitting 29.4% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 45.6 (Neutral / Balanced), yielding a Shariah DCA Zone Score of 83/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 226.34 ($54.17).\n- **Key Levels:** Support 1: RM 226.34 ($54.17) | Support 2: RM 226.34 ($54.17) | Resistance 1: RM 294.40 ($70.46)\n- **DCA Breakdown:** RSI (17.6/30) + SMA-200 (25/25) + Sentiment (20.3/25) + ATH Drawdown (20/20) = **83/100**\n\n### XRP (XRP) — *Tier 2 — Cross-Border Settlement*\n- **Regulatory Reference:** Shariah-Compliant (SC Malaysia SAC, 234th Meeting — 20 Jul 2020)\n- **Analysis:** XRP (XRP) trades at RM 3.09 ($0.7396), sitting 35.4% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 37.2 (Cooling / Accumulation Friendly), yielding a Shariah DCA Zone Score of 88/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 3.06 ($0.7329).\n- **Key Levels:** Support 1: RM 3.06 ($0.7329) | Support 2: RM 3.06 ($0.7329) | Resistance 1: RM 3.87 ($0.9261)\n- **DCA Breakdown:** RSI (22.7/30) + SMA-200 (25/25) + Sentiment (20.3/25) + ATH Drawdown (20/20) = **88/100**\n\n### Cardano (ADA) — *Tier 2 — Research-Driven L1*\n- **Regulatory Reference:** Shariah-Compliant (SC Malaysia SAC, 264th Meeting — 12 Jan 2023)\n- **Analysis:** Cardano (ADA) trades at RM 0.5159 ($0.1236), sitting 32.1% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 41.8 (Cooling / Accumulation Friendly), yielding a Shariah DCA Zone Score of 85/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 0.4918 ($0.1177).\n- **Key Levels:** Support 1: RM 0.4918 ($0.1177) | Support 2: RM 0.4918 ($0.1177) | Resistance 1: RM 0.6000 ($0.1436)\n- **DCA Breakdown:** RSI (20/30) + SMA-200 (25/25) + Sentiment (20.3/25) + ATH Drawdown (20/20) = **85/100**\n\n### Chainlink (LINK) — *Tier 2 — Oracle Infrastructure*\n- **Regulatory Reference:** Shariah-Compliant (SC Malaysia SAC, 265th Meeting — 9 Feb 2023)\n- **Analysis:** Chainlink (LINK) trades at RM 30.81 ($7.37), sitting 25.2% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 41.2 (Cooling / Accumulation Friendly), yielding a Shariah DCA Zone Score of 86/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 28.78 ($6.89).\n- **Key Levels:** Support 1: RM 28.78 ($6.89) | Support 2: RM 28.78 ($6.89) | Resistance 1: RM 36.95 ($8.84)\n- **DCA Breakdown:** RSI (20.3/30) + SMA-200 (25/25) + Sentiment (20.3/25) + ATH Drawdown (20/20) = **86/100**\n\n### Litecoin (LTC) — *Tier 2 — Digital Payments*\n- **Regulatory Reference:** Shariah-Compliant (SC Malaysia SAC, 234th Meeting — 20 Jul 2020)\n- **Analysis:** Litecoin (LTC) trades at RM 165.14 ($39.53), sitting 19.8% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 43.2 (Cooling / Accumulation Friendly), yielding a Shariah DCA Zone Score of 84/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 134.71 ($32.24).\n- **Key Levels:** Support 1: RM 134.71 ($32.24) | Support 2: RM 134.71 ($32.24) | Resistance 1: RM 183.09 ($43.82)\n- **DCA Breakdown:** RSI (19.1/30) + SMA-200 (25/25) + Sentiment (20.3/25) + ATH Drawdown (20/20) = **84/100**\n\n---\n\n> **Educational Disclaimer:** All market data, technical indicators, DCA zone scores, and educational modules are for informational and educational purposes only and do not constitute licensed financial advice or a formal religious fatwa. Users must verify ongoing Shariah compliance with official regulatory lists (such as the Securities Commission Malaysia SAC) and consult qualified advisors before investing.\n",
+  "reportFilename": "2027-01-02.md",
+  "dailyReportMarkdown": "# HalalCrypto Compass — Daily Shariah Market Brief\n\n- **Generated At:** 2027-01-02T12:01:47+08:00 (`Asia/Kuala_Lumpur`)\n- **Data Feed Status:** `live`\n- **USD / MYR Spot Rate:** `1 USD = RM 4.1783`\n- **Scope:** Strict 7-Coin SC Malaysia SAC Shariah Allowlist (Spot Ownership Only)\n\n---\n\n## 1. Executive Summary\n\n### Bitcoin Pulls Back at RM 197,378 ($47,251) Amid Extreme Fear Market Sentiment\n\n- Bitcoin (BTC) trades at RM 197,378 ($47,251), sitting 30.4% below its 200-day moving average ($67,932) with RSI-14 at 42.8 and 30-day support at RM 179,844.\n- Market emotion registers 12/100 (Extreme Fear) on the Crypto Fear & Greed Index, with USD/MYR implied at RM 4.1783 per US dollar.\n- Strongest DCA Zone Score today: XRP (XRP) at 91/100 — \"Strong Accumulation Zone\" (RSI 34.8, ATH drawdown -80.2%).\n- Highest momentum / warmest RSI today: Ethereum (ETH) with RSI-14 at 48.2 (Neutral / Balanced) and a DCA Zone Score of 83/100.\n\n---\n\n## 2. Market Sentiment & Contrarian Lens\n\n- **Crypto Fear & Greed Index:** **12 / 100 (Extreme Fear)**\n- **7-Day Trend (Oldest → Today):** 16 → 13 → 12 → 10 → 19 → 19 → 12\n- **Warren Buffett Behavioral Reminder:** Extreme Fear dominates headlines. Warren Buffett reminds us to \"be greedy only when others are fearful\"—historically a strong environment for calm, scheduled DCA into top-tier assets.\n\n---\n\n## 3. Shariah Watchlist Valuation & Technical Snapshot\n\n| Coin | Price (MYR) | Price (USD) | 24h | 7d | RSI-14 | Trend Regime | DCA Score | DCA Zone |\n|---|---:|---:|---:|---:|---:|---|---:|---|\n| **Bitcoin (BTC)** | RM 197,378 | $47,251 | -3.91% | -4.55% | 42.8 | Downtrend (Bearish Structure) | **86/100** | Strong Accumulation Zone |\n| **Ethereum (ETH)** | RM 6,446 | $1,543 | -3.03% | -1.84% | 48.2 | Downtrend (Bearish Structure) | **83/100** | Strong Accumulation Zone |\n| **Solana (SOL)** | RM 242.28 | $58.03 | -3.18% | -4.21% | 41.4 | Downtrend (Bearish Structure) | **87/100** | Strong Accumulation Zone |\n| **XRP (XRP)** | RM 3.02 | $0.7229 | -2.40% | -10.78% | 34.8 | Downtrend (Bearish Structure) | **91/100** | Strong Accumulation Zone |\n| **Cardano (ADA)** | RM 0.5062 | $0.1211 | -2.18% | -6.51% | 39.2 | Downtrend (Bearish Structure) | **89/100** | Strong Accumulation Zone |\n| **Chainlink (LINK)** | RM 29.92 | $7.16 | -2.96% | -9.27% | 37.9 | Downtrend (Bearish Structure) | **89/100** | Strong Accumulation Zone |\n| **Litecoin (LTC)** | RM 161.17 | $38.58 | -3.02% | -8.22% | 39.8 | Downtrend (Bearish Structure) | **88/100** | Strong Accumulation Zone |\n\n---\n\n## 4. Per-Coin Plain-English Notes\n\n### Bitcoin (BTC) — *Tier 1 — Core Store of Value*\n- **Regulatory Reference:** Shariah-Compliant (SC Malaysia SAC, 234th Meeting — 20 Jul 2020)\n- **Analysis:** Bitcoin (BTC) trades at RM 197,378 ($47,251), sitting 30.4% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 42.8 (Cooling / Accumulation Friendly), yielding a Shariah DCA Zone Score of 86/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 179,844 ($43,042).\n- **Key Levels:** Support 1: RM 179,844 ($43,042) | Support 2: RM 179,844 ($43,042) | Resistance 1: RM 220,972 ($52,886)\n- **DCA Breakdown:** RSI (19.4/30) + SMA-200 (25/25) + Sentiment (22/25) + ATH Drawdown (20/20) = **86/100**\n\n### Ethereum (ETH) — *Tier 1 — Core Smart Contracts*\n- **Regulatory Reference:** Shariah-Compliant (SC Malaysia SAC, 234th Meeting — 20 Jul 2020)\n- **Analysis:** Ethereum (ETH) trades at RM 6,446 ($1,543), sitting 24.0% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 48.2 (Neutral / Balanced), yielding a Shariah DCA Zone Score of 83/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 5,551 ($1,329).\n- **Key Levels:** Support 1: RM 5,551 ($1,329) | Support 2: RM 5,551 ($1,329) | Resistance 1: RM 6,746 ($1,615)\n- **DCA Breakdown:** RSI (16.1/30) + SMA-200 (25/25) + Sentiment (22/25) + ATH Drawdown (20/20) = **83/100**\n\n### Solana (SOL) — *Tier 2 — High-Speed Layer 1*\n- **Regulatory Reference:** Shariah-Compliant (SC Malaysia SAC, 264th Meeting — 12 Jan 2023)\n- **Analysis:** Solana (SOL) trades at RM 242.28 ($58.03), sitting 31.5% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 41.4 (Cooling / Accumulation Friendly), yielding a Shariah DCA Zone Score of 87/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 226.34 ($54.17).\n- **Key Levels:** Support 1: RM 226.34 ($54.17) | Support 2: RM 226.34 ($54.17) | Resistance 1: RM 287.43 ($68.79)\n- **DCA Breakdown:** RSI (20.2/30) + SMA-200 (25/25) + Sentiment (22/25) + ATH Drawdown (20/20) = **87/100**\n\n### XRP (XRP) — *Tier 2 — Cross-Border Settlement*\n- **Regulatory Reference:** Shariah-Compliant (SC Malaysia SAC, 234th Meeting — 20 Jul 2020)\n- **Analysis:** XRP (XRP) trades at RM 3.02 ($0.7229), sitting 36.7% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 34.8 (Cooling / Accumulation Friendly), yielding a Shariah DCA Zone Score of 91/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 3.02 ($0.7229).\n- **Key Levels:** Support 1: RM 3.02 ($0.7229) | Support 2: RM 3.02 ($0.7229) | Resistance 1: RM 3.55 ($0.8506)\n- **DCA Breakdown:** RSI (24.1/30) + SMA-200 (25/25) + Sentiment (22/25) + ATH Drawdown (20/20) = **91/100**\n\n### Cardano (ADA) — *Tier 2 — Research-Driven L1*\n- **Regulatory Reference:** Shariah-Compliant (SC Malaysia SAC, 264th Meeting — 12 Jan 2023)\n- **Analysis:** Cardano (ADA) trades at RM 0.5062 ($0.1211), sitting 33.4% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 39.2 (Cooling / Accumulation Friendly), yielding a Shariah DCA Zone Score of 89/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 0.4918 ($0.1177).\n- **Key Levels:** Support 1: RM 0.4918 ($0.1177) | Support 2: RM 0.4918 ($0.1177) | Resistance 1: RM 0.5887 ($0.1409)\n- **DCA Breakdown:** RSI (21.5/30) + SMA-200 (25/25) + Sentiment (22/25) + ATH Drawdown (20/20) = **89/100**\n\n### Chainlink (LINK) — *Tier 2 — Oracle Infrastructure*\n- **Regulatory Reference:** Shariah-Compliant (SC Malaysia SAC, 265th Meeting — 9 Feb 2023)\n- **Analysis:** Chainlink (LINK) trades at RM 29.92 ($7.16), sitting 27.3% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 37.9 (Cooling / Accumulation Friendly), yielding a Shariah DCA Zone Score of 89/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 28.78 ($6.89).\n- **Key Levels:** Support 1: RM 28.78 ($6.89) | Support 2: RM 28.78 ($6.89) | Resistance 1: RM 35.94 ($8.60)\n- **DCA Breakdown:** RSI (22.3/30) + SMA-200 (25/25) + Sentiment (22/25) + ATH Drawdown (20/20) = **89/100**\n\n### Litecoin (LTC) — *Tier 2 — Digital Payments*\n- **Regulatory Reference:** Shariah-Compliant (SC Malaysia SAC, 234th Meeting — 20 Jul 2020)\n- **Analysis:** Litecoin (LTC) trades at RM 161.17 ($38.58), sitting 21.6% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 39.8 (Cooling / Accumulation Friendly), yielding a Shariah DCA Zone Score of 88/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 134.71 ($32.24).\n- **Key Levels:** Support 1: RM 134.71 ($32.24) | Support 2: RM 134.71 ($32.24) | Resistance 1: RM 183.09 ($43.82)\n- **DCA Breakdown:** RSI (21.1/30) + SMA-200 (25/25) + Sentiment (22/25) + ATH Drawdown (20/20) = **88/100**\n\n---\n\n> **Educational Disclaimer:** All market data, technical indicators, DCA zone scores, and educational modules are for informational and educational purposes only and do not constitute licensed financial advice or a formal religious fatwa. Users must verify ongoing Shariah compliance with official regulatory lists (such as the Securities Commission Malaysia SAC) and consult qualified advisors before investing.\n",
   "coins": [
     {
       "id": "bitcoin",
@@ -41,51 +41,44 @@
       "name": "Bitcoin",
       "tier": "Tier 1 — Core Store of Value",
       "shariahStatus": "Shariah-Compliant (SC Malaysia SAC, 234th Meeting — 20 Jul 2020)",
-      "priceUsd": 49150,
-      "priceMyr": 205407,
+      "priceUsd": 47251,
+      "priceMyr": 197378,
       "change24h": -3.91,
-      "change7d": -0.35,
-      "change30d": -17.66,
-      "change1y": -43.99,
-      "marketCapUsd": 989113941732,
-      "volume24hUsd": 25729588440,
+      "change7d": -4.55,
+      "change30d": -20.25,
+      "change1y": -46.61,
+      "marketCapUsd": 950890510225,
+      "volume24hUsd": 19409545381,
       "circulatingSupply": 20124391,
       "maxSupply": 21000000,
       "athUsd": 126080,
-      "athDrawdownPct": -61.02,
+      "athDrawdownPct": -62.52,
       "indicators": {
-        "sma20": 47343.34,
-        "sma50": 53530.72,
-        "sma200": 68025.94,
-        "rsi14": 47.93,
-        "rsiLabel": "Neutral / Balanced",
+        "sma20": 47334.22,
+        "sma50": 53051.91,
+        "sma200": 67931.64,
+        "rsi14": 42.75,
+        "rsiLabel": "Cooling / Accumulation Friendly",
         "trendRegime": "Downtrend (Bearish Structure)",
-        "volatility30dPct": 91.92,
+        "volatility30dPct": 92.76,
         "volatilityCategory": "High (>80%)",
         "support1Usd": 43042.39,
         "support2Usd": 43042.39,
-        "resistance1Usd": 58890.49,
+        "resistance1Usd": 52885.58,
         "resistance2Usd": 86489.73
       },
       "dcaScore": {
-        "total": 82,
+        "total": 86,
         "zone": "Strong Accumulation Zone",
         "breakdown": {
-          "rsiPts": 16.2,
+          "rsiPts": 19.4,
           "sma200Pts": 25,
-          "sentimentPts": 20.3,
+          "sentimentPts": 22,
           "drawdownPts": 20
         }
       },
-      "plainEnglishSummary": "Bitcoin (BTC) trades at RM 205,407 ($49,150), sitting 27.7% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 47.9 (Neutral / Balanced), yielding a Shariah DCA Zone Score of 82/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 179,844 ($43,042).",
+      "plainEnglishSummary": "Bitcoin (BTC) trades at RM 197,378 ($47,251), sitting 30.4% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 42.8 (Cooling / Accumulation Friendly), yielding a Shariah DCA Zone Score of 86/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 179,844 ($43,042).",
       "history90d": [
-        {
-          "date": "2026-10-04",
-          "priceUsd": 84742.79,
-          "sma20": 82441.44,
-          "sma50": 78555.99,
-          "sma200": null
-        },
         {
           "date": "2026-10-05",
           "priceUsd": 86489.73,
@@ -567,7 +560,7 @@
           "priceUsd": 46947.14,
           "sma20": 54348.52,
           "sma50": 65689.22,
-          "sma200": 69987.5
+          "sma200": null
         },
         {
           "date": "2026-12-13",
@@ -704,10 +697,17 @@
         },
         {
           "date": "2027-01-01",
-          "priceUsd": 49150,
-          "sma20": 47343.34,
-          "sma50": 53530.72,
-          "sma200": 68025.94
+          "priceUsd": 49330.54,
+          "sma20": 47352.36,
+          "sma50": 53534.33,
+          "sma200": 68026.85
+        },
+        {
+          "date": "2027-01-02",
+          "priceUsd": 47251,
+          "sma20": 47334.22,
+          "sma50": 53051.91,
+          "sma200": 67931.64
         }
       ]
     },
@@ -717,51 +717,44 @@
       "name": "Ethereum",
       "tier": "Tier 1 — Core Smart Contracts",
       "shariahStatus": "Shariah-Compliant (SC Malaysia SAC, 234th Meeting — 20 Jul 2020)",
-      "priceUsd": 1589.34,
-      "priceMyr": 6641.62,
-      "change24h": -3.27,
-      "change7d": 1.83,
-      "change30d": -4.22,
-      "change1y": -46.67,
-      "marketCapUsd": 194464923582,
-      "volume24hUsd": 8297895894,
-      "circulatingSupply": 122355551,
+      "priceUsd": 1543.11,
+      "priceMyr": 6446.05,
+      "change24h": -3.03,
+      "change7d": -1.84,
+      "change30d": -6.97,
+      "change1y": -48.57,
+      "marketCapUsd": 188812238677,
+      "volume24hUsd": 6692702859,
+      "circulatingSupply": 122358481,
       "maxSupply": null,
       "athUsd": 4946.05,
-      "athDrawdownPct": -67.87,
+      "athDrawdownPct": -68.8,
       "indicators": {
-        "sma20": 1512.96,
-        "sma50": 1595.48,
-        "sma200": 2032.68,
-        "rsi14": 53.19,
+        "sma20": 1517.63,
+        "sma50": 1586.16,
+        "sma200": 2031.46,
+        "rsi14": 48.17,
         "rsiLabel": "Neutral / Balanced",
         "trendRegime": "Downtrend (Bearish Structure)",
-        "volatility30dPct": 78.98,
+        "volatility30dPct": 79.8,
         "volatilityCategory": "Elevated (50%–80%)",
         "support1Usd": 1328.51,
         "support2Usd": 1328.51,
-        "resistance1Usd": 1645.41,
+        "resistance1Usd": 1614.5,
         "resistance2Usd": 2725.91
       },
       "dcaScore": {
-        "total": 78,
+        "total": 83,
         "zone": "Strong Accumulation Zone",
         "breakdown": {
-          "rsiPts": 13.1,
+          "rsiPts": 16.1,
           "sma200Pts": 25,
-          "sentimentPts": 20.3,
+          "sentimentPts": 22,
           "drawdownPts": 20
         }
       },
-      "plainEnglishSummary": "Ethereum (ETH) trades at RM 6,642 ($1,589), sitting 21.8% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 53.2 (Neutral / Balanced), yielding a Shariah DCA Zone Score of 78/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 5,551 ($1,329).",
+      "plainEnglishSummary": "Ethereum (ETH) trades at RM 6,446 ($1,543), sitting 24.0% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 48.2 (Neutral / Balanced), yielding a Shariah DCA Zone Score of 83/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 5,551 ($1,329).",
       "history90d": [
-        {
-          "date": "2026-10-04",
-          "priceUsd": 2686.89,
-          "sma20": 2637.31,
-          "sma50": 2483.91,
-          "sma200": null
-        },
         {
           "date": "2026-10-05",
           "priceUsd": 2725.91,
@@ -1243,7 +1236,7 @@
           "priceUsd": 1449.09,
           "sma20": 1574.33,
           "sma50": 1892.93,
-          "sma200": 2061.97
+          "sma200": null
         },
         {
           "date": "2026-12-13",
@@ -1380,10 +1373,17 @@
         },
         {
           "date": "2027-01-01",
-          "priceUsd": 1589.34,
-          "sma20": 1512.96,
-          "sma50": 1595.48,
-          "sma200": 2032.68
+          "priceUsd": 1597.77,
+          "sma20": 1513.38,
+          "sma50": 1595.65,
+          "sma200": 2032.72
+        },
+        {
+          "date": "2027-01-02",
+          "priceUsd": 1543.11,
+          "sma20": 1517.63,
+          "sma50": 1586.16,
+          "sma200": 2031.46
         }
       ]
     },
@@ -1393,51 +1393,44 @@
       "name": "Solana",
       "tier": "Tier 2 — High-Speed Layer 1",
       "shariahStatus": "Shariah-Compliant (SC Malaysia SAC, 264th Meeting — 12 Jan 2023)",
-      "priceUsd": 59.8,
-      "priceMyr": 249.88,
-      "change24h": -2.2,
-      "change7d": -2.29,
-      "change30d": -17.05,
-      "change1y": -52.06,
-      "marketCapUsd": 35699214705,
-      "volume24hUsd": 2715890329,
-      "circulatingSupply": 596945628,
+      "priceUsd": 58.03,
+      "priceMyr": 242.28,
+      "change24h": -3.18,
+      "change7d": -4.21,
+      "change30d": -18.24,
+      "change1y": -54.1,
+      "marketCapUsd": 34646814084,
+      "volume24hUsd": 1856224060,
+      "circulatingSupply": 596999885,
       "maxSupply": null,
       "athUsd": 293.31,
-      "athDrawdownPct": -79.61,
+      "athDrawdownPct": -80.22,
       "indicators": {
-        "sma20": 58.6,
-        "sma50": 64.6,
-        "sma200": 84.75,
-        "rsi14": 45.64,
-        "rsiLabel": "Neutral / Balanced",
+        "sma20": 58.65,
+        "sma50": 64.13,
+        "sma200": 84.67,
+        "rsi14": 41.38,
+        "rsiLabel": "Cooling / Accumulation Friendly",
         "trendRegime": "Downtrend (Bearish Structure)",
-        "volatility30dPct": 84.94,
+        "volatility30dPct": 85,
         "volatilityCategory": "High (>80%)",
         "support1Usd": 54.17,
         "support2Usd": 54.17,
-        "resistance1Usd": 70.46,
+        "resistance1Usd": 68.79,
         "resistance2Usd": 121.52
       },
       "dcaScore": {
-        "total": 83,
+        "total": 87,
         "zone": "Strong Accumulation Zone",
         "breakdown": {
-          "rsiPts": 17.6,
+          "rsiPts": 20.2,
           "sma200Pts": 25,
-          "sentimentPts": 20.3,
+          "sentimentPts": 22,
           "drawdownPts": 20
         }
       },
-      "plainEnglishSummary": "Solana (SOL) trades at RM 249.88 ($59.80), sitting 29.4% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 45.6 (Neutral / Balanced), yielding a Shariah DCA Zone Score of 83/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 226.34 ($54.17).",
+      "plainEnglishSummary": "Solana (SOL) trades at RM 242.28 ($58.03), sitting 31.5% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 41.4 (Cooling / Accumulation Friendly), yielding a Shariah DCA Zone Score of 87/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 226.34 ($54.17).",
       "history90d": [
-        {
-          "date": "2026-10-04",
-          "priceUsd": 119.6,
-          "sma20": 114.08,
-          "sma50": 103.76,
-          "sma200": null
-        },
         {
           "date": "2026-10-05",
           "priceUsd": 121.52,
@@ -1919,7 +1912,7 @@
           "priceUsd": 57.29,
           "sma20": 66.14,
           "sma50": 78.77,
-          "sma200": 86.15
+          "sma200": null
         },
         {
           "date": "2026-12-13",
@@ -2056,10 +2049,17 @@
         },
         {
           "date": "2027-01-01",
-          "priceUsd": 59.8,
+          "priceUsd": 59.75,
           "sma20": 58.6,
           "sma50": 64.6,
           "sma200": 84.75
+        },
+        {
+          "date": "2027-01-02",
+          "priceUsd": 58.03,
+          "sma20": 58.65,
+          "sma50": 64.13,
+          "sma200": 84.67
         }
       ]
     },
@@ -2069,51 +2069,44 @@
       "name": "XRP",
       "tier": "Tier 2 — Cross-Border Settlement",
       "shariahStatus": "Shariah-Compliant (SC Malaysia SAC, 234th Meeting — 20 Jul 2020)",
-      "priceUsd": 0.7396,
-      "priceMyr": 3.09,
-      "change24h": -3.71,
-      "change7d": -8.69,
-      "change30d": -21.61,
-      "change1y": -59.75,
-      "marketCapUsd": 47147848896,
-      "volume24hUsd": 1109091261,
+      "priceUsd": 0.7229,
+      "priceMyr": 3.02,
+      "change24h": -2.4,
+      "change7d": -10.78,
+      "change30d": -22.08,
+      "change1y": -61.5,
+      "marketCapUsd": 46082990384,
+      "volume24hUsd": 835630209,
       "circulatingSupply": 63746614746,
       "maxSupply": 100000000000,
       "athUsd": 3.65,
-      "athDrawdownPct": -79.74,
+      "athDrawdownPct": -80.19,
       "indicators": {
-        "sma20": 0.7717,
-        "sma50": 0.8485,
-        "sma200": 1.1441,
-        "rsi14": 37.21,
+        "sma20": 0.7689,
+        "sma50": 0.8422,
+        "sma200": 1.1415,
+        "rsi14": 34.77,
         "rsiLabel": "Cooling / Accumulation Friendly",
         "trendRegime": "Downtrend (Bearish Structure)",
-        "volatility30dPct": 75.56,
+        "volatility30dPct": 75.58,
         "volatilityCategory": "Elevated (50%–80%)",
-        "support1Usd": 0.7329,
-        "support2Usd": 0.7329,
-        "resistance1Usd": 0.9261,
+        "support1Usd": 0.7229,
+        "support2Usd": 0.7229,
+        "resistance1Usd": 0.8506,
         "resistance2Usd": 1.5197
       },
       "dcaScore": {
-        "total": 88,
+        "total": 91,
         "zone": "Strong Accumulation Zone",
         "breakdown": {
-          "rsiPts": 22.7,
+          "rsiPts": 24.1,
           "sma200Pts": 25,
-          "sentimentPts": 20.3,
+          "sentimentPts": 22,
           "drawdownPts": 20
         }
       },
-      "plainEnglishSummary": "XRP (XRP) trades at RM 3.09 ($0.7396), sitting 35.4% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 37.2 (Cooling / Accumulation Friendly), yielding a Shariah DCA Zone Score of 88/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 3.06 ($0.7329).",
+      "plainEnglishSummary": "XRP (XRP) trades at RM 3.02 ($0.7229), sitting 36.7% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 34.8 (Cooling / Accumulation Friendly), yielding a Shariah DCA Zone Score of 91/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 3.02 ($0.7229).",
       "history90d": [
-        {
-          "date": "2026-10-04",
-          "priceUsd": 1.4862,
-          "sma20": 1.4605,
-          "sma50": 1.3864,
-          "sma200": null
-        },
         {
           "date": "2026-10-05",
           "priceUsd": 1.5197,
@@ -2595,7 +2588,7 @@
           "priceUsd": 0.7746,
           "sma20": 0.8675,
           "sma50": 1.0305,
-          "sma200": 1.1878
+          "sma200": null
         },
         {
           "date": "2026-12-13",
@@ -2732,10 +2725,17 @@
         },
         {
           "date": "2027-01-01",
-          "priceUsd": 0.7396,
+          "priceUsd": 0.7392,
           "sma20": 0.7717,
           "sma50": 0.8485,
-          "sma200": 1.1441
+          "sma200": 1.144
+        },
+        {
+          "date": "2027-01-02",
+          "priceUsd": 0.7229,
+          "sma20": 0.7689,
+          "sma50": 0.8422,
+          "sma200": 1.1415
         }
       ]
     },
@@ -2745,51 +2745,44 @@
       "name": "Cardano",
       "tier": "Tier 2 — Research-Driven L1",
       "shariahStatus": "Shariah-Compliant (SC Malaysia SAC, 264th Meeting — 12 Jan 2023)",
-      "priceUsd": 0.1236,
-      "priceMyr": 0.5159,
-      "change24h": -4.52,
-      "change7d": -5.4,
-      "change30d": -15.85,
-      "change1y": -62.77,
-      "marketCapUsd": 4649300983,
-      "volume24hUsd": 340331326,
+      "priceUsd": 0.1211,
+      "priceMyr": 0.5062,
+      "change24h": -2.18,
+      "change7d": -6.51,
+      "change30d": -16.32,
+      "change1y": -66.2,
+      "marketCapUsd": 4556926015,
+      "volume24hUsd": 308121191,
       "circulatingSupply": 37627421556,
       "maxSupply": 45000000000,
       "athUsd": 3.09,
-      "athDrawdownPct": -96,
+      "athDrawdownPct": -96.08,
       "indicators": {
-        "sma20": 0.1261,
-        "sma50": 0.1365,
-        "sma200": 0.182,
-        "rsi14": 41.75,
+        "sma20": 0.126,
+        "sma50": 0.1355,
+        "sma200": 0.1817,
+        "rsi14": 39.24,
         "rsiLabel": "Cooling / Accumulation Friendly",
         "trendRegime": "Downtrend (Bearish Structure)",
-        "volatility30dPct": 74.68,
+        "volatility30dPct": 74.37,
         "volatilityCategory": "Elevated (50%–80%)",
         "support1Usd": 0.1177,
         "support2Usd": 0.1177,
-        "resistance1Usd": 0.1436,
+        "resistance1Usd": 0.1409,
         "resistance2Usd": 0.2704
       },
       "dcaScore": {
-        "total": 85,
+        "total": 89,
         "zone": "Strong Accumulation Zone",
         "breakdown": {
-          "rsiPts": 20,
+          "rsiPts": 21.5,
           "sma200Pts": 25,
-          "sentimentPts": 20.3,
+          "sentimentPts": 22,
           "drawdownPts": 20
         }
       },
-      "plainEnglishSummary": "Cardano (ADA) trades at RM 0.5159 ($0.1236), sitting 32.1% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 41.8 (Cooling / Accumulation Friendly), yielding a Shariah DCA Zone Score of 85/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 0.4918 ($0.1177).",
+      "plainEnglishSummary": "Cardano (ADA) trades at RM 0.5062 ($0.1211), sitting 33.4% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 39.2 (Cooling / Accumulation Friendly), yielding a Shariah DCA Zone Score of 89/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 0.4918 ($0.1177).",
       "history90d": [
-        {
-          "date": "2026-10-04",
-          "priceUsd": 0.2439,
-          "sma20": 0.2354,
-          "sma50": 0.2175,
-          "sma200": null
-        },
         {
           "date": "2026-10-05",
           "priceUsd": 0.2597,
@@ -3271,7 +3264,7 @@
           "priceUsd": 0.1251,
           "sma20": 0.138,
           "sma50": 0.1627,
-          "sma200": 0.1889
+          "sma200": null
         },
         {
           "date": "2026-12-13",
@@ -3408,10 +3401,17 @@
         },
         {
           "date": "2027-01-01",
-          "priceUsd": 0.1236,
+          "priceUsd": 0.1247,
           "sma20": 0.1261,
           "sma50": 0.1365,
           "sma200": 0.182
+        },
+        {
+          "date": "2027-01-02",
+          "priceUsd": 0.1211,
+          "sma20": 0.126,
+          "sma50": 0.1355,
+          "sma200": 0.1817
         }
       ]
     },
@@ -3421,51 +3421,44 @@
       "name": "Chainlink",
       "tier": "Tier 2 — Oracle Infrastructure",
       "shariahStatus": "Shariah-Compliant (SC Malaysia SAC, 265th Meeting — 9 Feb 2023)",
-      "priceUsd": 7.37,
-      "priceMyr": 30.81,
-      "change24h": -5.58,
-      "change7d": -6.75,
-      "change30d": -17.26,
-      "change1y": -39.65,
-      "marketCapUsd": 5738116066,
-      "volume24hUsd": 178295008,
+      "priceUsd": 7.16,
+      "priceMyr": 29.92,
+      "change24h": -2.96,
+      "change7d": -9.27,
+      "change30d": -19.36,
+      "change1y": -43.42,
+      "marketCapUsd": 5572613141,
+      "volume24hUsd": 184054671,
       "circulatingSupply": 778099970,
       "maxSupply": 1000000000,
       "athUsd": 52.7,
-      "athDrawdownPct": -86.02,
+      "athDrawdownPct": -86.41,
       "indicators": {
-        "sma20": 7.539,
-        "sma50": 8.1943,
-        "sma200": 9.8563,
-        "rsi14": 41.17,
+        "sma20": 7.5422,
+        "sma50": 8.1353,
+        "sma200": 9.8508,
+        "rsi14": 37.91,
         "rsiLabel": "Cooling / Accumulation Friendly",
         "trendRegime": "Downtrend (Bearish Structure)",
-        "volatility30dPct": 70.7,
+        "volatility30dPct": 71.13,
         "volatilityCategory": "Elevated (50%–80%)",
         "support1Usd": 6.8868,
         "support2Usd": 6.8868,
-        "resistance1Usd": 8.8438,
+        "resistance1Usd": 8.6005,
         "resistance2Usd": 14.2655
       },
       "dcaScore": {
-        "total": 86,
+        "total": 89,
         "zone": "Strong Accumulation Zone",
         "breakdown": {
-          "rsiPts": 20.3,
+          "rsiPts": 22.3,
           "sma200Pts": 25,
-          "sentimentPts": 20.3,
+          "sentimentPts": 22,
           "drawdownPts": 20
         }
       },
-      "plainEnglishSummary": "Chainlink (LINK) trades at RM 30.81 ($7.37), sitting 25.2% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 41.2 (Cooling / Accumulation Friendly), yielding a Shariah DCA Zone Score of 86/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 28.78 ($6.89).",
+      "plainEnglishSummary": "Chainlink (LINK) trades at RM 29.92 ($7.16), sitting 27.3% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 37.9 (Cooling / Accumulation Friendly), yielding a Shariah DCA Zone Score of 89/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 28.78 ($6.89).",
       "history90d": [
-        {
-          "date": "2026-10-04",
-          "priceUsd": 14.1131,
-          "sma20": 13.1268,
-          "sma50": 12.0505,
-          "sma200": null
-        },
         {
           "date": "2026-10-05",
           "priceUsd": 14.2655,
@@ -3947,7 +3940,7 @@
           "priceUsd": 7.2297,
           "sma20": 8.3556,
           "sma50": 9.6214,
-          "sma200": 9.935
+          "sma200": null
         },
         {
           "date": "2026-12-13",
@@ -4084,10 +4077,17 @@
         },
         {
           "date": "2027-01-01",
-          "priceUsd": 7.37,
-          "sma20": 7.539,
-          "sma50": 8.1943,
-          "sma200": 9.8563
+          "priceUsd": 7.4006,
+          "sma20": 7.5406,
+          "sma50": 8.1949,
+          "sma200": 9.8565
+        },
+        {
+          "date": "2027-01-02",
+          "priceUsd": 7.16,
+          "sma20": 7.5422,
+          "sma50": 8.1353,
+          "sma200": 9.8508
         }
       ]
     },
@@ -4097,26 +4097,26 @@
       "name": "Litecoin",
       "tier": "Tier 2 — Digital Payments",
       "shariahStatus": "Shariah-Compliant (SC Malaysia SAC, 234th Meeting — 20 Jul 2020)",
-      "priceUsd": 39.53,
-      "priceMyr": 165.14,
-      "change24h": -3.81,
-      "change7d": -5.76,
-      "change30d": -7.61,
-      "change1y": -48.38,
-      "marketCapUsd": 3082826947,
-      "volume24hUsd": 155406651,
-      "circulatingSupply": 77994151,
+      "priceUsd": 38.58,
+      "priceMyr": 161.17,
+      "change24h": -3.02,
+      "change7d": -8.22,
+      "change30d": -7.35,
+      "change1y": -51.4,
+      "marketCapUsd": 3009364184,
+      "volume24hUsd": 158305420,
+      "circulatingSupply": 77998420,
       "maxSupply": 84000000,
       "athUsd": 410.26,
-      "athDrawdownPct": -90.36,
+      "athDrawdownPct": -90.6,
       "indicators": {
-        "sma20": 41.21,
-        "sma50": 41.22,
-        "sma200": 49.27,
-        "rsi14": 43.24,
+        "sma20": 41.17,
+        "sma50": 41,
+        "sma200": 49.24,
+        "rsi14": 39.83,
         "rsiLabel": "Cooling / Accumulation Friendly",
         "trendRegime": "Downtrend (Bearish Structure)",
-        "volatility30dPct": 84.43,
+        "volatility30dPct": 84.61,
         "volatilityCategory": "High (>80%)",
         "support1Usd": 32.24,
         "support2Usd": 32.24,
@@ -4124,24 +4124,17 @@
         "resistance2Usd": 70.66
       },
       "dcaScore": {
-        "total": 84,
+        "total": 88,
         "zone": "Strong Accumulation Zone",
         "breakdown": {
-          "rsiPts": 19.1,
+          "rsiPts": 21.1,
           "sma200Pts": 25,
-          "sentimentPts": 20.3,
+          "sentimentPts": 22,
           "drawdownPts": 20
         }
       },
-      "plainEnglishSummary": "Litecoin (LTC) trades at RM 165.14 ($39.53), sitting 19.8% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 43.2 (Cooling / Accumulation Friendly), yielding a Shariah DCA Zone Score of 84/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 134.71 ($32.24).",
+      "plainEnglishSummary": "Litecoin (LTC) trades at RM 161.17 ($38.58), sitting 21.6% below its 200-day moving average in a \"Downtrend (Bearish Structure)\" regime. Its 14-day RSI reads 39.8 (Cooling / Accumulation Friendly), yielding a Shariah DCA Zone Score of 88/100 (Strong Accumulation Zone). Nearest 30-day support sits near RM 134.71 ($32.24).",
       "history90d": [
-        {
-          "date": "2026-10-04",
-          "priceUsd": 70.26,
-          "sma20": 63.58,
-          "sma50": 55.69,
-          "sma200": null
-        },
         {
           "date": "2026-10-05",
           "priceUsd": 70.66,
@@ -4623,7 +4616,7 @@
           "priceUsd": 38.65,
           "sma20": 39.54,
           "sma50": 46.51,
-          "sma200": 49.81
+          "sma200": null
         },
         {
           "date": "2026-12-13",
@@ -4760,10 +4753,17 @@
         },
         {
           "date": "2027-01-01",
-          "priceUsd": 39.53,
-          "sma20": 41.21,
-          "sma50": 41.22,
+          "priceUsd": 39.96,
+          "sma20": 41.24,
+          "sma50": 41.23,
           "sma200": 49.27
+        },
+        {
+          "date": "2027-01-02",
+          "priceUsd": 38.58,
+          "sma20": 41.17,
+          "sma50": 41,
+          "sma200": 49.24
         }
       ]
     }

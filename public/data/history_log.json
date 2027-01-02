@@ -1,5 +1,20 @@
 [
   {
+    "date": "2027-01-02",
+    "generatedAt": "2027-01-02T12:01:47+08:00",
+    "dataStatus": "live",
+    "usdToMyr": 4.1783,
+    "fearGreedValue": 12,
+    "fearGreedLabel": "Extreme Fear",
+    "btcPriceUsd": 47251,
+    "btcPriceMyr": 197378,
+    "ethPriceUsd": 1543.11,
+    "ethPriceMyr": 6446.05,
+    "topDcaCoinSymbol": "XRP",
+    "topDcaScore": 91,
+    "reportFilename": "2027-01-02.md"
+  },
+  {
     "date": "2027-01-01",
     "generatedAt": "2027-01-01T12:37:52+08:00",
     "dataStatus": "live",
